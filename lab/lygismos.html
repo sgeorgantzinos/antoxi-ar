@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Λυγισμός υποστυλώματος · Εργαστήρια Αντοχής Υλικών</title>
+<meta name="description" content="Αύξησε το φορτίο ώσπου να λυγίσει και δες πού βρίσκεται η ράβδος στην καμπύλη του Euler.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><nav><a href="./">Όλα τα εργαστήρια</a><a href="../kef16.html">Μοντέλα Κεφ. 16</a></nav><h1>Λυγισμός υποστυλώματος</h1><p>Αύξησε το φορτίο ώσπου να λυγίσει και δες πού βρίσκεται η ράβδος στην καμπύλη του Euler.</p></header>
+<main>
+<div class="fig"><svg id="pic"></svg><div id="under"></div></div>
+<div id="panel">
+<h2>Ξεκίνα από ένα παράδειγμα του βιβλίου</h2><div class="chips" id="presets"></div>
+<div id="tiles" class="tiles"></div><p class="say" id="say" aria-live="polite"></p>
+<div id="controls"></div>
+<div class="chips" style="margin-top:14px" id="acts"><button id="share">Αντιγραφή συνδέσμου</button></div>
+</div>
+<div><h2>Πρώτα μάντεψε, μετά δοκίμασε</h2>
+<details><summary>Άλλαξε τον χάλυβα από S235 σε S355 σε μια λυγηρή ράβδο. Πόσο κερδίζεις;</summary><p>Τίποτα στο θεωρητικό φορτίο. Ο Euler εξαρτάται από το <i>E</i>, που είναι ίδιο. Η αντοχή του υλικού μετρά μόνο στις κοντές και στις μεσαίες ράβδους.</p></details>
+<details><summary>Στο «Υποστύλωμα με μηκίδα» πρόσθεσε δεύτερη μηκίδα. Θα αυξηθεί το φορτίο;</summary><p>Όχι. Με την πρώτη μηκίδα κρίσιμος έγινε ήδη ο άξονας <i>z</i>, και οι μηκίδες δεν τον βοηθούν.</p></details>
+<details><summary>Κόψε το μήκος στη μέση. Πόσες φορές μεγαλώνει το κρίσιμο φορτίο;</summary><p>Τέσσερις, όσο ισχύει ο Euler. Αν η λυγηρότητα πέσει κάτω από το <i>λ</i><sub>ορ</sub>, κερδίζεις λιγότερο.</p></details>
+</div>
+</main>
+<footer><p>Όπως στο βιβλίο: ισχυρός άξονας ο <i>z</i>, ασθενής ο <i>y</i>. Για την πάκτωση με άρθρωση παίρνουμε <i>β</i> = 0,7. Η γραμμική θεωρία δίνει το φορτίο και τη μορφή του λυγισμού, όχι το μέγεθος του βέλους, γι’ αυτό το σχήμα είναι ποιοτικό.</p></footer>
+<script src="vivlio.js"></script><script src="mech.js"></script><script src="lab.js"></script><script src="lygismos.js"></script>
+</body></html>

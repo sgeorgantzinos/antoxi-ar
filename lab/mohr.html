@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Κύκλος Mohr · Εργαστήρια Αντοχής Υλικών</title>
+<meta name="description" content="Σύρε το σημείο X′ πάνω στον κύκλο και δες το στοιχείο να στρέφεται με τη μισή γωνία.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><nav><a href="./">Όλα τα εργαστήρια</a><a href="../kef09.html">Μοντέλα Κεφ. 9</a></nav><h1>Κύκλος Mohr</h1><p>Σύρε το σημείο X′ πάνω στον κύκλο και δες το στοιχείο να στρέφεται με τη μισή γωνία.</p></header>
+<main>
+<div class="fig"><svg id="pic"></svg><div id="under"></div></div>
+<div id="panel">
+<h2>Ξεκίνα από ένα παράδειγμα του βιβλίου</h2><div class="chips" id="presets"></div>
+<div id="tiles" class="tiles"></div><p class="say" id="say" aria-live="polite"></p>
+<div id="controls"></div>
+<div class="chips" style="margin-top:14px" id="acts"><button id="share">Αντιγραφή συνδέσμου</button></div>
+</div>
+<div><h2>Πρώτα μάντεψε, μετά δοκίμασε</h2>
+<details><summary>Στην καθαρή διάτμηση, σε ποια γωνία θα βρεις τον μεγαλύτερο εφελκυσμό;</summary><p>Στις 45°. Στον κύκλο το <i>X</i> απέχει 90° από τη <i>σ</i><sub>1</sub>, άρα στο στοιχείο απέχει τη μισή γωνία. Γι’ αυτό μια κιμωλία που στρέφεται σπάει σε έλικα 45°.</p></details>
+<details><summary>Τι μένει σταθερό όσο στρέφεις το στοιχείο;</summary><p>Το άθροισμα <i>σ</i><sub>x′</sub> + <i>σ</i><sub>y′</sub>, δηλαδή το διπλάσιο της <i>σ</i><sub>μ</sub>. Είναι ο γρηγορότερος έλεγχος για έναν υπολογισμό με το χέρι.</p></details>
+<details><summary>Βάλε <i>σ</i><sub>x</sub> = 100, <i>σ</i><sub>y</sub> = 60, <i>τ</i><sub>xy</sub> = 0. Είναι η μέγιστη διατμητική τάση 20 MPa;</summary><p>Μόνο στο επίπεδο <i>xy</i>. Με τη <i>σ</i><sub>3</sub> = 0 ο μεγάλος κύκλος δίνει <i>τ</i><sub>abs</sub> = 50 MPa. Άνοιξε τους τρεις κύκλους για να το δεις.</p></details>
+</div>
+</main>
+<footer><p>Όπως στο βιβλίο: <i>σ</i> &gt; 0 στον εφελκυσμό, άξονας <i>τ</i> θετικός προς τα κάτω, γωνία <i>θ</i> θετική αριστερόστροφα. Μπλε βέλη δείχνουν εφελκυσμό, κόκκινα θλίψη, πράσινα διάτμηση.</p></footer>
+<script src="vivlio.js"></script><script src="mech.js"></script><script src="lab.js"></script><script src="mohr.js"></script>
+</body></html>
