@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 1: μοντέλα 3Δ και AR</title>
+<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 1 (Τάση) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα που περιστρέφονται με το δάχτυλο: σύνδεση με δίχαλο και πείρο που αποσυναρμολογείται, κεκλιμένη τομή με ρυθμιζόμενη γωνία, κύβος τάσεων.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 1: Τάση</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p></header>
+<main>
+<section id="syndesi">
+ <model-viewer id="m1" src="models/syndesi.glb" ios-src="models/syndesi.usdz" alt="Σύνδεση με δίχαλο, λάμα και πείρο" camera-controls touch-action="pan-y" camera-orbit="46deg 64deg 122%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".7" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Η σύνδεση με δίχαλο ανοίγει</h2><p class="ref">Παραδείγματα 1.7 και 1.13</p>
+ <p>Πρώτα βγαίνει η ασφάλεια, μετά ο πείρος και τελευταία η λάμα.</p>
+ <label for="r1">Αποσυναρμολόγηση</label><input id="r1" type="range" min="0" max="100" value="0"><div class="ends"><span>Δεμένη</span><span>Λυμένη</span></div></div>
+</section>
+<section id="peiros">
+ <model-viewer id="m2" src="models/peiros.glb" ios-src="models/peiros.usdz" alt="Διάγραμμα ελευθέρου σώματος του πείρου σε διπλή τομή" camera-controls touch-action="pan-y" camera-orbit="40deg 62deg 132%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Ο πείρος κόβεται σε δύο επίπεδα</h2><p class="ref">Παράδειγμα 1.7, ΔΕΣ του πείρου</p>
+ <p>Η λάμα σπρώχνει τη μέση με <span class="p">60 kN</span>. Κάθε παρειά σπρώχνει ένα άκρο με <span class="s">30 kN</span>. Σε κάθε κόκκινο κύκλο περνά τέμνουσα <span class="t"><i>Q</i> = <i>P</i>/2 = 30 kN</span>.</p>
+ <label for="r2">Άνοιγμα στις δύο τομές</label><input id="r2" type="range" min="0" max="100" value="100">
+ <label for="d">Διάμετρος πείρου: <output id="od">22</output> mm</label><input id="d" type="range" min="12" max="40" value="22">
+ <div class="vals"><span>Διπλή τομή<br><b class="t" id="t2"></b></span><span>Αν ήταν απλή τομή<br><b id="t1"></b></span></div></div>
+</section>
+<section id="tomi">
+ <model-viewer id="m3" src="models/tomi.glb" alt="Ράβδος με κεκλιμένη τομή και οι τάσεις πάνω της" camera-controls touch-action="pan-y" camera-orbit="30deg 76deg 98%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".5" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Η τάση εξαρτάται από την τομή</h2><p class="ref">Ενότητα 1.6, με <i>σ</i> = 100 MPa στην κάθετη τομή</p>
+ <label for="th">Γωνία τομής <i>θ</i> = <output id="oth"></output></label><input id="th" type="range" min="0" max="75" value="30">
+ <div class="vals"><span><i>σ<sub>θ</sub></i> = <i>σ</i> cos²<i>θ</i><br><b class="s" id="vs"></b></span><span><i>τ<sub>θ</sub></i> = (<i>σ</i>/2) sin 2<i>θ</i><br><b class="t" id="vt"></b></span></div>
+ <svg id="g" viewBox="0 0 340 170" role="img" aria-label="Μεταβολή των τάσεων με τη γωνία"></svg>
+ <p id="say" aria-live="polite"></p>
+ <div class="ar" hidden><b>Σε AR, για σταθερή γωνία:</b><div class="btns"><a href="ar.html?m=tomi_30">30°</a><a href="ar.html?m=tomi_45">45°</a><a href="ar.html?m=tomi_60">60°</a></div></div></div>
+</section>
+<section id="kyvos">
+ <model-viewer id="m4" src="models/kyvos.glb" ios-src="models/kyvos.usdz" alt="Στοιχειώδης κύβος με τις τάσεις και στις έξι όψεις" camera-controls touch-action="pan-y" camera-orbit="38deg 66deg 100%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Οι τάσεις και στις έξι όψεις</h2><p class="ref">Σχήμα 1.5</p>
+ <p>Ο πρώτος δείκτης δείχνει την όψη, ο δεύτερος τη διεύθυνση. Στην απέναντι όψη όλα τα βέλη αντιστρέφονται.</p>
+ <div class="btns" id="kb"></div><p id="ks" aria-live="polite"></p></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, το κόκκινο κουμπί τοποθετεί το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>v.toFixed(n).replace(".",","), rad=Math.PI/180;
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed){
+  document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+  for(const i of ["m1","m2","m4"]){const m=$(i),b=document.createElement("button");b.slot="ar-button";b.className="arb";b.textContent="Δες το σε AR";m.append(b);
+    m.setAttribute("ar","");m.setAttribute("ar-modes","scene-viewer webxr quick-look");m.setAttribute("ar-scale","auto")}
+}
+// Η θέση του ρυθμιστή ορίζει τη χρονική στιγμή της κίνησης που είναι αποθηκευμένη στο μοντέλο.
+const link=(mv,inp,time)=>{const set=()=>{if(mv.loaded)mv.currentTime=time(+inp.value)};
+  mv.addEventListener("load",()=>{mv.play();mv.pause();set()});inp.addEventListener("input",set)};
+link($("m1"),$("r1"),v=>1+4*v/100);
+link($("m2"),$("r2"),v=>1+2*v/100);
+link($("m3"),$("th"),v=>Math.min(v/24,3.1245));
+
+const pin=()=>{const d=+$("d").value,A=Math.PI*d*d/4;$("od").value=d;$("t2").textContent=gr(30000/A)+" MPa";$("t1").textContent=gr(60000/A)+" MPa"};
+$("d").addEventListener("input",pin);pin();
+
+const X=t=>34+t*3.1,Y=s=>146-s*1.28,sg=t=>100*Math.cos(t*rad)**2,ta=t=>50*Math.sin(2*t*rad);
+const path=f=>Array.from({length:91},(_,t)=>(t?"L":"M")+X(t).toFixed(1)+" "+Y(f(t)).toFixed(1)).join("");
+const cut=()=>{const t=+$("th").value,s=sg(t),q=ta(t);$("oth").value=t+"°";$("vs").textContent=gr(s)+" MPa";$("vt").textContent=gr(q)+" MPa";
+  $("g").innerHTML=`<path d="M34 12V146H318" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+  ${[0,30,45,60,90].map(a=>`<text x="${X(a)}" y="165" text-anchor="middle">${a}°</text>`).join("")}${[0,50,100].map(a=>`<text x="28" y="${Y(a)+5}" text-anchor="end">${a}</text>`).join("")}
+  <path d="M${X(t)} 146V12" stroke="var(--mut)" stroke-dasharray="4 4"/>
+  <path d="${path(sg)}" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="${path(ta)}" fill="none" stroke="var(--green)" stroke-width="3"/>
+  <circle cx="${X(t)}" cy="${Y(s)}" r="6" fill="var(--blue)"/><circle cx="${X(t)}" cy="${Y(q)}" r="6" fill="var(--green)"/>
+  <text x="${X(24)}" y="${Y(97)}" style="fill:var(--blue);font-weight:600">σ<tspan dy="4" font-size="11">θ</tspan><tspan dy="-4"> (MPa)</tspan></text><text x="${X(66)}" y="${Y(48)}" style="fill:var(--green);font-weight:600">τ<tspan dy="4" font-size="11">θ</tspan><tspan dy="-4"> (MPa)</tspan></text>`;
+  $("say").textContent=t===0?"Κάθετη τομή: μόνο ορθή τάση, και είναι η μέγιστη.":t===45?"Στις 45° η διατμητική τάση είναι μέγιστη, ίση με σ/2.":t<45?"Μικρή κλίση: η ορθή τάση είναι μεγαλύτερη από τη διατμητική.":"Πάνω από τις 45° και οι δύο τάσεις μικραίνουν."};
+$("th").addEventListener("input",cut);cut();
+
+const V=[["Όλες",["sig","txy","tyz","txz"],"Εννέα συνιστώσες, έξι ανεξάρτητες."],["Ορθές σ",["sig"],"Κάθετες στην όψη. Θετική σημαίνει εφελκυσμός."],
+["τxy = τyx",["txy"],"Δείχνουν και οι δύο προς την ίδια ακμή ή φεύγουν και οι δύο από αυτήν."],["τyz = τzy",["tyz"],"Ίδιος κανόνας, για τις όψεις y και z."],["τxz = τzx",["txz"],"Ίδιος κανόνας, για τις όψεις x και z."]];
+const show=k=>{[...$("kb").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===k));$("ks").textContent=V[k][2];
+  for(const m of $("m4").model?.materials??[])if(/^(sig|t..)$/.test(m.name)){const c=m.pbrMetallicRoughness.baseColorFactor;m.setAlphaMode("MASK");m.setAlphaCutoff(.5);m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],V[k][1].includes(m.name)?1:0])}};
+V.forEach(([n],k)=>{const b=document.createElement("button");b.innerHTML="<span>"+n.replace(/τ(..)/g,"τ<sub>$1</sub>")+"</span>";b.addEventListener("click",()=>show(k));$("kb").append(b)});
+$("m4").addEventListener("load",()=>show(0));show(0);
+}
+</script>
+</body>
+</html>
