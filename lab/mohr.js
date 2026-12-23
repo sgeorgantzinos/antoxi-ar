@@ -9,7 +9,8 @@ const clean = s => ({ sx: num(s?.sx, -200, 200, 80), sy: num(s?.sy, -200, 200, -
 const pic = new Pic($('#pic'), 'Στοιχείο με τάσεις και κύκλος Mohr');
 let geo = null;
 function draw(s) {
-  const r = mech.plane(s), W0 = $('.fig').clientWidth, narrow = W0 < 560, H = narrow ? 262 : Math.min(460, innerHeight - 170);
+  const r = mech.plane(s); for (const k of ['sx1', 'sy1', 't1']) if (Math.abs(r[k]) < .02) r[k] = 0; // υπόλοιπο από στρογγυλεμένη γωνία
+  const W0 = $('.fig').clientWidth, narrow = W0 < 560, H = narrow ? 262 : Math.min(460, innerHeight - 170);
   pic.begin(Math.max(250, H)); const p = pic, W = p.W;
   const we = narrow ? W * .4 : W * .4; element(s, r, we / 2, pic.H * .5, Math.min(we * (narrow ? .21 : .19), pic.H * .17), narrow);
   // κύκλος
