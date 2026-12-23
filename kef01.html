@@ -69,9 +69,9 @@ footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{m
  <div class="ar" hidden><b>Σε AR, για σταθερή γωνία:</b><div class="btns"><a href="ar.html?m=tomi_30">30°</a><a href="ar.html?m=tomi_45">45°</a><a href="ar.html?m=tomi_60">60°</a></div></div></div>
 </section>
 <section id="kyvos">
- <model-viewer id="m4" src="models/kyvos.glb" ios-src="models/kyvos.usdz" alt="Στοιχειώδης κύβος με τις τάσεις και στις έξι όψεις" camera-controls touch-action="pan-y" camera-orbit="38deg 66deg 100%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
- <div><h2>Οι τάσεις και στις έξι όψεις</h2><p class="ref">Σχήμα 1.5</p>
- <p>Ο πρώτος δείκτης δείχνει την όψη, ο δεύτερος τη διεύθυνση. Στην απέναντι όψη όλα τα βέλη αντιστρέφονται.</p>
+ <model-viewer id="m4" src="models/kyvos.glb" ios-src="models/kyvos.usdz" alt="Στοιχειώδης κύβος με τις τάσεις και στις έξι έδρες" camera-controls touch-action="pan-y" camera-orbit="38deg 66deg 100%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Οι τάσεις και στις έξι έδρες</h2><p class="ref">Σχήμα 1.5</p>
+ <p>Ο πρώτος δείκτης δείχνει την έδρα, ο δεύτερος τη διεύθυνση. Στην απέναντι έδρα όλα τα βέλη αντιστρέφονται.</p>
  <div class="btns" id="kb"></div><p id="ks" aria-live="polite"></p></div>
 </section>
 </main>
@@ -108,8 +108,8 @@ const cut=()=>{const t=+$("th").value,s=sg(t),q=ta(t);$("oth").value=t+"°";$("v
   $("say").textContent=t===0?"Κάθετη τομή: μόνο ορθή τάση, και είναι η μέγιστη.":t===45?"Στις 45° η διατμητική τάση είναι μέγιστη, ίση με σ/2.":t<45?"Μικρή κλίση: η ορθή τάση είναι μεγαλύτερη από τη διατμητική.":"Πάνω από τις 45° και οι δύο τάσεις μικραίνουν."};
 $("th").addEventListener("input",cut);cut();
 
-const V=[["Όλες",["sig","txy","tyz","txz"],"Εννέα συνιστώσες, έξι ανεξάρτητες."],["Ορθές σ",["sig"],"Κάθετες στην όψη. Θετική σημαίνει εφελκυσμός."],
-["τxy = τyx",["txy"],"Δείχνουν και οι δύο προς την ίδια ακμή ή φεύγουν και οι δύο από αυτήν."],["τyz = τzy",["tyz"],"Ίδιος κανόνας, για τις όψεις y και z."],["τxz = τzx",["txz"],"Ίδιος κανόνας, για τις όψεις x και z."]];
+const V=[["Όλες",["sig","txy","tyz","txz"],"Εννέα συνιστώσες, έξι ανεξάρτητες."],["Ορθές σ",["sig"],"Κάθετες στην έδρα. Θετική σημαίνει εφελκυσμός."],
+["τxy = τyx",["txy"],"Δείχνουν και οι δύο προς την ίδια ακμή ή φεύγουν και οι δύο από αυτήν."],["τyz = τzy",["tyz"],"Ίδιος κανόνας, για τις έδρες y και z."],["τxz = τzx",["txz"],"Ίδιος κανόνας, για τις έδρες x και z."]];
 const show=k=>{[...$("kb").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===k));$("ks").textContent=V[k][2];
   for(const m of $("m4").model?.materials??[])if(/^(sig|t..)$/.test(m.name)){const c=m.pbrMetallicRoughness.baseColorFactor;m.setAlphaMode("MASK");m.setAlphaCutoff(.5);m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],V[k][1].includes(m.name)?1:0])}};
 V.forEach(([n],k)=>{const b=document.createElement("button");b.innerHTML="<span>"+n.replace(/τ(..)/g,"τ<sub>$1</sub>")+"</span>";b.addEventListener("click",()=>show(k));$("kb").append(b)});
