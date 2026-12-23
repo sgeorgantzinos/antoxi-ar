@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μηκυνσιόμετρα σε δοχείο πίεσης · Εργαστήρια Αντοχής Υλικών</title>
+<meta name="description" content="Διάβασε τρία μηκυνσιόμετρα και βρες τις κύριες τάσεις στο τοίχωμα.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><nav><a href="./">Όλα τα εργαστήρια</a><a href="../kef10.html">Μοντέλα Κεφ. 10</a><a href="../kef11.html">Μοντέλα Κεφ. 11</a></nav><h1>Μηκυνσιόμετρα σε δοχείο πίεσης</h1><p>Διάβασε τρία μηκυνσιόμετρα και βρες τις κύριες τάσεις στο τοίχωμα.</p></header>
+<main>
+<div class="fig"><svg id="pic"></svg><div id="under"></div></div>
+<div id="panel">
+<div class="noprint"><h2>Διάλεξε ροζέτα</h2><div class="chips" id="presets"></div></div>
+<div id="tiles" class="tiles"></div><p class="say" id="say" aria-live="polite"></p>
+<div id="controls"></div>
+<div class="chips" style="margin-top:14px" id="acts"><button id="share">Αντιγραφή συνδέσμου</button></div>
+<h2>Πορεία</h2><ol class="steps">
+<li>Ανέβασε την πίεση στα 3 MPa και κατέγραψε τις τρεις ενδείξεις.</li>
+<li>Βρες τη <i>γ</i><sub>xy</sub> και τις κύριες παραμορφώσεις.</li>
+<li>Άνοιξε τον κύκλο Mohr και έλεγξε το σχήμα σου.</li>
+<li>Με τον νόμο του Hooke βρες τις κύριες τάσεις.</li>
+<li>Από τη <i>σ</i><sub>1</sub> υπολόγισε την πίεση και σύγκρινε με το μανόμετρο.</li>
+</ol>
+<div id="sheet"></div>
+</div>
+<div class="guess"><h2>Πρώτα μάντεψε, μετά δοκίμασε</h2>
+<details><summary>Στρέψε τη ροζέτα. Αλλάζουν οι κύριες παραμορφώσεις;</summary><p>Όχι. Αλλάζουν οι τρεις ενδείξεις και η γωνία, όχι ο κύκλος.</p></details>
+<details><summary>Η αξονική τάση είναι η μισή της περιφερειακής. Είναι και η αξονική παραμόρφωση η μισή;</summary><p>Όχι, είναι πολύ μικρότερη, περίπου το ένα τέταρτο. Η περιφερειακή τάση στενεύει το τοίχωμα κατά τον άξονα λόγω Poisson.</p></details>
+<details><summary>Αρκεί ένα μόνο μηκυνσιόμετρο για να βρεις την πίεση;</summary><p>Ναι, αν ξέρεις ότι είναι ακριβώς περιφερειακό ή ακριβώς αξονικό. Αλλιώς χρειάζονται τρία.</p></details>
+</div>
+</main>
+<footer><p>Προσομοίωση με τους τύπους του λεπτότοιχου κυλίνδρου με πυθμένες, <i>E</i> = 200 GPa και <i>ν</i> = 0,3. Οι ενδείξεις στρογγυλεύονται στο 10⁻⁶, όπως σε πραγματικό όργανο. Ο άξονας <i>γ</i>/2 είναι θετικός προς τα κάτω.</p></footer>
+<script src="vivlio.js"></script><script src="lab.js"></script><script src="peirama.js"></script><script src="rozeta.js"></script>
+</body></html>

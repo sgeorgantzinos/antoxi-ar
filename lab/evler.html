@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πείραμα λυγισμού · Εργαστήρια Αντοχής Υλικών</title>
+<meta name="description" content="Φόρτισε τη ράβδο ως το κρίσιμο φορτίο και σύγκρινε με τον τύπο του Euler.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><nav><a href="./">Όλα τα εργαστήρια</a><a href="../kef16.html">Μοντέλα Κεφ. 16</a></nav><h1>Πείραμα λυγισμού</h1><p>Φόρτισε τη ράβδο ως το κρίσιμο φορτίο και σύγκρινε με τον τύπο του Euler.</p></header>
+<main>
+<div class="fig"><svg id="pic"></svg><div id="under"></div></div>
+<div id="panel">
+<div class="noprint"><h2>Διάλεξε ράβδο</h2><div class="chips" id="presets"></div></div>
+<div id="tiles" class="tiles"></div><p class="say" id="say" aria-live="polite"></p>
+<div id="controls"></div>
+<div class="chips" style="margin-top:14px" id="acts"><button id="share">Αντιγραφή συνδέσμου</button></div>
+<h2>Πορεία</h2><ol class="steps">
+<li>Η ράβδος έχει <i>L</i> = 745 mm, διατομή 19 × 4 mm και <i>E</i> = 70 GPa, με αρθρώσεις στα άκρα.</li>
+<li>Φόρτισε σιγά και κοίτα πώς μεγαλώνει το βέλος στο μέσο.</li>
+<li>Κατέγραψε πέντε σημεία κοντά στο κρίσιμο φορτίο και άνοιξε το διάγραμμα Southwell.</li>
+<li>Φέρε τις πέντε μετρήσεις του εργαστηρίου και βρες τον μέσο όρο.</li>
+<li>Υπολόγισε το φορτίο του Euler και το σφάλμα.</li>
+</ol>
+<div id="sheet"></div>
+</div>
+<div class="guess"><h2>Πρώτα μάντεψε, μετά δοκίμασε</h2>
+<details><summary>Η ράβδος είναι πιο στραβή. Αλλάζει το κρίσιμο φορτίο;</summary><p>Όχι. Αλλάζει πόσο λυγίζει στα μικρά φορτία. Και οι τρεις ράβδοι πλησιάζουν την ίδια οριζόντια γραμμή.</p></details>
+<details><summary>Οι μετρήσεις βγήκαν περίπου 20 % κάτω από τον Euler. Ποια διόρθωση στο πάχος θα το εξηγούσε;</summary><p>Από 4 σε περίπου 3,7 mm, γιατί το φορτίο αλλάζει με το <i>h</i>³. Μετρούν επίσης η εκκεντρότητα και το πότε κρίνουμε ότι η ράβδος λύγισε.</p></details>
+<details><summary>Χρειάζεται ισχυρότερο αλουμίνιο για να αντέξει περισσότερο;</summary><p>Όχι. Η κρίσιμη τάση είναι κάτω από 2 MPa, πολύ μακριά από τη διαρροή. Μετρούν μόνο το <i>E</i> και η γεωμετρία.</p></details>
+</div>
+</main>
+<footer><p>Οι πέντε κόκκινες τιμές είναι μετρήσεις από την άσκηση του εργαστηρίου και δείχνουν μόνο φορτίο, όχι βέλος. Η κίνηση της ράβδου είναι θεωρητική, για αρχικό σχήμα ημιτόνου και μικρές μετατοπίσεις.</p></footer>
+<script src="vivlio.js"></script><script src="lab.js"></script><script src="peirama.js"></script><script src="evler.js"></script>
+</body></html>

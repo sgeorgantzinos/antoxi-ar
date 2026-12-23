@@ -51,3 +51,17 @@ footer{padding:16px;background:var(--soft);color:var(--mut);font-size:15px}foote
 .labs{display:block;max-width:760px}.labs a{color:var(--reac);font-weight:700;font-size:20px}.labs li{margin:0 0 20px}.labs ul{padding-left:20px}
 a{color:var(--reac)}
 [hidden]{display:none!important}
+/* πειράματα */
+h3{font-size:16px;margin:18px 0 6px}
+.am{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;font-weight:600;font-size:15px;margin-bottom:6px}
+.am input,.res input{font:inherit;height:40px;padding:0 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.res input{width:96px;text-align:right;font-variant-numeric:tabular-nums}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.r label{font-size:15px}.r .n{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--mut)}.r .n span{min-width:52px}
+.r .out{grid-column:1/-1;font-size:14.5px;color:var(--mut)}.r.ok .out{color:var(--int);font-weight:600}.r.no .out{color:var(--load)}
+.r.ok input{border-color:var(--int)}.r.no input{border-color:var(--load)}
+.scroll{overflow-x:auto;margin-bottom:8px}table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;width:100%}
+th,td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:600}
+.steps{padding-left:22px;margin:0}.steps li{margin-bottom:6px;max-width:66ch}
+.play{display:flex;flex-wrap:wrap;gap:8px;padding:4px 8px 0}
+@media print{:root{color-scheme:light}.noprint,#controls,#presets,#acts,#under,header nav,details,.guess{display:none!important}main{display:block}.fig{position:static;box-shadow:none}.r,.fig{break-inside:avoid}}

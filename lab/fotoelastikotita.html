@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πείραμα φωτοελαστικότητας · Εργαστήρια Αντοχής Υλικών</title>
+<meta name="description" content="Φώτισε ένα διαφανές μοντέλο με πολωμένο φως και δες τις τάσεις ως κροσσούς.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><nav><a href="./">Όλα τα εργαστήρια</a><a href="../kef04.html">Μοντέλα Κεφ. 4</a><a href="../kef10.html">Μοντέλα Κεφ. 10</a></nav><h1>Πείραμα φωτοελαστικότητας</h1><p>Φώτισε ένα διαφανές μοντέλο με πολωμένο φως και δες τις τάσεις ως κροσσούς.</p></header>
+<main>
+<div class="fig"><svg id="pic"></svg><div id="under"></div></div>
+<div id="panel">
+<div class="noprint"><h2>Διάλεξε μοντέλο</h2><div class="chips" id="presets"></div></div>
+<div id="tiles" class="tiles"></div><p class="say" id="say" aria-live="polite"></p>
+<div id="controls"></div>
+<div class="chips" style="margin-top:14px" id="acts"><button id="share">Αντιγραφή συνδέσμου</button></div>
+<h2>Πορεία</h2><ol class="steps">
+<li>Ξεκίνα με τον δίσκο. Ανέβασε τη δύναμη και διάβασε την τάξη <i>N</i> στο κέντρο.</li>
+<li>Υπολόγισε τη σταθερά του υλικού <i>f</i>. Τη χρειάζεσαι σε όλα τα υπόλοιπα.</li>
+<li>Στη δοκό διάβασε την τάξη στο άκρο και σύγκρινε με τον τύπο της κάμψης.</li>
+<li>Στη λάμα με οπή βάλε τον στόχο στο χείλος της οπής και βρες τη μέγιστη τάση.</li>
+<li>Υπολόγισε τον συντελεστή <i>K</i> για τις δύο οπές και σύγκρινε με το βιβλίο.</li>
+</ol>
+<div id="sheet"></div>
+</div>
+<div class="guess"><h2>Πρώτα μάντεψε, μετά δοκίμασε</h2>
+<details><summary>Τι μετρά ένας κροσσός;</summary><p>Τη διαφορά των κύριων τάσεων, <i>σ</i><sub>1</sub> − <i>σ</i><sub>2</sub> = <i>Nf</i>/<i>t</i>, δηλαδή το διπλάσιο της μέγιστης διατμητικής τάσης στο επίπεδο. Δεν μετρά κάθε τάση χωριστά.</p></details>
+<details><summary>Γιατί στο χείλος της οπής βρίσκουμε κατευθείαν τη <i>σ</i><sub>max</sub>;</summary><p>Γιατί το χείλος είναι ελεύθερο. Η μία κύρια τάση εκεί είναι μηδέν, άρα η διαφορά είναι η άλλη.</p></details>
+<details><summary>Αν το μοντέλο ήταν από άλλο πλαστικό, θα άλλαζε ο <i>K</i>;</summary><p>Όχι. Θα άλλαζαν το <i>f</i> και το πλήθος των κροσσών. Ο <i>K</i> εξαρτάται μόνο από τις αναλογίες του σχήματος.</p></details>
+</div>
+</main>
+<footer><p>Προσομοίωση. Ο δίσκος και η δοκός ακολουθούν τις ακριβείς λύσεις της ελαστικότητας. Η λάμα με οπή λύθηκε αριθμητικά για το πραγματικό της πλάτος και διαφέρει λιγότερο από 1 % από τον τύπο του βιβλίου. Η σταθερά του υλικού είναι ενδεικτική για πολυανθρακικό.</p></footer>
+<script src="vivlio.js"></script><script src="lab.js"></script><script src="peirama.js"></script><script src="fotoelastikotita.js"></script>
+</body></html>

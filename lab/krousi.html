@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πείραμα κρούσης · Εργαστήρια Αντοχής Υλικών</title>
+<meta name="description" content="Άφησε τη σφύρα Charpy σε διαφορετικές θερμοκρασίες και βρες πότε το υλικό γίνεται ψαθυρό.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><nav><a href="./">Όλα τα εργαστήρια</a><a href="../kef03.html">Μοντέλα Κεφ. 3</a></nav><h1>Πείραμα κρούσης</h1><p>Άφησε τη σφύρα Charpy σε διαφορετικές θερμοκρασίες και βρες πότε το υλικό γίνεται ψαθυρό.</p></header>
+<main>
+<div class="fig"><svg id="pic"></svg><div id="under"></div></div>
+<div id="panel">
+<div class="noprint"><h2>Διάλεξε υλικό</h2><div class="chips" id="presets"></div></div>
+<div id="tiles" class="tiles"></div><p class="say" id="say" aria-live="polite"></p>
+<div id="controls"></div>
+<div class="chips" style="margin-top:14px" id="acts"><button id="share">Αντιγραφή συνδέσμου</button></div>
+<h2>Πορεία</h2><ol class="steps">
+<li>Διάλεξε θερμοκρασία και άφησε τη σφύρα.</li>
+<li>Διάβασε το ύψος ανόδου <i>h</i>′ και υπολόγισε την ενέργεια που απορροφήθηκε.</li>
+<li>Επανάλαβε τουλάχιστον στους 20, 0 και −20 °C.</li>
+<li>Βρες τη θερμοκρασία όπου η ενέργεια πέφτει στα 27 J.</li>
+<li>Συμπλήρωσε τα αποτελέσματα και έλεγξέ τα.</li>
+</ol>
+<div id="sheet"></div>
+</div>
+<div class="guess"><h2>Πρώτα μάντεψε, μετά δοκίμασε</h2>
+<details><summary>Η σφύρα ανέβηκε σχεδόν όσο έπεσε. Ήταν το υλικό ανθεκτικό;</summary><p>Όχι. Το δοκίμιο πήρε ελάχιστη ενέργεια, άρα έσπασε ψαθυρά.</p></details>
+<details><summary>Ο χάλυβας αντέχει λιγότερη τάση στο κρύο;</summary><p>Στον στατικό εφελκυσμό όχι, το όριο διαρροής συνήθως ανεβαίνει. Χάνει όμως την ικανότητα να απορροφά ενέργεια όταν υπάρχει εγκοπή.</p></details>
+<details><summary>Για πλοίο που ταξιδεύει στους −20 °C, ποιον από τους δύο χάλυβες διαλέγεις;</summary><p>Τον χάλυβα για χαμηλές θερμοκρασίες. Ο δομικός δίνει στους −20 °C λιγότερα από 27 J.</p></details>
+</div>
+</main>
+<footer><p>Ο δομικός χάλυβας περνά από τις τρεις τιμές του βιβλίου στους 20, 0 και −20 °C. Οι υπόλοιπες καμπύλες είναι ιδεατές. Οι τριβές αμελούνται. Η τιμή του δοκιμίου Izod είναι μέτρηση του εργαστηρίου και δεν συγκρίνεται απευθείας με τη Charpy.</p></footer>
+<script src="vivlio.js"></script><script src="lab.js"></script><script src="peirama.js"></script><script src="krousi.js"></script>
+</body></html>

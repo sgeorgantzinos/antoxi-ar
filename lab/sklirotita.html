@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πείραμα σκληρότητας · Εργαστήρια Αντοχής Υλικών</title>
+<meta name="description" content="Πίεσε τον διεισδυτή, μέτρησε το αποτύπωμα και εκτίμησε την αντοχή.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><nav><a href="./">Όλα τα εργαστήρια</a><a href="../kef03.html">Μοντέλα Κεφ. 3</a></nav><h1>Πείραμα σκληρότητας</h1><p>Πίεσε τον διεισδυτή, μέτρησε το αποτύπωμα και εκτίμησε την αντοχή.</p></header>
+<main>
+<div class="fig"><svg id="pic"></svg><div id="under"></div></div>
+<div id="panel">
+<div class="noprint"><h2>Διάλεξε κομμάτι</h2><div class="chips" id="presets"></div></div>
+<div id="tiles" class="tiles"></div><p class="say" id="say" aria-live="polite"></p>
+<div id="controls"></div>
+<div class="chips" style="margin-top:14px" id="acts"><button id="share">Αντιγραφή συνδέσμου</button></div>
+<h2>Πορεία</h2><ol class="steps">
+<li>Πίεσε τη σφαίρα Brinell και περίμενε να σηκωθεί.</li>
+<li>Σύρε τις δύο γραμμές στα άκρα του αποτυπώματος και διάβασε τη διάμετρο.</li>
+<li>Υπολόγισε τη σκληρότητα HBW και, για τους χάλυβες, την <i>σ</i><sub>u</sub>.</li>
+<li>Επανάλαβε με Vickers και με Rockwell στο ίδιο κομμάτι.</li>
+<li>Συμπλήρωσε τα αποτελέσματα και έλεγξέ τα.</li>
+</ol>
+<div id="sheet"></div>
+</div>
+<div class="guess"><h2>Πρώτα μάντεψε, μετά δοκίμασε</h2>
+<details><summary>Μεγαλύτερο αποτύπωμα σημαίνει σκληρότερο υλικό;</summary><p>Όχι, μαλακότερο. Η δύναμη μοιράζεται σε μεγαλύτερη επιφάνεια.</p></details>
+<details><summary>Έκανες λάθος 2 % στη διάμετρο. Πόσο λάθος έχει η σκληρότητα;</summary><p>Περίπου 4 %, γιατί η διάμετρος μπαίνει στο τετράγωνο. Γι’ αυτό παίρνουμε τον μέσο όρο από τρεις μετρήσεις.</p></details>
+<details><summary>Μπορείς να εκτιμήσεις την αντοχή του αλουμινίου με τον ίδιο κανόνα;</summary><p>Όχι. Ο κανόνας 3,45 HBW βγήκε από χάλυβες.</p></details>
+</div>
+</main>
+<footer><p>Προσομοίωση. Το γρανάζι και το έλασμα έχουν τα αποτυπώματα Brinell του παραδείγματος του βιβλίου. Οι τιμές Vickers και Rockwell είναι ενδεικτικές αντιστοιχίες. Η Rockwell B χρησιμοποιεί σφαίρα 1/16 της ίντσας, προφόρτιση 98,07 N και συνολική δύναμη 980,7 N.</p></footer>
+<script src="vivlio.js"></script><script src="lab.js"></script><script src="peirama.js"></script><script src="sklirotita.js"></script>
+</body></html>

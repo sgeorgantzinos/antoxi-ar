@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πείραμα κόπωσης · Εργαστήρια Αντοχής Υλικών</title>
+<meta name="description" content="Σπάσε έξι δοκίμια σε περιστρεφόμενη κάμψη και χάραξε την καμπύλη S–N.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><nav><a href="./">Όλα τα εργαστήρια</a><a href="../kef03.html">Μοντέλα Κεφ. 3</a><a href="../kef13.html">Μοντέλα Κεφ. 13</a></nav><h1>Πείραμα κόπωσης</h1><p>Σπάσε έξι δοκίμια σε περιστρεφόμενη κάμψη και χάραξε την καμπύλη S–N.</p></header>
+<main>
+<div class="fig"><svg id="pic"></svg><div id="under"></div></div>
+<div id="panel">
+<div class="noprint"><h2>Διάλεξε σειρά δοκιμίων</h2><div class="chips" id="presets"></div></div>
+<div id="tiles" class="tiles"></div><p class="say" id="say" aria-live="polite"></p>
+<div id="controls"></div>
+<div class="chips" style="margin-top:14px" id="acts"><button id="share">Αντιγραφή συνδέσμου</button></div>
+<h2>Πορεία</h2><ol class="steps">
+<li>Ξεκίνα τη μηχανή με το δοκίμιο 1 και περίμενε να σπάσει.</li>
+<li>Κατέγραψε φορτίο και κύκλους και συνέχισε με τα επόμενα δοκίμια.</li>
+<li>Υπολόγισε την τάση <i>σ</i><sub>a</sub> κάθε δοκιμίου στην πάκτωση.</li>
+<li>Πάρε λογαρίθμους και βρες την ευθεία log <i>σ</i><sub>a</sub> = <i>C</i> + <i>b</i> log <i>N</i>.</li>
+<li>Δοκίμασε δικό σου φορτίο και δες αν η πρόβλεψη πέφτει πάνω στην ευθεία.</li>
+</ol>
+<div id="sheet"></div>
+</div>
+<div class="guess"><h2>Πρώτα μάντεψε, μετά δοκίμασε</h2>
+<details><summary>Μείωσε το φορτίο κατά 10 %. Πόσο μεγαλώνει η ζωή;</summary><p>Περίπου έξι φορές. Ο εκθέτης <i>m</i> είναι γύρω στο 17, και 1/0,9 υψωμένο στη 17 δίνει 6.</p></details>
+<details><summary>Το φορτίο δεν αλλάζει ποτέ. Γιατί κουράζεται το δοκίμιο;</summary><p>Γιατί γυρίζει. Κάθε σημείο της επιφάνειας περνά σε κάθε στροφή από εφελκυσμό σε θλίψη.</p></details>
+<details><summary>Ο λόγος της αντοχής στους 10⁶ κύκλους προς τη <i>σ</i><sub>u</sub> βγαίνει 0,65, ενώ το βιβλίο δίνει 0,35 έως 0,60. Τι θα έλεγχες;</summary><p>Πρώτα τη <i>σ</i><sub>u</sub> = 290 MPa, που είναι χαμηλή για χάλυβα. Θα έκανα δοκιμή εφελκυσμού σε δοκίμιο από την ίδια ράβδο.</p></details>
+</div>
+</main>
+<footer><p>Τα έξι φορτία και οι κύκλοι ως τη θραύση είναι μετρήσεις από την άσκηση του εργαστηρίου. Το δικό σου φορτίο υπολογίζεται από την ευθεία ελαχίστων τετραγώνων των έξι σημείων, χωρίς τη διασπορά που θα είχε ένα πραγματικό δοκίμιο.</p></footer>
+<script src="vivlio.js"></script><script src="lab.js"></script><script src="peirama.js"></script><script src="kopwsi.js"></script>
+</body></html>

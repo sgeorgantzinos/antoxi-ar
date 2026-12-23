@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πείραμα κάμψης: βέλος και αντίδραση · Εργαστήρια Αντοχής Υλικών</title>
+<meta name="description" content="Φόρτισε την υπερστατική δοκό και σύγκρινε τη μέτρηση με τη θεωρία.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><nav><a href="./">Όλα τα εργαστήρια</a><a href="../kef14.html">Μοντέλα Κεφ. 14</a><a href="../kef15.html">Μοντέλα Κεφ. 15</a></nav><h1>Πείραμα κάμψης: βέλος και αντίδραση</h1><p>Φόρτισε την υπερστατική δοκό και σύγκρινε τη μέτρηση με τη θεωρία.</p></header>
+<main>
+<div class="fig"><svg id="pic"></svg><div id="under"></div></div>
+<div id="panel">
+<div class="noprint"><h2>Διάλεξε στηρίξεις</h2><div class="chips" id="presets"></div></div>
+<div id="tiles" class="tiles"></div><p class="say" id="say" aria-live="polite"></p>
+<div id="controls"></div>
+<div class="chips" style="margin-top:14px" id="acts"><button id="share">Αντιγραφή συνδέσμου</button></div>
+<h2>Πορεία</h2><ol class="steps">
+<li>Η δοκός έχει <i>L</i> = 1285 mm, διατομή 20 × 4 mm και <i>E</i> = 210 GPa. Η δύναμη ασκείται στο μέσο.</li>
+<li>Υπολόγισε την αντίδραση της κύλισης και το βέλος στο μέσο για 10 N.</li>
+<li>Φέρε τις μετρήσεις του εργαστηρίου και υπολόγισε τα σφάλματα.</li>
+<li>Άλλαξε πάχος, πλάτος ή <i>E</i> και βρες ποια αλλαγή θα εξηγούσε τη διαφορά.</li>
+<li>Άλλαξε στηρίξεις και δες τι γίνεται αν η πάκτωση χαλαρώσει.</li>
+</ol>
+<div id="sheet"></div>
+</div>
+<div class="guess"><h2>Πρώτα μάντεψε, μετά δοκίμασε</h2>
+<details><summary>Η αντίδραση συμφωνεί με τη θεωρία και το βέλος όχι. Πώς γίνεται;</summary><p>Η αντίδραση 5<i>F</i>/16 δεν εξαρτάται από τα <i>E</i> και <i>I</i>, το βέλος εξαρτάται. Ένα σφάλμα στο πάχος αλλάζει μόνο το βέλος.</p></details>
+<details><summary>Πόσο σφάλμα στο πάχος αρκεί για διαφορά 22 % στο βέλος;</summary><p>Περίπου 0,35 mm, γιατί το βέλος αλλάζει με το 1/<i>h</i>³. Αξίζει λοιπόν να μετράμε το πάχος με παχύμετρο.</p></details>
+<details><summary>Πού είναι το μέγιστο βέλος;</summary><p>Όχι στο μέσο, αλλά λίγο προς την κύλιση, στο 0,447<i>L</i>. Η διαφορά είναι μόνο 2 %.</p></details>
+</div>
+</main>
+<footer><p>Οι δύο κόκκινες μετρήσεις είναι από την άσκηση του εργαστηρίου. Ό,τι δείχνει το μετρητικό στο σχήμα είναι η θεωρητική τιμή. Τα βέλη σχεδιάζονται μεγεθυμένα.</p></footer>
+<script src="vivlio.js"></script><script src="mech.js"></script><script src="lab.js"></script><script src="peirama.js"></script><script src="kampsi.js"></script>
+</body></html>

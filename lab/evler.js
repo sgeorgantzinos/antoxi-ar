@@ -1,0 +1,35 @@
+'use strict';
+// Αμφιαρθρωτή ράβδος αλουμινίου 19 × 4 mm, l = 745 mm. Πέντε μετρήσεις κρίσιμου φορτίου της άσκησης.
+const MES = [105, 92, 102, 108, 97], base = { P: 0, w0: 1, L: 745, h: 4, b: 19, E: 70, v: 'pw', am: '' }, presets = { ravdos: { t: 'Ράβδος του εργαστηρίου', s: base }, isia: { t: 'Σχεδόν ευθεία ράβδος', s: { ...base, w0: .1 } }, stravi: { t: 'Εμφανώς στραβή ράβδος', s: { ...base, w0: 4 } } };
+const clean = s => { const o = { ...base, ...(s && typeof s === 'object' ? s : {}) }; return { P: num(o.P, 0, 400, 0), w0: num(o.w0, .1, 6, 1), L: num(o.L, 400, 900, 745), h: num(o.h, 3, 6, 4), b: num(o.b, 10, 30, 19), E: num(o.E, 60, 210, 70), v: o.v === 'sw' ? 'sw' : 'pw', am: cleanId(o.am) }; };
+const pcr = s => Math.PI ** 2 * s.E * 1e3 * s.b * s.h ** 3 / 12 / s.L ** 2, meas = am => MES.map((v, i) => am ? Math.round(v * (1 + .05 * vary(am, 3) + .02 * vary(am, 10 + i))) : v), mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const pmax = s => Math.floor(pcr(s) * .97), defl = (s, P) => s.w0 * P / (pcr(s) - P); // πρόσθετο βέλος πάνω από το αρχικό w0
+const pic = new Pic($('#pic'), 'Ράβδος σε θλίψη και διάγραμμα φορτίου και βέλους'); let pts = [], last = '';
+function draw(s) {
+  const key = [s.w0, s.L, s.h, s.b, s.E].join(); if (key !== last) { pts = []; last = key; } s.P = Math.min(s.P, pmax(s));
+  const Pc = pcr(s), d = defl(s, s.P), w = s.w0 + d, nar = $('.fig').clientWidth < 560, H = nar ? 360 : clamp(innerHeight - 230, 360, 500), ws = nar ? W0() * .3 : W0() * .28; pic.begin(H); const p = pic, W = p.W;
+  const yt = 62, yb = H - 34, x = ws / 2, k = (yb - yt) / s.L, kx = Math.min(1.6, (ws / 2 - 16) / 40), path = (a, o) => { let q = ''; for (let j = 0; j <= 50; j++) q += `${j ? 'L' : 'M'}${(x + Math.min(a, 40) * kx * Math.sin(Math.PI * j / 50)).toFixed(1)} ${(yt + (yb - yt) * j / 50).toFixed(1)}`; p.path(q, o); };
+  p.line(x, yt - 8, x, yb + 6, MUT, 1, '5 4'); path(w, { stroke: INK, 'stroke-width': s.h + 3.4, 'stroke-linecap': 'round' }); path(w, { stroke: '#7fa9c4', 'stroke-width': s.h + 1 });
+  for (const [y, e] of [[yt, -1], [yb, 1]]) { p.path(`M${x} ${y}l-11 ${e * 15}h22Z`, { fill: '#F2A541', stroke: INK }); } if (s.P > 0) p.arrow(x, yt - 46, x, yt - 17, RED, 3); p.text(x + 10, 26, `${trim(+s.P.toFixed(1))} N`, { a: 'start', b: true, c: RED, size: 15 });
+  p.arrow(x, (yt + yb) / 2, x + Math.min(w, 40) * kx, (yt + yb) / 2, TEAL, 1.8, 7); p.text(x - 6, (yt + yb) / 2 + 5, nar ? f3(w) : `${f3(w)} mm`, { a: 'end', c: TEAL, b: true, size: 13 });
+  const x0 = ws + (nar ? 40 : 60), sw = s.v === 'sw', bx = { x: x0, y: 36, w: W - x0 - 16, h: H - 36 - 44 };
+  if (!sw) {
+    const wm = 40, ax = new Axes(p, { ...bx, xm: wm, ym: Math.max(Pc, 115) * 1.15, xl: 'βέλος *w*, mm', yl: '*P*, N' }), M = meas(s.am); p.line(ax.x, ax.Y(Pc), ax.x + ax.w, ax.Y(Pc), PUR, 1.8, '7 4'); p.text(ax.x + ax.w, ax.Y(Pc) - 7, `Euler ${f3(Pc)} N`, { a: 'end', c: PUR });
+    const xs = [], ys = []; for (let P = 0; P <= Pc * .985; P += Pc / 300) { const v = s.w0 + defl(s, P); if (v > wm) break; xs.push(v); ys.push(P); } ax.curve(xs, ys, 0, xs.length - 1, MUT, 1.2); ax.curve(xs, ys, 0, ys.filter(v => v <= s.P).length - 1, BLUE, 2.4); for (const q of pts) if (q[1] < wm) ax.dot(q[1], q[0], BLUE, 4); if (w < wm) ax.dot(w, s.P, RED, 5.5);
+    M.forEach((v, i) => ax.dot(wm * (.62 + i * .07), v, RED, 4.5)); p.text(ax.X(wm * .76), ax.Y(Math.min(...M)) + 20, 'πέντε μετρήσεις', { c: RED, size: 12 });
+  } else {
+    const q = pts.filter(t => t[0] > 0).map(t => [t[1] - s.w0, (t[1] - s.w0) / t[0]]), xm = Math.max(10, ...q.map(t => t[0])) * 1.1, ax = new Axes(p, { ...bx, xm, ym: (s.w0 + xm) / Pc * 1.1, xl: '*δ* = *w* − *w*_0_, mm', yl: '*δ*/*P*, mm/N' }); for (const t of q) ax.dot(t[0], t[1], BLUE, 5); if (q.length > 1) { const f = fit(q); p.line(ax.X(0), ax.Y(f[1]), ax.X(xm), ax.Y(f[1] + f[0] * xm), PUR, 1.8, '7 4'); }
+  }
+  tiles([['Φορτίο *P*, N', trim(+s.P.toFixed(1)), RED], ['Συνολικό βέλος *w*, mm', f3(w), TEAL], ['Αρχικό βέλος *w*_0_, mm', trim(s.w0), MUT], ['Σημεία που κατέγραψες', String(pts.length), BLUE]]);
+  const say = $('#say'); say.replaceChildren(); rich(say, sw ? (pts.length < 3 ? 'Κατέγραψε τουλάχιστον τρία σημεία, κοντά στο κρίσιμο φορτίο, για να βγει η ευθεία του Southwell.' : 'Τα σημεία πέφτουν σε ευθεία. Το αντίστροφο της κλίσης της είναι το κρίσιμο φορτίο, χωρίς να καταστραφεί η ράβδος.') : s.P / Pc > .9 ? 'Λίγα N ακόμη και το βέλος μεγαλώνει απότομα. Έτσι αναγνωρίζουμε το κρίσιμο φορτίο στο εργαστήριο.' : s.P > 0 ? 'Η ράβδος δεν είναι τέλεια ευθεία, άρα λυγίζει λίγο από την αρχή.' : 'Φόρτισε τη ράβδο σιγά σιγά και κοίτα το βέλος στο μέσο.'); sheet.sync(s.am);
+}
+const W0 = () => Math.max(300, $('#pic').clientWidth || 600), fit = q => { const n = q.length, a = mean(q.map(t => t[0])), b = mean(q.map(t => t[1])), m = q.reduce((s, t) => s + (t[0] - a) * (t[1] - b), 0) / q.reduce((s, t) => s + (t[0] - a) ** 2, 0); return [m, b - m * a]; };
+const rows = () => { const M = meas(lab.state.am), m = mean(M), P = pcr(base), i = 4 / Math.sqrt(12);
+  return [{ l: 'Μέσος όρος των πέντε μετρήσεων', u: 'N', v: m, how: `Μετρήσεις: ${M.join(', ')} N.` }, { l: 'Ροπή αδράνειας *I*', u: 'mm⁴', v: 19 * 64 / 12, how: '*I* = *bh*³/12, με *h* = 4 mm προς τη διεύθυνση του λυγισμού.' }, { l: 'Κρίσιμο φορτίο του Euler', u: 'N', v: P, how: '*P*_E_ = π²*EI*/*L*², με *E* = 70 GPa και *L* = 745 mm.' }, { l: 'Σφάλμα ως προς τη θεωρία', u: '%', lo: (P - m) / P * 100 - 1, hi: (P - m) / P * 100 + 1, how: '100·(θεωρία − πείραμα)/θεωρία.' }, { l: 'Λυγηρότητα *λ*', v: 745 / i, how: '*λ* = *L*/*i*, με *i* = *h*/√12.' }, { l: 'Κρίσιμη τάση', u: 'MPa', v: P / 76, how: '*σ*_E_ = *P*_E_/*A*.' }]; };
+const lab = new Lab({ name: 'evler', state: base, clean, draw, presets, keep: s => Object.keys(presets).find(k => presets[k].s.w0 === s.w0 && s.L === 745 && s.h === 4 && s.b === 19 && s.E === 70) || null }), S = k => ({ get: () => lab.state[k], set: v => { lab.state[k] = v; } });
+const sheet = new Sheet($('#sheet'), lab, { file: 'evler', cols: ['Μέτρηση', '*P*_cr_, N'], add: 'Φέρε τις μετρήσεις', empty: 'Πάτησε το κουμπί για να μπουν οι πέντε μετρήσεις του εργαστηρίου.', rows, many: true, now: () => meas(lab.state.am).map((v, i) => [String(i + 1), v]), all: () => meas(lab.state.am).map((v, i) => [i + 1, v]) });
+lab.slider($('#under'), { label: 'Φορτίο *P*', unit: 'N', min: 0, max: () => pmax(lab.state), step: .5, dec: 1, color: RED, ...S('P') });
+$('#under').append(h('div', { class: 'play' }, h('button', { onclick: () => { const s = lab.state; if (s.P > 0 && !pts.some(q => q[0] === s.P)) pts.push([s.P, s.w0 + +defl(s, s.P).toFixed(2)]); lab.update(); } }, 'Κατέγραψε σημείο')));
+const box = $('#controls'); lab.select(box, { label: 'Τι δείχνει το διάγραμμα', options: [['pw', 'Φορτίο και βέλος'], ['sw', 'Διάγραμμα Southwell']], ...S('v') });
+for (const [k, l, u, a, b, st] of [['w0', 'Αρχικό βέλος *w*_0_', 'mm', .1, 6, .1], ['L', 'Μήκος *L*', 'mm', 400, 900, 5], ['h', 'Πάχος *h*', 'mm', 3, 6, .05], ['b', 'Πλάτος *b*', 'mm', 10, 30, .5], ['E', 'Μέτρο ελαστικότητας *E*', 'GPa', 60, 210, 1]]) lab.slider(box, { label: l, unit: u, min: a, max: b, step: st, dec: 2, ...S(k) });
+lab.start();

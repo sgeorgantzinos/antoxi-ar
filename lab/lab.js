@@ -79,8 +79,9 @@ function dragging(svg, fn) {
 // ρυθμιστής με μπάρα και πεδίο αριθμού. Ο Lab τους συγχρονίζει όλους σε κάθε αλλαγή.
 let uid = 0;
 class Lab {
-  constructor({ name, state, clean, draw, presets }) {
-    Object.assign(this, { name, clean, drawFn: draw, presets, ctl: [], state: clean(state) });
+  constructor({ name, state, clean, draw, presets, keep = false }) {
+    // keep(state): ποιο παράδειγμα μένει επιλεγμένο όσο προχωρά ένα πείραμα
+    Object.assign(this, { name, clean, drawFn: draw, presets, keep, ctl: [], state: clean(state) });
   }
   slider(host, o) {
     const id = 'c' + ++uid, lim = k => typeof o[k] === 'function' ? o[k]() : o[k];
@@ -114,7 +115,7 @@ class Lab {
   sync(force) { this.ctl.forEach(c => c.sync(force)); }
   update(preset = null) {
     this.state = this.clean(this.state); this.sync(); this.drawFn(this.state);
-    this.cur = preset; this.chips?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === preset));
+    this.cur = preset ?? (this.keep ? this.keep(this.state) : null); this.chips?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === this.cur));
   }
   load(id) { this.state = this.clean(structuredClone(this.presets[id].s)); this.onload?.(); this.update(id); }
   start() {
@@ -131,7 +132,7 @@ class Lab {
     let w = 0; new ResizeObserver(() => { const n = $('.fig').clientWidth; if (n !== w) { w = n; this.drawFn(this.state); } }).observe($('.fig'));
     const s = $('#share');
     s?.addEventListener('click', async () => {
-      const url = location.href.split('#')[0] + '#' + (this.cur || 's=' + encodeURIComponent(JSON.stringify(this.state)));
+      const url = location.href.split('#')[0] + '#' + (!this.keep && this.cur || 's=' + encodeURIComponent(JSON.stringify(this.state)));
       history.replaceState(null, '', url);
       try { await navigator.clipboard.writeText(url); s.textContent = 'Αντιγράφηκε'; } catch { s.textContent = 'Ο σύνδεσμος είναι στη γραμμή διευθύνσεων'; }
       setTimeout(() => { s.textContent = 'Αντιγραφή συνδέσμου'; }, 2500);
