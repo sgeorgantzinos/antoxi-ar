@@ -122,7 +122,7 @@ const Q=(()=>{let A=0,Sz=0,Sy=0,Iz=0,Iy=0,Iyz=0;for(const[z,y,b,h]of[[0,0,10,120
 const LP=[[0,0],[80,0],[80,10],[10,10],[10,120],[0,120]];
 const f2=()=>{const p=+$("r2").value,Mz=-1.8e6*Math.cos(dr(p)),My=-1.8e6*Math.sin(dr(p)),D=Q.Iy*Q.Iz-Q.Iyz**2,a=-(Mz*Q.Iy+My*Q.Iyz)/D,b=(My*Q.Iz+Mz*Q.Iyz)/D,k=-1500*1500/3/2e5,v=a*k,w=b*k,d=Math.hypot(v,w),be=Math.atan(-b/a)*180/Math.PI,sm=Math.max(...LP.map(([z,y])=>Math.abs(a*(y-Q.yc)+b*(z-Q.zc)))),X=z=>232+z*1.05,Y=y=>112-y*1.05,c=Math.cos(dr(be))*90,e=Math.sin(dr(be))*90;
   out("o2",sgn(p,0).replace("+0","0").replace("−0","0"));out("v2",gr(d)+" mm");out("x2",gr(sm)+" MPa");out("w2",sgn(be)+"°");
-  $("g2").innerHTML=shape(LP,([z,y])=>[X(z-Q.zc),Y(y-Q.yc)])+dl(X(-c),Y(-e),X(c),Y(e))+arrow(X(-Math.sin(dr(p))*96),Y(Math.cos(dr(p))*96),X(-Math.sin(dr(p))*40),Y(Math.cos(dr(p))*40),"red")+arrow(X(0),Y(0),X(w*7),Y(v*7),"green")+tx(8,18,"δύναμη","start","red")+tx(8,38,"μετατόπιση","start","green")+`<text x="8" y="58" style="fill:${AMB};font-weight:600">ουδέτερη γραμμή</text>`;
+  $("g2").innerHTML=shape(LP,([z,y])=>[X(z-Q.zc),Y(y-Q.yc)])+dl(X(-c),Y(-e),X(c),Y(e))+arrow(X(-Math.sin(dr(p))*96),Y(Math.cos(dr(p))*96),X(-Math.sin(dr(p))*40),Y(Math.cos(dr(p))*40),"red")+arrow(X(0),Y(0),X(w*7),Y(v*7),"green")+tx(8,18,"δύναμη","start","red")+tx(8,38,"μετατόπιση","start","green")+`<text x="8" y="58" style="fill:${AMB};font-weight:600">ουδέτερος άξονας</text>`;
   const g=Math.acos(Math.min(1,(w*Math.sin(dr(p))-v*Math.cos(dr(p)))/d))*180/Math.PI;out("s2",g<3?"Η δύναμη είναι σχεδόν σε κύριο επίπεδο και το άκρο την ακολουθεί.":`Το άκρο κινείται ${gr(g,0)}° μακριά από τη διεύθυνση της δύναμης, πάντα κάθετα στον ουδέτερο άξονα.`)};
 on("r2",f2);f2();
 
