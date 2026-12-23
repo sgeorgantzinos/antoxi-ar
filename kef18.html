@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 18: μοντέλα 3Δ και AR</title>
+<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 18 (Ειδικά θέματα δοκών) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα που περιστρέφονται με το δάχτυλο: γάντζος με τάσεις, γωνιακό που λυγίζει λοξά, δοκός U με φορτίο που μετακινείται, δοκός με πλαστική άρθρωση.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.b{color:var(--blue)}.r{color:var(--red)}.a{color:#C27A12}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+.ramp{height:14px;border-radius:7px;background:linear-gradient(90deg,#2B6CC4,#35B6C9 28%,#7CC862 52%,#F6C445 76%,#DE3A2B)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 18: Ειδικά θέματα δοκών</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p></header>
+<main>
+<section id="gantzos">
+ <model-viewer id="m1" src="models/kef18_gantzos.glb" ios-src="models/kef18_gantzos.usdz" alt="Γάντζος γερανού χρωματισμένος με την τάση και τομή που κινείται" camera-controls touch-action="pan-y" camera-orbit="22deg 80deg 118%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Η μεγαλύτερη τάση είναι στην οριζόντια διατομή</h2><p class="ref">Παράδειγμα 18.13: τραπέζιο 60/25 × 80 mm, <i>r</i><sub>εσ</sub> = 50 mm, <i>P</i> = 30 kN</p>
+ <label for="r1">Τομή <i>φ</i> = <output id="o1"></output>° κάτω από την οριζόντια</label><input id="r1" type="range" min="0" max="60" step="0.5" value="0">
+ <div class="vals"><span>Μέσα<br><b class="b" id="v1"></b></span><span>Έξω<br><b class="r" id="w1"></b></span><span>Ροπή <i>M</i><br><b class="p" id="n1"></b></span></div>
+ <svg id="g1" viewBox="0 0 340 170" role="img" aria-label="Κατανομή της τάσης στην τομή"></svg>
+ <p id="s1" aria-live="polite"></p><p class="ref">Μπλε: εφελκυσμός. Κόκκινο: θλίψη. Διακεκομμένη: ευθεία δοκός.</p></div>
+</section>
+<section id="goniako">
+ <model-viewer id="m2" src="models/kef18_goniako.glb" ios-src="models/kef18_goniako.usdz" alt="Πρόβολος από γωνιακό με δύναμη που στρέφεται γύρω από τον άξονά του" camera-controls touch-action="pan-y" camera-orbit="-38deg 74deg 90%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Το γωνιακό δεν κινείται προς τη δύναμη</h2><p class="ref">Παράδειγμα 18.4: γωνιακό 120 × 80 × 10, <i>L</i> = 1,5 m, <i>P</i> = 1,2 kN στο κέντρο διάτμησης</p>
+ <label for="r2">Γωνία της δύναμης από την κατακόρυφο = <output id="o2"></output>°</label><input id="r2" type="range" min="-90" max="90" step="2" value="0">
+ <div class="vals"><span>Μετατόπιση<br><b class="t" id="v2"></b></span><span>Μέγιστη |<i>σ</i>|<br><b class="r" id="x2"></b></span><span>Ουδέτερος άξονας <i>β</i><br><b class="a" id="w2"></b></span></div>
+ <svg id="g2" viewBox="0 0 340 210" role="img" aria-label="Η διατομή, η δύναμη, ο ουδέτερος άξονας και η μετατόπιση"></svg>
+ <p id="s2" aria-live="polite"></p><p class="ref">Πορτοκαλί ράβδος: ουδέτερος άξονας στην πάκτωση. Η μετατόπιση είναι μεγεθυμένη 6 φορές, το μήκος σε σμίκρυνση.</p></div>
+</section>
+<section id="dokosU">
+ <model-viewer id="m3" src="models/kef18_dokosU.glb" ios-src="models/kef18_dokosU.usdz" alt="Πρόβολος με διατομή U και φορτίο που μετακινείται πάνω σε κονσόλα" camera-controls touch-action="pan-y" camera-orbit="-40deg 76deg 104%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Μόνο σε μία θέση δεν στρίβει</h2><p class="ref">Παράδειγμα 18.11: U 80 × 200 × 8 mm, <i>L</i> = 1 m, <i>P</i> = 6 kN</p>
+ <label for="r3">Θέση του φορτίου <i>z</i> = <output id="o3"></output> mm από τον κορμό</label><input id="r3" type="range" min="-60" max="90" step="1.5" value="0">
+ <div class="vals"><span>Ροπή στρέψης<br><b class="p" id="v3"></b></span><span>Τάση στρέψης<br><b class="r" id="a3"></b></span><span>Στροφή άκρου<br><b class="t" id="b3"></b></span></div>
+ <svg id="g3" viewBox="0 0 340 216" role="img" aria-label="Η διατομή U με το κέντρο διάτμησης και το φορτίο"></svg>
+ <p id="s3" aria-live="polite"></p><p class="ref">Κόκκινος δίσκος: κέντρο διάτμησης O. Μπλε: κέντρο βάρους C. Στροφή ×2,5, βέλος ×40, μήκος σε σμίκρυνση.</p></div>
+</section>
+<section id="arthrosi">
+ <model-viewer id="m4" src="models/kef18_arthrosi.glb" ios-src="models/kef18_arthrosi.usdz" alt="Αμφιέρειστη δοκός που σχηματίζει πλαστική άρθρωση στο μέσο" camera-controls touch-action="pan-y" camera-orbit="14deg 80deg 94%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Από την πρώτη διαρροή ως την κατάρρευση</h2><p class="ref">Παράδειγμα 18.17: IPE 300, <i>L</i> = 6 m, <i>σ<sub>Y</sub></i> = 235 MPa. Υλικό χωρίς κράτυνση, <i>E</i> = 200 GPa</p>
+ <label for="r4">Φορτίο <i>w</i> = <output id="o4"></output> kN/m</label><input id="r4" type="range" min="0" max="100" step="1" value="60">
+ <div class="vals"><span>Ροπή στο μέσο<br><b class="p" id="v4"></b></span><span>Βέλος στο μέσο<br><b class="t" id="a4"></b></span><span>Πλαστική ζώνη<br><b class="a" id="b4"></b></span></div>
+ <svg id="g4" viewBox="0 0 340 172" role="img" aria-label="Καμπύλη φορτίου και βέλους"></svg>
+ <p id="s4" aria-live="polite"></p><p class="ref">Πορτοκαλί: πέλματα που έχουν διαρρεύσει. Το βέλος είναι μεγεθυμένο 12 φορές.</p></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, το κόκκινο κουμπί τοποθετεί το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>v.toFixed(n).replace(".",","), rad=Math.PI/180;
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed){
+  document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+  for(const i of ["m1","m2","m3","m4"]){const m=$(i),b=document.createElement("button");b.slot="ar-button";b.className="arb";b.textContent="Δες το σε AR";m.append(b);
+    m.setAttribute("ar","");m.setAttribute("ar-modes","scene-viewer webxr quick-look");m.setAttribute("ar-scale","auto")}
+}
+// Η θέση του ρυθμιστή ορίζει τη χρονική στιγμή της κίνησης που είναι αποθηκευμένη στο μοντέλο.
+const link=(mv,inp,time)=>{const set=()=>{if(mv.loaded)mv.currentTime=time(+inp.value)};
+  mv.addEventListener("load",()=>{mv.play();mv.pause();set()});inp.addEventListener("input",set)};
+const out=(i,v)=>$(i).textContent=v, sgn=(v,n)=>(v<0&&+v.toFixed(n)!==0?"−":"")+gr(Math.abs(v),n);
+link($("m1"),$("r1"),v=>v*2/24);link($("m2"),$("r2"),v=>(v+90)/2/24);link($("m3"),$("r3"),v=>(v+60)/1.5/24);link($("m4"),$("r4"),v=>v/24);
+const line=(p,c)=>`<path d="M${p.map(q=>q.map(v=>v.toFixed(1)).join(" ")).join("L")}" fill="none" stroke="var(--${c})" stroke-width="3" stroke-linejoin="round"/>`;
+const axes=(x0,x1,y0,yb,yt)=>`<path d="M${x0} ${yt}V${yb}M${x0} ${y0}H${x1}" fill="none" stroke="var(--line)" stroke-width="1.5"/>`;
+const tx=(x,y,t,a="middle",c="")=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}"${c?` style="fill:var(--${c});font-weight:600"`:""}>${t}</text>`;
+const dot=(x,y,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="var(--${c})"/>`;
+
+const on=(i,f)=>$(i).addEventListener("input",f), pts=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
+const dash=(x0,x1,y)=>`<path d="M${x0} ${y}H${x1}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+const tri=(x,y)=>`<path d="M${x} ${y}l-9 15h18z" fill="#F2A541"/>`;
+const load=(x,y)=>`<path d="M${x} ${y-34}V${y-6}m-5 -8l5 8l5 -8" fill="none" stroke="var(--red)" stroke-width="3"/>`;
+
+const dr=d=>d*Math.PI/180, arrow=(x0,y0,x1,y1,c)=>{const l=Math.hypot(x1-x0,y1-y0)||1,u=(x1-x0)/l,v=(y1-y0)/l,h=Math.min(9,l*.6);return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}M${(x1-h*u+h*.55*v).toFixed(1)} ${(y1-h*v-h*.55*u).toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}L${(x1-h*u-h*.55*v).toFixed(1)} ${(y1-h*v+h*.55*u).toFixed(1)}" fill="none" stroke="var(--${c})" stroke-width="3" stroke-linejoin="round"/>`};
+const AMB="#C27A12", dl=(x0,y0,x1,y1)=>`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${AMB}" stroke-width="2.5" stroke-dasharray="9 4 2 4"/>`;
+const shape=(p,f)=>`<path d="M${p.map(q=>f(q).map(v=>v.toFixed(1)).join(" ")).join("L")}Z" fill="#B3CFE5" stroke="#1F4E79" stroke-width="1.5"/>`;
+
+// 1. καμπύλη δοκός: σ = N/A + M(R - r)/[A r (rm - R)]
+const f1=()=>{const p=+$("r1").value,A=3400,rm=84.5098,R=78.6447,I=1.7108e6,N=30e3*Math.cos(dr(p)),M=N*rm,sg=r=>N/A+M*(R-r)/(A*r*(rm-R)),X=r=>40+(r-50)*3.3,Y=v=>92-v*.88;
+  out("o1",gr(p,1));out("v1",sgn(sg(50))+" MPa");out("w1",sgn(sg(130))+" MPa");out("n1",gr(M/1e6,2)+" kN·m");
+  const z=(()=>{let a=50,b=130;for(let i=0;i<40;i++){const m=(a+b)/2;sg(m)>0?a=m:b=m}return a})(),P=(a,b)=>pts(30,t=>[X(a+(b-a)*t),Y(sg(a+(b-a)*t))]),fill=(q,c)=>`<path d="M${q.map(v=>v.map(w=>w.toFixed(1)).join(" ")).join("L")}Z" fill="var(--${c})" opacity=".18"/>`;
+  $("g1").innerHTML=fill([[X(50),92],...P(50,z),[X(z),92]],"blue")+fill([[X(z),92],...P(z,130),[X(130),92]],"red")+axes(40,326,92,140,10)+line(P(50,z),"blue")+line(P(z,130),"red")+`<path d="M${X(50)} ${Y(N/A+M*(rm-50)/I)}L${X(130)} ${Y(N/A+M*(rm-130)/I)}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="6 5"/>`+[0,40,80].map(v=>tx(34,Y(v)+5,v,"end")).join("")+[50,90,130].map(v=>tx(X(v),162,v)).join("")+tx(238,162,"r (mm)");
+  out("s1",p<3?"Εδώ ο μοχλοβραχίονας της δύναμης είναι ο μέγιστος. Αυτή είναι η κρίσιμη διατομή.":`Ο μοχλοβραχίονας μίκρυνε και οι ορθές τάσεις έπεσαν στο ${gr(100*Math.cos(dr(p)),0)} %. Η υπόλοιπη δύναμη γίνεται τέμνουσα.`)};
+on("r1",f1);f1();
+
+// 2. γενικός τύπος της κάμψης, τιμές διατομής υπολογισμένες από τα δύο ορθογώνια
+const Q=(()=>{let A=0,Sz=0,Sy=0,Iz=0,Iy=0,Iyz=0;for(const[z,y,b,h]of[[0,0,10,120],[10,0,70,10]]){const a=b*h,u=z+b/2,v=y+h/2;A+=a;Sz+=a*v;Sy+=a*u;Iz+=b*h**3/12+a*v*v;Iy+=h*b**3/12+a*u*u;Iyz+=a*u*v}const yc=Sz/A,zc=Sy/A;return{yc,zc,Iz:Iz-A*yc*yc,Iy:Iy-A*zc*zc,Iyz:Iyz-A*yc*zc}})();
+const LP=[[0,0],[80,0],[80,10],[10,10],[10,120],[0,120]];
+const f2=()=>{const p=+$("r2").value,Mz=-1.8e6*Math.cos(dr(p)),My=-1.8e6*Math.sin(dr(p)),D=Q.Iy*Q.Iz-Q.Iyz**2,a=-(Mz*Q.Iy+My*Q.Iyz)/D,b=(My*Q.Iz+Mz*Q.Iyz)/D,k=-1500*1500/3/2e5,v=a*k,w=b*k,d=Math.hypot(v,w),be=Math.atan(-b/a)*180/Math.PI,sm=Math.max(...LP.map(([z,y])=>Math.abs(a*(y-Q.yc)+b*(z-Q.zc)))),X=z=>232+z*1.05,Y=y=>112-y*1.05,c=Math.cos(dr(be))*90,e=Math.sin(dr(be))*90;
+  out("o2",sgn(p,0).replace("+0","0").replace("−0","0"));out("v2",gr(d)+" mm");out("x2",gr(sm)+" MPa");out("w2",sgn(be)+"°");
+  $("g2").innerHTML=shape(LP,([z,y])=>[X(z-Q.zc),Y(y-Q.yc)])+dl(X(-c),Y(-e),X(c),Y(e))+arrow(X(-Math.sin(dr(p))*96),Y(Math.cos(dr(p))*96),X(-Math.sin(dr(p))*40),Y(Math.cos(dr(p))*40),"red")+arrow(X(0),Y(0),X(w*7),Y(v*7),"green")+tx(8,18,"δύναμη","start","red")+tx(8,38,"μετατόπιση","start","green")+`<text x="8" y="58" style="fill:${AMB};font-weight:600">ουδέτερη γραμμή</text>`;
+  const g=Math.acos(Math.min(1,(w*Math.sin(dr(p))-v*Math.cos(dr(p)))/d))*180/Math.PI;out("s2",g<3?"Η δύναμη είναι σχεδόν σε κύριο επίπεδο και το άκρο την ακολουθεί.":`Το άκρο κινείται ${gr(g,0)}° μακριά από τη διεύθυνση της δύναμης, πάντα κάθετα στον ουδέτερο άξονα.`)};
+on("r2",f2);f2();
+
+// 3. T = Q·a, It = Σbt³/3
+const UP=[[-4,-104],[80,-104],[80,-96],[4,-96],[4,96],[80,96],[80,104],[-4,104]];
+const f3=()=>{const z=+$("r3").value,e=-28.2353,T=6*(z-e),It=360*512/3,ta=Math.abs(T)*1e3*8/It,ph=Math.abs(T)*1e6/(8e4*It)*180/Math.PI,X=v=>150+v*.8,Y=v=>104-v*.72,x=X(z);
+  out("o3",sgn(z).replace("+0,0","0"));out("v3",gr(Math.abs(T),0)+" N·m");out("a3",gr(ta,1)+" MPa");out("b3",gr(ph,1)+"°");
+  $("g3").innerHTML=shape(UP,([a,b])=>[X(a),Y(b)])+arrow(x,4,x,98,"red")+dot(X(e),Y(0),"red")+tx(X(e)-10,Y(0)+22,"O","end","red")+dot(X(18.2),Y(0),"blue")+tx(X(18.2)+4,Y(0)+22,"C","start","blue")+`<path d="M${X(e)} 192H${x}" stroke="var(--pur,#8E3FB8)" stroke-width="3"/>`+tx((X(e)+x)/2+0,211,gr(Math.abs(z-e),0)+" mm");
+  out("s3",Math.abs(z-e)<1.6?"Το φορτίο περνά από το κέντρο διάτμησης: μόνο κάμψη, καθόλου στρέψη.":z<e?"Πέρα από το O η δοκός στρίβει προς την άλλη πλευρά.":Math.abs(z-18)<1.6?"Φορτίο στο κέντρο βάρους: η δοκός στρίβει.":"Όσο πιο μακριά από το O, τόσο μεγαλύτερη στρέψη. Η τάση κάμψης δεν αλλάζει.")};
+on("r3",f3);f3();
+
+// 4. φορτίο και βέλος, από αριθμητική ολοκλήρωση της καμπυλότητας
+const VD=[-0.0,0.6,1.1,1.7,2.3,2.8,3.4,4.0,4.5,5.1,5.7,6.2,6.8,7.4,7.9,8.5,9.0,9.6,10.2,10.7,11.3,11.9,12.4,13.0,13.6,14.1,14.7,15.3,15.8,16.4,17.0,17.5,18.1,18.7,19.2,19.8,20.4,20.9,21.5,22.1,22.6,23.2,23.7,24.3,24.9,25.4,26.0,26.6,27.1,27.7,28.3,28.4,28.6,28.7,28.9,29.1,29.2,29.4,29.5,29.7,29.9,30.0,30.2,30.4,30.6,30.9,31.2,31.6,32.0,32.6,33.2,33.9,34.7,35.6,36.8,38.1,39.7,41.8,44.7,49.0,58.1,59.1,60.1,61.1,62.1,63.1,64.1,65.1,66.1,67.1,68.1,69.1,70.1,71.1,72.1,73.1,74.1,75.1,76.1,77.1,78.1], wl=i=>i<=50?28*i/50:i<=80?28+4.7*(i-50)/30:32.8;
+const f4=()=>{const i=+$("r4").value,w=wl(i),d=VD[i],M=w*36/8,X=v=>40+v*3.4,Y=v=>142-v*3.7,Lp=w>29.1?6*Math.sqrt(1-29.1/w):0;
+  out("o4",gr(w,1));out("v4",gr(M,1)+" kN·m");out("a4",i>80?"αυξάνεται":gr(d,0)+" mm");out("b4",Lp?gr(Lp,1)+" m":"καμία");
+  $("g4").innerHTML=axes(40,328,142,142,8)+[10,20,30].map(v=>tx(34,Y(v)+5,v,"end")).join("")+[25,50].map(v=>tx(X(v),162,v)).join("")+tx(328,162,"βέλος (mm)","end")+`<path d="M40 ${Y(29.1)}H320M40 ${Y(32.8)}H320" stroke="var(--mut)" stroke-width="1.2" stroke-dasharray="6 5"/>`+tx(320,Y(29.1)+17,"πρώτη διαρροή 29,1","end")+tx(44,Y(32.8)-5,"κατάρρευση 32,8","start")+line(VD.map((v,j)=>[X(v),Y(wl(j))]),"green")+dot(X(d),Y(w),"green");
+  out("s4",i>80?"Σχηματίστηκε μηχανισμός: η δοκός κατεβαίνει χωρίς να αυξάνεται το φορτίο.":Lp?"Τα πέλματα διαρρέουν γύρω από το μέσο. Το βέλος μεγαλώνει πιο γρήγορα από το φορτίο.":"Όλη η δοκός είναι ελαστική. Φορτίο και βέλος αυξάνονται ανάλογα.")};
+on("r4",f4);f4();
+}
+</script>
+</body>
+</html>

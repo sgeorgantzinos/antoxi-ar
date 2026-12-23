@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 8: μοντέλα 3Δ και AR</title>
+<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 8 (Διατμητικές τάσεις από τέμνουσα) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα: σανίδες ελεύθερες και κολλημένες, διατμητική τάση σε διατομή I, ξύλινο κιβώτιο με ήλους, διατμητική ροή σε λεπτότοιχες διατομές.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 8: Διατμητικές τάσεις από τέμνουσα</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p></header>
+<main>
+<section id="sanides">
+ <model-viewer id="m1" src="models/kef08_sanides.glb" ios-src="models/kef08_sanides.usdz" alt="Δύο στοίβες από τέσσερις σανίδες, μία ελεύθερη και μία κολλημένη, με το ίδιο φορτίο" camera-controls touch-action="pan-y" camera-orbit="35deg 72deg 90%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Τι κάνει η κόλλα</h2><p class="ref">Ενότητα 8.1, τέσσερις σανίδες 150 × 25 mm, άνοιγμα 3 m, <i>E</i> = 10 GPa</p>
+ <p>Μπροστά οι σανίδες απλώς ακουμπούν και γλιστρούν στα άκρα. Πίσω είναι κολλημένες. Οι μετακινήσεις φαίνονται μεγεθυμένες.</p>
+ <label for="P1">Φορτίο <i>P</i>: <output id="oP1"></output> N</label><input id="P1" type="range" min="0" max="800" step="20" value="500">
+ <div class="vals"><span>Ελεύθερες<br><b class="p" id="v1a"></b><br><b class="p" id="v1b"></b></span><span>Κολλημένες<br><b class="s" id="v1c"></b><br><b class="s" id="v1d"></b></span><span>Τάση στη μεσαία κόλλα<br><b class="t" id="v1e"></b></span></div></div>
+</section>
+<section id="diatomi">
+ <model-viewer id="m2" src="models/kef08_diatomi.glb" ios-src="models/kef08_diatomi.usdz" alt="Διατομή I με χρώματα για τη διατμητική τάση και οριζόντια τομή που μετακινείται" camera-controls touch-action="pan-y" camera-orbit="62deg 74deg 100%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Η τομή κατεβαίνει στον κορμό</h2><p class="ref">Παράδειγμα 8.5, IPE 300 χωρίς καμπυλώσεις</p>
+ <p>Το πορτοκαλί μέρος είναι το <i>A′</i>. Όσο η τομή πλησιάζει τον ουδέτερο άξονα, η <i>S</i> μεγαλώνει. Πιο κάτω μικραίνει ξανά. Τα πάχη στο μοντέλο είναι λίγο μεγαλύτερα.</p>
+ <label for="y2">Ύψος τομής από τον ουδέτερο άξονα: <output id="oy2"></output> mm</label><input id="y2" type="range" min="-139" max="139" step="1" value="60"><label for="Q2">Τέμνουσα <i>Q</i>: <output id="oQ2"></output> kN</label><input id="Q2" type="range" min="0" max="300" step="10" value="180">
+ <div class="vals"><span><i>S</i><br><b id="v2s"></b></span><span><i>τ</i> = <i>QS</i>/<i>It</i><sub>w</sub><br><b class="s" id="v2t"></b></span><span><i>Q</i>/<i>h</i><sub>w</sub><i>t</i><sub>w</sub><br><b class="p" id="v2m"></b></span></div></div>
+</section>
+<section id="kivotio">
+ <model-viewer id="m3" src="models/kef08_kivotio.glb" ios-src="models/kef08_kivotio.usdz" alt="Ξύλινο κιβώτιο από σανίδες, με το επάνω πέλμα να σηκώνεται και τους ήλους ορατούς" camera-controls touch-action="pan-y" camera-orbit="38deg 64deg 95%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Πόσο πυκνά μπαίνουν οι ήλοι;</h2><p class="ref">Παράδειγμα 8.7(α), κιβώτιο 200 × 280 mm, δύο σειρές, 450 N ανά ήλο</p>
+ <div class="btns" id="kb"></div>
+ <label for="u3">Σήκωσε το πέλμα</label><input id="u3" type="range" min="0" max="100" value="40"><label for="Q3">Τέμνουσα <i>Q</i>: <output id="oQ3"></output> kN</label><input id="Q3" type="range" min="0" max="6" step="0.1" value="3">
+ <div class="vals"><span>Ροή <i>q</i><br><b class="t" id="v3q"></b></span><span>Δύναμη ανά ήλο<br><b id="v3f"></b></span></div><p id="v3s" aria-live="polite"></p></div>
+</section>
+<section id="roi">
+ <model-viewer id="m4" src="models/kef08_roi.glb" ios-src="models/kef08_roi.usdz" alt="Λεπτότοιχη διατομή με κινούμενα βέλη που δείχνουν τη διατμητική ροή" camera-controls touch-action="pan-y" camera-orbit="70deg 78deg 105%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Η ροή στα τοιχώματα</h2><p class="ref">Ενότητα 8.5, <i>Q</i> προς τα κάτω</p>
+ <div class="btns" id="rb"></div><p id="v4s" aria-live="polite"></p><p>Όσο μεγαλύτερο το βέλος, τόσο μεγαλύτερη η ροή. Δεν κινείται υλικό: τα βέλη δείχνουν μόνο τη φορά της τάσης.</p>
+ <div class="btns"><button id="pz" aria-pressed="false">Παύση</button></div></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, το κόκκινο κουμπί τοποθετεί το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>v.toFixed(n).replace(".",",");
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed){
+  document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+  for(const i of ["m1","m2","m3","m4"]){const m=$(i),b=document.createElement("button");b.slot="ar-button";b.className="arb";b.textContent="Δες το σε AR";m.append(b);
+    m.setAttribute("ar","");m.setAttribute("ar-modes","scene-viewer webxr quick-look");m.setAttribute("ar-scale","auto")}
+}
+// Τα μοντέλα έχουν αποθηκευμένη κίνηση με 24 καρέ το δευτερόλεπτο.
+const at={}, seek=(id,t)=>{at[id]=t;const m=$(id);if(m.loaded)m.currentTime=t};
+for(const id of ["m1","m2","m3","m4"])$(id).addEventListener("load",()=>{const m=$(id);m.play();m.pause();m.currentTime=at[id]??0});
+const on=(ids,f)=>{ids.forEach(i=>$(i).addEventListener("input",f));f()};
+
+on(["P1"],()=>{const P=+$("P1").value,b=150,t=25,L=3000,E=10000,M=P*L/4,I=b*(4*t)**3/12;
+  $("oP1").value=P;$("v1a").textContent="σ = "+gr(M/4*6/(b*t*t))+" MPa";$("v1b").textContent="βέλος "+gr(P*L**3/(48*E*I/16))+" mm";$("v1c").textContent="σ = "+gr(M*2*t/I)+" MPa";$("v1d").textContent="βέλος "+gr(P*L**3/(48*E*I))+" mm";
+  $("v1e").textContent=gr(1.5*P/2/(b*4*t),3)+" MPa";seek("m1",Math.min(P/800*60,59.9)/24)});
+
+on(["y2","Q2"],()=>{const y=+$("y2").value,Q=+$("Q2").value,h=300,bf=150,tw=7.1,tf=10.7,hw=h-2*tf,I=(bf*h**3-(bf-tw)*hw**3)/12,S=bf*tf*(h-tf)/2+tw/2*(hw*hw/4-y*y);
+  $("oy2").value=(y<0?"−":"")+Math.abs(y);$("oQ2").value=Q;$("v2s").textContent=gr(S/1e3,0)+"·10³ mm³";$("v2t").textContent=gr(Q*1e3*S/(I*tw))+" MPa";$("v2m").textContent=gr(Q*1e3/(hw*tw))+" MPa";
+  seek("m2",Math.min((hw/2-y)/hw*60,59.9)/24)});
+
+const SB=[60,90,120,180];let k3=1;
+const f3=()=>{const Q=+$("Q3").value,I=(200*280**3-120*200**3)/12,q=Q*1e3*960e3/I,F=q*SB[k3]/2;
+  [...$("kb").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===k3));$("oQ3").value=gr(Q);$("v3q").textContent=gr(q)+" N/mm";$("v3f").textContent=gr(F,0)+" N";$("v3f").className=F>450?"p":"s";
+  $("v3s").textContent=F>450?"Ο ήλος δεν αντέχει. Χρειάζεται μικρότερη απόσταση.":"Κάτω από τα 450 N, οι ήλοι επαρκούν.";seek("m3",k3+(.02+$("u3").value/100*19.9)/24)};
+SB.forEach((s,k)=>{const b=document.createElement("button");b.textContent="ανά "+s+" mm";b.addEventListener("click",()=>{k3=k;f3()});$("kb").append(b)});on(["Q3","u3"],f3);
+
+const R=[["Διατομή I","Οι ροές των δύο μισών πελμάτων ενώνονται στον κορμό. Στο κάτω πέλμα χωρίζουν ξανά."],["Κοίλη","Στα κόκκινα σημεία η ροή είναι μηδέν λόγω συμμετρίας. Οι δύο κορμοί μοιράζονται την Q."],["Διατομή U","Η ροή διατρέχει τη διατομή από τη μία άκρη ως την άλλη. Οι δυνάμεις των πελμάτων σχηματίζουν ζεύγος που στρίβει τη δοκό."],["Διατομή T","Ο κορμός τελειώνει σε ελεύθερη άκρη, άρα εκεί η ροή μηδενίζεται."]];
+let k4=0,run=!matchMedia("(prefers-reduced-motion:reduce)").matches,t0=performance.now(),ph=.3;
+const f4=()=>{[...$("rb").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===k4));$("v4s").textContent=R[k4][1];seek("m4",k4+.01+ph*.86)};
+R.forEach(([n],k)=>{const b=document.createElement("button");b.textContent=n;b.addEventListener("click",()=>{k4=k;f4()});$("rb").append(b)});f4();
+const pz=()=>{$("pz").textContent=run?"Παύση":"Κίνηση"};pz();$("pz").addEventListener("click",()=>{run=!run;pz()});
+let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe($("m4"));
+(function tick(t){const dt=Math.min(.1,(t-t0)/1000);t0=t;if(run&&vis&&dt>0){ph=(ph+dt*.7)%1;seek("m4",k4+.01+ph*.86)}requestAnimationFrame(tick)})(t0);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 5: μοντέλα 3Δ και AR</title>
+<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 5 (Στρέψη) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα: άτρακτος που στρέφεται, τάσεις σε συμπαγή και κοίλη διατομή, κλειστός σωλήνας και σωλήνας με σχισμή, στρέβλωση τετραγωνικής ράβδου.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 5: Στρέψη</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p></header>
+<main>
+<section id="atraktos">
+ <model-viewer id="m1" src="models/kef05_atraktos.glb" ios-src="models/kef05_atraktos.usdz" alt="Πακτωμένη κυκλική άτρακτος που στρέφεται, με πλέγμα στην επιφάνεια" camera-controls touch-action="pan-y" camera-orbit="40deg 68deg 84%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Η άτρακτος στρίβει</h2><p class="ref">Ενότητες 5.1 έως 5.3, χαλύβδινη άτρακτος με <i>G</i> = 80 GPa</p>
+ <p>Η κόκκινη γραμμή είναι η αρχική θέση της πράσινης. Στο μοντέλο η στροφή φαίνεται δέκα φορές μεγαλύτερη, μέχρι 60°.</p>
+ <label for="T1">Ροπή <i>T</i>: <output id="oT1"></output> kN·m</label><input id="T1" type="range" min="0" max="3" step="0.1" value="1.5"><label for="d1">Διάμετρος <i>d</i>: <output id="od1"></output> mm</label><input id="d1" type="range" min="40" max="90" step="1" value="50"><label for="L1">Μήκος <i>L</i>: <output id="oL1"></output> m</label><input id="L1" type="range" min="0.5" max="3" step="0.1" value="1">
+ <div class="vals"><span><i>τ</i><sub>max</sub> = 16<i>T</i>/π<i>d</i>³<br><b class="s" id="v1t"></b></span><span><i>φ</i> = <i>TL</i>/<i>GJ</i><br><b class="t" id="v1f"></b></span></div></div>
+</section>
+<section id="tasi">
+ <model-viewer id="m2" src="models/kef05_tasi.glb" ios-src="models/kef05_tasi.usdz" alt="Διατομή ατράκτου με τη διατμητική τάση σε χρώματα και βέλη" camera-controls touch-action="pan-y" camera-orbit="62deg 74deg 105%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Συμπαγής ή κοίλη;</h2><p class="ref">Ενότητα 5.2, ίδια εξωτερική διάμετρος και ίδια ροπή</p>
+ <p>Το μπλε υλικό έχει μικρή τάση. Αν το αφαιρέσουμε, χάνουμε πολύ βάρος και λίγη αντοχή.</p>
+ <div class="btns" id="kb"></div>
+ <div class="vals"><span>Βάρος<br><b class="s" id="v2m"></b></span><span>Μέγιστη τάση<br><b class="p" id="v2t"></b></span></div><p id="v2s" aria-live="polite"></p></div>
+</section>
+<section id="schismi">
+ <model-viewer id="m3" src="models/kef05_schismi.glb" ios-src="models/kef05_schismi.usdz" alt="Κλειστός σωλήνας και σωλήνας με σχισμή με την ίδια ροπή" camera-controls touch-action="pan-y" camera-orbit="40deg 52deg 84%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Μια σχισμή αλλάζει τα πάντα</h2><p class="ref">Παράδειγμα 5.17, μέση ακτίνα 30 mm, πάχος 3 mm, μήκος 180 mm</p>
+ <p>Οι δύο σωλήνες έχουν την ίδια ροπή. Στον ανοικτό τα δύο χείλη γλιστρούν το ένα δίπλα στο άλλο. Η στροφή φαίνεται πέντε φορές μεγαλύτερη.</p>
+ <label for="T3">Ροπή <i>T</i>: <output id="oT3"></output> N·m</label><input id="T3" type="range" min="0" max="80" step="1" value="50">
+ <div class="vals"><span>Κλειστός<br><b class="s" id="v3a"></b><br><b class="t" id="v3b"></b></span><span>Με σχισμή<br><b class="p" id="v3c"></b><br><b class="t" id="v3d"></b></span></div></div>
+</section>
+<section id="orthogoniki">
+ <model-viewer id="m4" src="models/kef05_orthogoniki.glb" ios-src="models/kef05_orthogoniki.usdz" alt="Τετραγωνική ράβδος σε στρέψη, με χρώματα για τη διατμητική τάση" camera-controls touch-action="pan-y" camera-orbit="46deg 64deg 84%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Η τετραγωνική διατομή στρεβλώνεται</h2><p class="ref">Ενότητα 5.8, χαλύβδινη ράβδος μήκους 1 m</p>
+ <p>Οι ακμές μένουν μπλε: εκεί η τάση είναι μηδέν. Η μέγιστη βρίσκεται στο μέσο κάθε πλευράς. Η στροφή φαίνεται πέντε φορές μεγαλύτερη και η στρέβλωση ακόμη περισσότερο.</p>
+ <label for="T4">Ροπή <i>T</i>: <output id="oT4"></output> N·m</label><input id="T4" type="range" min="0" max="1000" step="10" value="400"><label for="a4">Πλευρά <i>a</i>: <output id="oa4"></output> mm</label><input id="a4" type="range" min="25" max="50" step="1" value="30">
+ <div class="vals"><span><i>τ</i><sub>max</sub><br><b class="s" id="v4t"></b></span><span><i>φ</i><br><b class="t" id="v4f"></b></span><span>Κύκλος ίδιου εμβαδού<br><b id="v4c"></b></span></div></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, το κόκκινο κουμπί τοποθετεί το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>v.toFixed(n).replace(".",","), deg=180/Math.PI, G=80000;
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed){
+  document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+  for(const i of ["m1","m2","m3","m4"]){const m=$(i),b=document.createElement("button");b.slot="ar-button";b.className="arb";b.textContent="Δες το σε AR";m.append(b);
+    m.setAttribute("ar","");m.setAttribute("ar-modes","scene-viewer webxr quick-look");m.setAttribute("ar-scale","auto")}
+}
+// Τα μοντέλα έχουν αποθηκευμένη κίνηση με 24 καρέ το δευτερόλεπτο. Ένα καρέ αντιστοιχεί σε μία μοίρα στροφής.
+const at={}, seek=(id,t)=>{at[id]=t;const m=$(id);if(m.loaded)m.currentTime=t};
+for(const id of ["m1","m2","m3","m4"])$(id).addEventListener("load",()=>{const m=$(id);m.play();m.pause();m.currentTime=at[id]??0});
+const frame=d=>Math.min(d,59.9)/24, on=(ids,f)=>{ids.forEach(i=>$(i).addEventListener("input",f));f()};
+
+on(["T1","d1","L1"],()=>{const T=+$("T1").value,d=+$("d1").value,L=+$("L1").value,f=T*1e6*L*1e3/(G*Math.PI*d**4/32)*deg;
+  $("oT1").value=gr(T);$("od1").value=d;$("oL1").value=gr(L);$("v1t").textContent=gr(16e6*T/(Math.PI*d**3))+" MPa";$("v1f").textContent=gr(f,2)+"°";seek("m1",frame(10*f))});
+
+const V=[["Συμπαγής",0],["0,5",.5],["0,7",.7],["0,85",.85]];
+const show=k=>{const q=V[k][1],m=100*(1-q*q),t=100/(1-q**4);[...$("kb").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===k));
+  $("v2m").textContent=gr(m,0)+" %";$("v2t").textContent=gr(t,0)+" %";
+  $("v2s").textContent=k?`Με οπή dᵢ/dₒ = ${V[k][0]} γλιτώνουμε ${gr(100-m,0)} % του βάρους και η τάση αυξάνεται κατά ${gr(t-100,0)} %.`:"Η τάση είναι μηδέν στο κέντρο και μέγιστη στην επιφάνεια.";seek("m2",k+.5)};
+V.forEach(([n],k)=>{const b=document.createElement("button");b.textContent=k?"dᵢ/dₒ = "+n:n;b.addEventListener("click",()=>show(k));$("kb").append(b)});show(0);
+
+on(["T3"],()=>{const T=+$("T3").value,r=30,t=3,L=180,tk=T*1e3/(2*Math.PI*r*r*t),fk=T*1e3*L/(G*2*Math.PI*r**3*t)*deg,I=2*Math.PI*r*t**3/3,to=T*1e3*t/I,fo=T*1e3*L/(G*I)*deg;
+  $("oT3").value=T;$("v3a").textContent=gr(tk)+" MPa";$("v3b").textContent=gr(fk,3)+"°";$("v3c").textContent=gr(to)+" MPa";$("v3d").textContent=gr(fo,2)+"°";seek("m3",Math.min(5*fo,29.9)/24)});
+
+on(["T4","a4"],()=>{const T=+$("T4").value,a=+$("a4").value,t=4.81*T*1e3/a**3,f=7.10*T*1e6/(a**4*G)*deg,d=a*Math.sqrt(4/Math.PI);
+  $("oT4").value=T;$("oa4").value=a;$("v4t").textContent=gr(t)+" MPa";$("v4f").textContent=gr(f,2)+"°";$("v4c").textContent=gr(16e3*T/(Math.PI*d**3))+" MPa";seek("m4",frame(5*f))});
+}
+</script>
+</body>
+</html>

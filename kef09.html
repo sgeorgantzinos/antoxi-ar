@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 9: Μετασχηματισμός τάσεων</title>
+<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 9 (Μετασχηματισμός τάσεων) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα: στοιχείο που στρέφεται με τον κύκλο Mohr, σωλήνας με ελικοειδή ραφή, ρωγμή σε ψαθυρή ράβδο.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 9: Μετασχηματισμός τάσεων</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p></header>
+<main>
+<section id="stoixeio">
+ <model-viewer id="m1" src="models/kef09_stoixeio.glb" ios-src="models/kef09_stoixeio.usdz" alt="Στοιχείο με τάσεις που στρέφεται και δίπλα ο κύκλος Mohr" camera-controls touch-action="pan-y" camera-orbit="0deg 90deg 82%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Το στοιχείο στρέφεται, οι τάσεις αλλάζουν</h2><p class="ref">Παράδειγμα 9.3: σ<sub>x</sub> = 80, σ<sub>y</sub> = −40, τ<sub>xy</sub> = 30 MPa. Όταν το στοιχείο στρέφεται κατά θ, η ακτίνα του κύκλου στρέφεται κατά 2θ.</p>
+ <label for="r1">Γωνία θ: <output id="o1"></output>°</label><input id="r1" type="range" min="0" max="180" step="0.5" value="30">
+ <div class="vals"><span>σ<sub>x′</sub><br><b class="s" id="sx"></b></span><span>σ<sub>y′</sub><br><b class="s" id="sy"></b></span><span>τ<sub>x′y′</sub><br><b class="t" id="tx"></b></span><span>σ<sub>x′</sub> + σ<sub>y′</sub><br><b id="su"></b></span></div>
+ <p id="s1" aria-live="polite"></p></div>
+</section>
+<section id="solinas">
+ <model-viewer id="m2" src="models/kef09_solinas.glb" ios-src="models/kef09_solinas.usdz" alt="Σωλήνας με ελικοειδή ραφή και το στοιχείο πάνω στη ραφή" camera-controls touch-action="pan-y" camera-orbit="12deg 80deg 85%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Η φορά της ροπής αλλάζει τη ραφή</h2><p class="ref">Παράδειγμα 9.4: σωλήνας 200 × 6 mm, δύναμη 150 kN, ροπή 9 kN·m. Το στοιχείο έχει δύο έδρες παράλληλες με τη ραφή.</p>
+ <div class="btns" id="kb"></div>
+ <label for="r2">Γωνία της ραφής με τον άξονα: <output id="o2"></output>°</label><input id="r2" type="range" min="30" max="75" step="5" value="55">
+ <div class="vals"><span>σ κάθετα στη ραφή<br><b class="s" id="sn"></b></span><span>|τ| στη ραφή<br><b class="t" id="tn"></b></span></div>
+ <p id="s2" aria-live="polite"></p></div>
+</section>
+<section id="rogmi">
+ <model-viewer id="m3" src="models/kef09_rogmi.glb" ios-src="models/kef09_rogmi.usdz" alt="Ψαθυρή ράβδος σε εφελκυσμό και στρέψη με τη ρωγμή" camera-controls touch-action="pan-y" camera-orbit="8deg 80deg 72%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Η ρωγμή ακολουθεί τη σ₁</h2><p class="ref">Ράβδος από ψαθυρό υλικό. Η ρωγμή ανοίγει κάθετα στη μέγιστη εφελκυστική τάση. Στο Παράδειγμα 9.8 ο λόγος τ/σ είναι 1,33.</p>
+ <label for="r3">Μερίδιο της στρέψης: <output id="o3"></output> %</label><input id="r3" type="range" min="0" max="100" step="10" value="60">
+ <div class="vals"><span>σ από τον εφελκυσμό<br><b class="s" id="q1"></b></span><span>τ από τη στρέψη<br><b class="t" id="q2"></b></span><span>σ₁<br><b class="s" id="q3"></b></span><span>Ρωγμή με τον άξονα<br><b id="q4"></b></span></div>
+ <p id="s3" aria-live="polite"></p></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, το κόκκινο κουμπί τοποθετεί το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>v.toFixed(n).replace(".",",").replace("-","−");
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed){
+  document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+  for(const i of ["m1","m2","m3"]){const m=$(i),b=document.createElement("button");b.slot="ar-button";b.className="arb";b.textContent="Δες το σε AR";m.append(b);
+    m.setAttribute("ar","");m.setAttribute("ar-modes","scene-viewer webxr quick-look");m.setAttribute("ar-scale","auto")}
+}
+// Η θέση του ρυθμιστή ορίζει τη χρονική στιγμή της κίνησης που είναι αποθηκευμένη στο μοντέλο.
+const link=(m,inp,time)=>{const set=()=>{if(m.loaded)m.currentTime=time()};m.addEventListener("load",()=>{m.play();m.pause();set()});inp.addEventListener("input",set);return set};
+// τάσεις στο επίπεδο με κάθετη στη γωνία th
+const rot=(x,y,t,th)=>{const a=th*Math.PI/90,c=(x+y)/2,h=(x-y)/2,n=c+h*Math.cos(a)+t*Math.sin(a);return[n,2*c-n,-h*Math.sin(a)+t*Math.cos(a)]};
+const MP=" MPa";
+link($("m1"),$("r1"),()=>Math.min(+$("r1").value/180*2.5,2.499));
+const st=()=>{const th=+$("r1").value,[x,y,t]=rot(80,-40,30,th),n=(a,b)=>Math.abs(a-b)<.76;$("o1").value=gr(th);$("sx").textContent=gr(x)+MP;$("sy").textContent=gr(y)+MP;$("tx").textContent=gr(t)+MP;$("su").textContent=gr(x+y)+MP;
+  $("s1").textContent=n(th,13.3)?"Κύριες διευθύνσεις: η διατμητική τάση μηδενίζεται και η σx′ παίρνει τη μέγιστη τιμή της, 87,1 MPa.":n(th,103.3)?"Πάλι κύριες διευθύνσεις: τώρα η σx′ είναι η ελάχιστη, −47,1 MPa.":n(th,58.3)||n(th,148.3)?"Εδώ η διατμητική τάση είναι μέγιστη κατά μέτρο, 67,1 MPa. Οι δύο ορθές τάσεις είναι ίσες με 20 MPa.":n(th,90)?"Σε 90° οι δύο ορθές τάσεις έχουν αλλάξει θέση και η τ έχει αλλάξει πρόσημο.":"Το άθροισμα των ορθών τάσεων δεν αλλάζει, όποια κι αν είναι η γωνία."};
+$("r1").addEventListener("input",st);st();
+let k=0;const at=(i)=>(i*12+5)/24;
+const s2=link($("m2"),$("r2"),()=>at((+$("r2").value-30)/5+10*k));
+const so=()=>{const a=+$("r2").value,v=rot(41.02,0,k?-26.13:26.13,a-90);$("o2").value=a;$("sn").textContent=gr(v[0])+MP;$("tn").textContent=gr(Math.abs(v[2]))+MP;
+  $("s2").textContent=v[0]<0?"Η ραφή θλίβεται ελαφρά: η στρέψη υπερκαλύπτει τον εφελκυσμό.":k?"Με αυτή τη φορά η στρέψη τραβά τη ραφή και προστίθεται στον εφελκυσμό.":"Με αυτή τη φορά η στρέψη πιέζει τη ραφή και αφαιρείται από τον εφελκυσμό.";
+  [...$("kb").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===k));s2()};
+["Ροπή όπως στο σχήμα","Αντίθετη ροπή"].forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.addEventListener("click",()=>{k=i;so()});$("kb").append(b)});
+$("r2").addEventListener("input",so);so();
+link($("m3"),$("r3"),()=>at(+$("r3").value/10));
+const ro=()=>{const p=+$("r3").value/100,s=100*(1-p),t=100*p,s1=s/2+Math.hypot(s/2,t),b=90-Math.atan2(t,s/2)*90/Math.PI;$("o3").value=gr(100*p,0);$("q1").textContent=gr(s,0)+MP;$("q2").textContent=gr(t,0)+MP;$("q3").textContent=gr(s1)+MP;$("q4").textContent=gr(b)+"°";
+  $("s3").textContent=p===0?"Καθαρός εφελκυσμός: η ρωγμή είναι κάθετη στον άξονα.":p===1?"Καθαρή στρέψη: η ρωγμή ακολουθεί έλικα στις 45°.":"Όσο μεγαλώνει η στρέψη, τόσο γέρνει η ρωγμή προς τις 45°."};
+$("r3").addEventListener("input",ro);ro();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 4: μοντέλα 3Δ και AR</title>
+<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 4 (Αξονική καταπόνηση) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα που περιστρέφονται με το δάχτυλο: κλιμακωτή ράβδος, δοκός σε δύο ράβδους, θέρμανση με κενό, λάμα με οπή.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+.ramp{height:14px;border-radius:7px;background:linear-gradient(90deg,#2B6CC4,#35B6C9 28%,#7CC862 52%,#F6C445 76%,#DE3A2B)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 4: Αξονική καταπόνηση</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p></header>
+<main>
+<section id="ravdos">
+ <model-viewer id="m1" src="models/kef04_ravdos.glb" ios-src="models/kef04_ravdos.usdz" alt="Κλιμακωτή ράβδος με τρία φορτία που παραμορφώνεται" camera-controls touch-action="pan-y" camera-orbit="20deg 72deg 112%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Κάθε διατομή μετακινείται αλλιώς</h2><p class="ref">Παράδειγμα 4.2</p>
+ <p>Οι γκρίζες γραμμές δείχνουν την αρχική θέση των B, C και D. Οι πράσινοι δείκτες δείχνουν τη νέα.</p>
+ <label for="r1">Φορτίο: <output id="o1"></output> %</label><input id="r1" type="range" min="0" max="100" value="100">
+ <div class="vals"><span><i>u<sub>B</sub></i><br><b class="t" id="ub"></b></span><span><i>u<sub>C</sub></i><br><b class="t" id="uc"></b></span><span><i>u<sub>D</sub></i><br><b class="t" id="ud"></b></span></div>
+ <svg id="g1" viewBox="0 0 340 150" role="img" aria-label="Διάγραμμα μετατοπίσεων κατά μήκος της ράβδου"></svg>
+ <p>Το B πηγαίνει αριστερά, ενώ το D πηγαίνει δεξιά. Στο μοντέλο οι μετατοπίσεις είναι μεγεθυμένες 300 φορές.</p></div>
+</section>
+<section id="dokos">
+ <model-viewer id="m2" src="models/kef04_dokos.glb" ios-src="models/kef04_dokos.usdz" alt="Άκαμπτη δοκός που κρέμεται από δύο ράβδους" camera-controls touch-action="pan-y" camera-orbit="22deg 74deg 100%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Το φορτίο μοιράζεται στις ράβδους</h2><p class="ref">Παράδειγμα 4.10, με <i>P</i> = 50 kN</p>
+ <label for="r2">Απόσταση φορτίου από το A: <output id="o2"></output> m</label><input id="r2" type="range" min="0" max="60" value="32">
+ <div class="vals"><span><i>N<sub>B</sub></i><br><b class="t" id="nb"></b></span><span><i>N<sub>C</sub></i><br><b class="t" id="nc"></b></span><span>Αντίδραση στο A<br><b class="s" id="ra"></b></span></div>
+ <svg id="g2" viewBox="0 0 340 160" role="img" aria-label="Δυνάμεις των ράβδων και αντίδραση ως προς τη θέση του φορτίου"></svg>
+ <p id="s2" aria-live="polite"></p></div>
+</section>
+<section id="thermo">
+ <model-viewer id="m3" src="models/kef04_thermo.glb" ios-src="models/kef04_thermo.usdz" alt="Ράβδος που θερμαίνεται ανάμεσα σε δύο τοίχους με κενό" camera-controls touch-action="pan-y" camera-orbit="6deg 74deg 104%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Πρώτα κλείνει το κενό, μετά έρχεται η τάση</h2><p class="ref">Ενότητα 4.5. Χάλυβας, <i>L</i> = 1000 mm, κενό Δ = 0,3 mm</p>
+ <label for="r3">Θέρμανση Δ<i>T</i> = <output id="o3"></output> °C</label><input id="r3" type="range" min="0" max="60" value="15">
+ <div class="vals"><span>Επιμήκυνση<br><b class="t" id="dl"></b></span><span>Τάση <i>σ</i><br><b class="s" id="sg"></b></span></div>
+ <svg id="g3" viewBox="0 0 340 150" role="img" aria-label="Θλιπτική τάση ως προς τη θερμοκρασία"></svg>
+ <p id="s3" aria-live="polite"></p></div>
+</section>
+<section id="opi">
+ <model-viewer id="m4" src="models/kef04_opi_20.glb" ios-src="models/kef04_opi_20.usdz" alt="Λάμα με κεντρική οπή, χρωματισμένη με την ορθή τάση" camera-controls touch-action="pan-y" camera-orbit="22deg 72deg 100%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Η τάση κοκκινίζει δίπλα στην οπή</h2><p class="ref">Παράδειγμα 4.15. Λάμα 100 × 10 mm, οπή 20 mm, 80 kN</p>
+ <b id="dq">Διάμετρος οπής</b><div class="btns" id="kb" role="group" aria-labelledby="dq"></div>
+ <label for="r4">Φορτίο <i>P</i> = <output id="o4"></output> kN</label><input id="r4" type="range" min="10" max="120" value="80">
+ <div class="vals"><span>Μακριά από την οπή<br><b id="s0"></b></span><span>Μέση στη στενή διατομή<br><b id="sn"></b></span><span>Μέγιστη, <i>K</i> = <span id="k"></span><br><b class="p" id="sm"></b></span></div>
+ <div class="ramp" aria-hidden="true"></div><div class="ends" style="margin-top:4px"><span>0</span><span id="r5"></span></div>
+ <p>Τα χρώματα προέρχονται από υπολογισμό με πεπερασμένα στοιχεία. Το κόκκινο αντιστοιχεί πάντα στη μέγιστη τάση του μοντέλου.</p></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, το κόκκινο κουμπί τοποθετεί το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>v.toFixed(n).replace(".",","), rad=Math.PI/180;
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed){
+  document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+  for(const i of ["m1","m2","m3","m4"]){const m=$(i),b=document.createElement("button");b.slot="ar-button";b.className="arb";b.textContent="Δες το σε AR";m.append(b);
+    m.setAttribute("ar","");m.setAttribute("ar-modes","scene-viewer webxr quick-look");m.setAttribute("ar-scale","auto")}
+}
+// Η θέση του ρυθμιστή ορίζει τη χρονική στιγμή της κίνησης που είναι αποθηκευμένη στο μοντέλο.
+const link=(mv,inp,time)=>{const set=()=>{if(mv.loaded)mv.currentTime=time(+inp.value)};
+  mv.addEventListener("load",()=>{mv.play();mv.pause();set()});inp.addEventListener("input",set)};
+const out=(i,v)=>$(i).textContent=v, sgn=(v,n)=>(v<0&&+v.toFixed(n)!==0?"−":"")+gr(Math.abs(v),n);
+link($("m1"),$("r1"),v=>v/100*60/24);link($("m2"),$("r2"),v=>v/24);link($("m3"),$("r3"),v=>v/24);
+const line=(p,c)=>`<path d="M${p.map(q=>q.map(v=>v.toFixed(1)).join(" ")).join("L")}" fill="none" stroke="var(--${c})" stroke-width="3" stroke-linejoin="round"/>`;
+const axes=(x0,x1,y0,yb,yt)=>`<path d="M${x0} ${yt}V${yb}M${x0} ${y0}H${x1}" fill="none" stroke="var(--line)" stroke-width="1.5"/>`;
+const tx=(x,y,t,a="middle",c="")=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}"${c?` style="fill:var(--${c});font-weight:600"`:""}>${t}</text>`;
+const dot=(x,y,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="var(--${c})"/>`;
+
+const f1=()=>{const q=+$("r1").value/100,X=v=>40+v*.18,Y=u=>108-u*140,u=[0,-.1*q,.2*q,.6*q],x=[0,500,1100,1500];out("o1",$("r1").value);
+  ["ub","uc","ud"].forEach((i,k)=>out(i,sgn(u[k+1],2)+" mm"));
+  $("g1").innerHTML=axes(40,322,Y(0),130,12)+tx(34,Y(0)+5,"0","end")+tx(34,Y(.6)+5,"0,6","end")+line(x.map((v,k)=>[X(v),Y(u[k])]),"green")+x.map((v,k)=>dot(X(v),Y(u[k]),"green")+tx(X(v),146,"ABCD"[k])).join("")+tx(48,18,"u (mm)","start","green")};
+$("r1").addEventListener("input",f1);f1();
+
+const RAMP=[[0,43,108,196],[.28,53,182,201],[.52,124,200,98],[.76,246,196,69],[1,222,58,43]], linr=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};
+const ramp=v=>{v=Math.max(0,Math.min(1,v));let i=1;while(RAMP[i][0]<v)i++;const a=RAMP[i-1],b=RAMP[i],t=(v-a[0])/(b[0]-a[0]);return[1,2,3].map(k=>linr(a[k]+(b[k]-a[k])*t)).concat(1)};
+const paint=(m,n,c)=>{for(const q of m.model?.materials??[])if(q.name===n)q.pbrMetallicRoughness.setBaseColorFactor(c)};
+const f2=()=>{const a=.4+.05*$("r2").value,B=5*a,C=15*a,A=50-20*a,X=v=>40+v*78,Y=n=>100-n*1.6;out("o2",gr(a,2));out("nb",gr(B)+" kN");out("nc",gr(C)+" kN");out("ra",gr(Math.abs(A))+" kN "+(Math.abs(A)<.05?"":A>0?"↑":"↓"));
+  $("g2").innerHTML=axes(40,318,Y(0),142,12)+`<path d="M${X(a)} 142V12" stroke="var(--mut)" stroke-dasharray="4 4"/>`+[0,50].map(v=>tx(34,Y(v)+5,v,"end")).join("")+[1,2,3].map(v=>tx(X(v),158,v+" m")).join("")
+  +line([[X(0),Y(0)],[X(3.4),Y(17)]],"green")+line([[X(0),Y(0)],[X(3.4),Y(51)]],"green")+line([[X(0),Y(50)],[X(3.4),Y(-18)]],"blue")+dot(X(a),Y(B),"green")+dot(X(a),Y(C),"green")+dot(X(a),Y(A),"blue")
+  +tx(X(3.4)+6,Y(51)+5,"C","start","green")+tx(X(3.4)+6,Y(17)+5,"B","start","green")+tx(X(3.4)+6,Y(-18)+5,"A","start","blue")+tx(48,16,"Δυνάμεις (kN)","start");
+  out("s2",(Math.abs(A)<.05?"Εδώ η άρθρωση δεν παίρνει καθόλου δύναμη. ":A<0?"Η άρθρωση τραβά τώρα τη δοκό προς τα κάτω. ":"")+"Η ράβδος C παίρνει πάντα τριπλάσια δύναμη από τη B, γιατί επιμηκύνεται τριπλάσια.");
+  paint($("m2"),"rodB",ramp(B/51));paint($("m2"),"rodC",ramp(C/51))};
+$("r2").addEventListener("input",f2);$("m2").addEventListener("load",f2);f2();
+
+const f3=()=>{const t=+$("r3").value,d=Math.min(.012*t,.3),s=t>25?-2.4*(t-25):0,X=v=>44+v*4.5,Y=v=>124-v*1.2;out("o3",t);out("dl",gr(d,2)+" mm");out("sg",sgn(s,0)+" MPa");
+  $("g3").innerHTML=axes(44,322,Y(0),Y(0),12)+`<path d="M${X(25)} ${Y(0)}V20" stroke="var(--mut)" stroke-dasharray="4 4"/>`+[0,40,80].map(v=>tx(38,Y(v)+5,v,"end")).join("")+[0,25,60].map(v=>tx(X(v),144,v+" °C")).join("")+line([[X(0),Y(0)],[X(25),Y(0)],[X(60),Y(84)]],"blue")+dot(X(t),Y(-s),"blue")+tx(52,18,"Θλίψη (MPa)","start","blue");
+  out("s3",t<25?"Η ράβδος μεγαλώνει ελεύθερα. Δεν υπάρχει τάση.":t===25?"Η ράβδος μόλις ακουμπά στον τοίχο.":"Το κενό έκλεισε. Κάθε επιπλέον βαθμός προσθέτει θλίψη 2,4 MPa.");
+  const q=t/60,c=(a,b)=>linr(a+(b-a)*q);paint($("m3"),"bar",[c(150,232),c(170,92),c(190,50),1])};
+$("r3").addEventListener("input",f3);$("m3").addEventListener("load",f3);f3();
+
+let D=20;const f4=()=>{const P=+$("r4").value,r=D/100,K=3-3.14*r+3.667*r*r-1.527*r**3,n=P*1000/((100-D)*10);out("o4",P);out("s0",gr(P,0)+" MPa");out("sn",gr(n,0)+" MPa");out("k",gr(K,2));out("sm",gr(K*n,0)+" MPa");out("r5",gr(K*n,0)+" MPa")};
+[10,20,30,50].forEach(d=>{const b=document.createElement("button");b.textContent=d+" mm";b.setAttribute("aria-pressed",d===D);b.addEventListener("click",()=>{D=d;[...$("kb").children].forEach(q=>q.setAttribute("aria-pressed",q===b));
+  const m=$("m4");m.setAttribute("ios-src",`models/kef04_opi_${d}.usdz`);m.src=`models/kef04_opi_${d}.glb`;f4()});$("kb").append(b)});
+$("r4").addEventListener("input",f4);f4();
+}
+</script>
+</body>
+</html>

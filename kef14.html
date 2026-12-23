@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 14: μοντέλα 3Δ και AR</title>
+<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 14 (Βέλη κάμψης) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα που περιστρέφονται με το δάχτυλο: βατήρας, δοκός με φορτίο που μετακινείται, δοκός με προέχον άκρο, άτρακτος με οδοντωτό τροχό.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+.ramp{height:14px;border-radius:7px;background:linear-gradient(90deg,#2B6CC4,#35B6C9 28%,#7CC862 52%,#F6C445 76%,#DE3A2B)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 14: Βέλη κάμψης</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p></header>
+<main>
+<section id="vatiras">
+ <model-viewer id="m1" src="models/kef14_vatiras.glb" ios-src="models/kef14_vatiras.usdz" alt="Βατήρας κολυμβητηρίου με αθλητή που περπατά προς το άκρο" camera-controls touch-action="pan-y" camera-orbit="20deg 80deg 88%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Κάθε βήμα προς το άκρο μετρά περισσότερο</h2><p class="ref">Ενδεικτικές τιμές: μήκος 4,80 m, στηρίξεις στο A και στα 1,60 m, <i>EI</i> = 30 kN·m², αθλητής 750 N</p>
+ <label for="r1">Θέση αθλητή <i>x</i> = <output id="o1"></output> m από το A</label><input id="r1" type="range" min="1.6" max="4.8" step="0.04" value="4.4">
+ <div class="vals"><span>Βέλος στο άκρο<br><b class="t" id="v1"></b></span><span>Ροπή στη στήριξη B<br><b class="p" id="n1"></b></span></div>
+ <svg id="g1" viewBox="0 0 340 170" role="img" aria-label="Βέλος του άκρου ως προς τη θέση του αθλητή"></svg>
+ <p id="s1" aria-live="polite"></p><p class="ref">Το βέλος στο μοντέλο είναι μεγεθυμένο 2 φορές.</p></div>
+</section>
+<section id="dokos">
+ <model-viewer id="m2" src="models/kef14_dokos.glb" ios-src="models/kef14_dokos.usdz" alt="Αμφιέρειστη δοκός με δύναμη που μετακινείται" camera-controls touch-action="pan-y" camera-orbit="14deg 80deg 98%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Το μέγιστο βέλος μένει κοντά στο μέσο</h2><p class="ref">Παράδειγμα 14.5: IPE 270, <i>L</i> = 6 m, <i>P</i> = 45 kN</p>
+ <label for="r2">Θέση της δύναμης <i>a</i> = <output id="o2"></output> m από το A</label><input id="r2" type="range" min="0.3" max="5.7" step="0.06" value="4.02">
+ <div class="vals"><span>Μέγιστο βέλος<br><b class="t" id="v2"></b></span><span>Θέση του<br><b class="t" id="x2"></b></span><span>Βέλος στο μέσο<br><b class="" id="w2"></b></span></div>
+ <svg id="g2" viewBox="0 0 340 150" role="img" aria-label="Η ελαστική γραμμή με το μέγιστο βέλος"></svg>
+ <p id="s2" aria-live="polite"></p><p class="ref">Πράσινη σφαίρα: μέγιστο βέλος. Πορτοκαλί: μέσο του ανοίγματος. Μεγέθυνση 40 φορές.</p></div>
+</section>
+<section id="proexon">
+ <model-viewer id="m3" src="models/kef14_proexon.glb" ios-src="models/kef14_proexon.usdz" alt="Δοκός στεγάστρου με χιόνι στο προέχον άκρο και μηχάνημα στο άνοιγμα" camera-controls touch-action="pan-y" camera-orbit="16deg 80deg 108%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Λιγότερο φορτίο, μεγαλύτερο βέλος</h2><p class="ref">Παράδειγμα 14.12: IPE 200, AB = 5 m, BC = 2 m, χιόνι 10 kN/m στο BC</p>
+ <label for="r3">Βάρος μηχανήματος <i>G</i> = <output id="o3"></output> kN</label><input id="r3" type="range" min="0" max="50" step="0.5" value="0">
+ <div class="vals"><span>Βέλος <i>v<sub>C</sub></i><br><b class="t" id="v3"></b></span><span>Από τη στροφή του B<br><b class="" id="a3"></b></span><span>Από την κάμψη του BC<br><b class="" id="b3"></b></span></div>
+ <svg id="g3" viewBox="0 0 340 150" role="img" aria-label="Η ελαστική γραμμή της δοκού με προέχον άκρο"></svg>
+ <p id="s3" aria-live="polite"></p><p class="ref">Θετικό προς τα πάνω. Μεγέθυνση 30 φορές.</p></div>
+</section>
+<section id="atraktos">
+ <model-viewer id="m4" src="models/kef14_atraktos.glb" ios-src="models/kef14_atraktos.usdz" alt="Άτρακτος με οδοντωτό τροχό ανάμεσα σε δύο έδρανα" camera-controls touch-action="pan-y" camera-orbit="18deg 78deg 92%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Τρεις έλεγχοι για μία διάμετρο</h2><p class="ref">Παράδειγμα 14.16: <i>L</i> = 400 mm, τροχός στα 150 mm, <i>F</i> = 6 kN</p>
+ <label for="r4">Διάμετρος <i>d</i> = <output id="o4"></output> mm</label><input id="r4" type="range" min="40" max="60" step="1" value="45">
+ <svg id="g4" viewBox="0 0 340 172" role="img" aria-label="Τάση, κλίση και βέλος ως ποσοστό του ορίου"></svg>
+ <p id="s4" aria-live="polite"></p><p class="ref">Οι μωβ γραμμές δείχνουν την κλίση του άξονα στα έδρανα. Το βέλος είναι μεγεθυμένο 200 φορές.</p></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, το κόκκινο κουμπί τοποθετεί το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>v.toFixed(n).replace(".",","), rad=Math.PI/180;
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed){
+  document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+  for(const i of ["m1","m2","m3","m4"]){const m=$(i),b=document.createElement("button");b.slot="ar-button";b.className="arb";b.textContent="Δες το σε AR";m.append(b);
+    m.setAttribute("ar","");m.setAttribute("ar-modes","scene-viewer webxr quick-look");m.setAttribute("ar-scale","auto")}
+}
+// Η θέση του ρυθμιστή ορίζει τη χρονική στιγμή της κίνησης που είναι αποθηκευμένη στο μοντέλο.
+const link=(mv,inp,time)=>{const set=()=>{if(mv.loaded)mv.currentTime=time(+inp.value)};
+  mv.addEventListener("load",()=>{mv.play();mv.pause();set()});inp.addEventListener("input",set)};
+const out=(i,v)=>$(i).textContent=v, sgn=(v,n)=>(v<0&&+v.toFixed(n)!==0?"−":"")+gr(Math.abs(v),n);
+link($("m1"),$("r1"),v=>(v-1.6)/.04/24);link($("m2"),$("r2"),v=>(v-.3)/.06/24);link($("m3"),$("r3"),v=>v*2/24);link($("m4"),$("r4"),v=>(v-40)*4/24);
+const line=(p,c)=>`<path d="M${p.map(q=>q.map(v=>v.toFixed(1)).join(" ")).join("L")}" fill="none" stroke="var(--${c})" stroke-width="3" stroke-linejoin="round"/>`;
+const axes=(x0,x1,y0,yb,yt)=>`<path d="M${x0} ${yt}V${yb}M${x0} ${y0}H${x1}" fill="none" stroke="var(--line)" stroke-width="1.5"/>`;
+const tx=(x,y,t,a="middle",c="")=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}"${c?` style="fill:var(--${c});font-weight:600"`:""}>${t}</text>`;
+const dot=(x,y,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="var(--${c})"/>`;
+
+const on=(i,f)=>$(i).addEventListener("input",f), pts=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
+const dash=(x0,x1,y)=>`<path d="M${x0} ${y}H${x1}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+const tri=(x,y)=>`<path d="M${x} ${y}l-9 15h18z" fill="#F2A541"/>`;
+const load=(x,y)=>`<path d="M${x} ${y-34}V${y-6}m-5 -8l5 8l5 -8" fill="none" stroke="var(--red)" stroke-width="3"/>`;
+
+// 1. προέχον άκρο: v = P c² (a + c)/(3EI) κάτω από τον αθλητή, συν την ευθεία ως το άκρο
+const tip=p=>{const c=p-1.6,s=3.2;return 750/30*(c*1.6/3*s+c*c*(3*s-c)/6)};
+const f1=()=>{const p=+$("r1").value,v=tip(p),X=q=>40+(q-1.6)*88,Y=v=>14+v*.3;
+  out("o1",gr(p,2));out("v1",gr(v,0)+" mm");out("n1",sgn(-.75*(p-1.6),2)+" kN·m");
+  $("g1").innerHTML=axes(40,328,14,150,14)+[200,400].map(v=>tx(34,Y(v)+5,v,"end")).join("")+[2,3,4].map(v=>tx(X(v),164,v)).join("")+tx(328,164,"x (m)")+line(pts(40,t=>[X(1.6+3.2*t),Y(tip(1.6+3.2*t))]),"green")+dot(X(p),Y(v),"green");
+  out("s1",p<1.62?"Πάνω από τη στήριξη ο αθλητής δεν λυγίζει τη σανίδα.":p>4.7?"Σε σχέση με τον αθλητή στο μέσο του προβόλου, η ροπή διπλασιάστηκε και το βέλος έγινε 2,7 φορές μεγαλύτερο.":"Η ροπή μεγαλώνει ανάλογα με την απόσταση. Το βέλος μεγαλώνει πιο γρήγορα.")};
+on("r1",f1);f1();
+
+const EI2=11580;
+const f2=()=>{const a=+$("r2").value,L=6,b=L-a,v=x=>-45e3/EI2*(x<=a?b*x*(L*L-b*b-x*x):a*(L-x)*(L*L-a*a-(L-x)**2))/(6*L),c=Math.max(a,b),s=Math.sqrt((L*L-(L-c)**2)/3),xm=a>=b?s:L-s,X=x=>24+x*48,Y=v=>44-v*4.6;
+  out("o2",gr(a,2));out("v2",gr(-v(xm))+" mm");out("x2",gr(xm,2)+" m");out("w2",gr(-v(3))+" mm");
+  $("g2").innerHTML=dash(24,312,44)+tri(24,44)+tri(312,44)+line(pts(60,t=>[X(L*t),Y(v(L*t))]),"green")+load(X(a),Y(v(a)))+dot(X(xm),Y(v(xm)),"green")+tx(X(xm),Y(v(xm))+24,"x = "+gr(xm,2)+" m","middle","green")+tx(24,78,"A")+tx(312,78,"B");
+  const d=(v(3)/v(xm)-1)*-100;out("s2",Math.abs(a-3)<.05?"Δύναμη στο μέσο: το μέγιστο βέλος είναι κάτω από αυτή.":`Το μέσο υποτιμά το μέγιστο βέλος κατά ${gr(d)} %. Το μέγιστο δεν ακολουθεί τη δύναμη ως τη στήριξη.`)};
+on("r2",f2);f2();
+
+const EI3=3886;
+const f3=()=>{const G=+$("r3").value,th=(G*25/16-20*5/3)/EI3,A=th*2000,B=-20/EI3*1000,vC=A+B,X=x=>14+x*43,Y=v=>62-v*2.1;
+  const v=x=>x<=5?1000/EI3*(-(G)*(x<=2.5?x*(75-4*x*x)/48:(5-x)*(75-4*(5-x)**2)/48)+20*x*(25-x*x)/30):th*(x-5)*1000-1000/EI3*10*(x-5)**2*(24-8*(x-5)+(x-5)**2)/24;
+  out("o3",gr(G));out("v3",sgn(vC,1)+" mm");out("a3",sgn(A,1)+" mm");out("b3",sgn(B,1)+" mm");
+  $("g3").innerHTML=dash(14,315,62)+tri(14,62)+tri(X(5),62)+`<path d="M${X(5)} 36H${X(7)}" stroke="var(--red)" stroke-width="6" opacity=".5"/>`+tx(X(6),26,"10 kN/m")+line(pts(70,t=>[X(7*t),Y(v(7*t))]),"green")+(G>0?load(X(2.5),Y(v(2.5)))+tx(X(2.5)-9,Y(v(2.5))-20,"G","end","red"):"")+dot(X(7),Y(vC),"green")+tx(14,96,"A")+tx(X(5),96,"B")+tx(X(7)+9,Y(vC)+5,"C","start");
+  out("s3",G===0?"Χωρίς μηχάνημα το C κατεβαίνει περισσότερο. Αυτή είναι η δυσμενής περίπτωση.":Math.abs(vC)<.35?"Οι δύο επιδράσεις αναιρούνται και το C μένει σχεδόν στη θέση του.":vC>0?"Το μηχάνημα στρέφει το B τόσο, που το C σηκώνεται παρά το χιόνι.":"Το μηχάνημα στρέφει το B αριστερόστροφα και κρατά το C ψηλότερα.")};
+on("r3",f3);f3();
+
+const f4=()=>{const d=+$("r4").value,I=Math.PI*d**4/64,EI=2e5*I,s=562500*d/2/I,t=6000*250*97500/(2400*EI)*1000,v=6000*22500*62500/(1200*EI),q=[["Τάση",s/80,gr(s,0)+" MPa",80+" MPa"],["Κλίση στο A",t/1,gr(t,2)+" mrad","1 mrad"],["Βέλος στον τροχό",v/.1,gr(v,3)+" mm","0,10 mm"]];
+  out("o4",d);$("g4").innerHTML=q.map(([n,r,a,l],i)=>{const y=22+i*52;return tx(4,y,n+": "+a,"start",r>1?"red":"blue")+`<rect x="4" y="${y+8}" width="${Math.min(r,2.9)*112}" height="14" rx="3" fill="var(--${r>1?"red":"blue"})"/>`+tx(336,y,"όριο "+l,"end")}).join("")+`<path d="M116 26V48M116 78V100M116 130V152" stroke="var(--ink)" stroke-width="2" />`+tx(116,170,"όριο");
+  const k=q.filter(e=>e[1]>1).map(e=>e[0]);out("s4",k.length?(k.length===3?"Κανένας έλεγχος δεν ικανοποιείται.":k.length===2?"Αντέχει, αλλά δεν περνά ούτε την κλίση ούτε το βέλος.":"Μένει μόνο το βέλος στον τροχό."):"Ικανοποιούνται και οι τρεις έλεγχοι. Η τάση είναι πολύ κάτω από το όριο.")};
+on("r4",f4);f4();
+}
+</script>
+</body>
+</html>

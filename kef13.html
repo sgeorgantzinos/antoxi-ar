@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 13: Κόπωση, ερπυσμός και θραύση</title>
+<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 13 (Κόπωση, ερπυσμός και θραύση) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα: άτρακτος που περιστρέφεται, δύο ράβδοι σε ερπυσμό, ρωγμή που μεγαλώνει.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 13: Κόπωση, ερπυσμός και θραύση</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p></header>
+<main>
+<section id="atraktos">
+ <model-viewer id="m1" src="models/kef13_atraktos.glb" ios-src="models/kef13_atraktos.usdz" alt="Άτρακτος που περιστρέφεται με το σημείο K και την τάση του" camera-controls touch-action="pan-y" camera-orbit="0deg 82deg 86%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Σταθερό φορτίο, μεταβαλλόμενη τάση</h2><p class="ref">Παράδειγμα 13.1: διάμετρος 40 mm, ροπή κάμψης 600 N·m. Η γωνία φ μετριέται από την πάνω θέση του σημείου K, όπου η κάμψη το θλίβει.</p>
+ <div class="btns" id="kb"></div>
+ <label for="r1">Στροφή φ: <output id="o1"></output>°</label><input id="r1" type="range" min="0" max="360" step="2" value="60">
+ <div class="vals"><span>Τάση στο K<br><b class="s" id="sk"></b></span><span>Πλάτος σ<sub>a</sub><br><b id="sa"></b></span><span>Μέση τάση σ<sub>μ</sub><br><b id="sm"></b></span><span>Λόγος R<sub>σ</sub><br><b id="rs"></b></span></div>
+ <p id="s1" aria-live="polite"></p></div>
+</section>
+<section id="erpysmos">
+ <model-viewer id="m2" src="models/kef13_erpysmos.glb" ios-src="models/kef13_erpysmos.usdz" alt="Δύο ράβδοι με το ίδιο βάρος σε διαφορετική θερμοκρασία" camera-controls touch-action="pan-y" camera-orbit="0deg 84deg 112%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Ίδιο βάρος, δύο θερμοκρασίες</h2><p class="ref">Δοκιμές 1 και 3 του Παραδείγματος 13.13, τάση 100 MPa. Μόνο ο δευτερογενής ερπυσμός. Οι επιμηκύνσεις είναι μεγεθυμένες 12 φορές.</p>
+ <label for="r2">Χρόνος: <output id="o2"></output> ώρες</label><input id="r2" type="range" min="0" max="2500" step="50" value="1000">
+ <div class="vals"><span>ε στους 600 °C<br><b id="e6"></b></span><span>ε στους 650 °C<br><b id="e7"></b></span><span>Λόγος των ρυθμών<br><b id="er"></b></span></div>
+ <p id="s2" aria-live="polite"></p></div>
+</section>
+<section id="rogmi">
+ <model-viewer id="m3" src="models/kef13_rogmi.glb" ios-src="models/kef13_rogmi.usdz" alt="Έλασμα με ρωγμή που μεγαλώνει και δίπλα το μήκος της ως συνάρτηση των κύκλων" camera-controls touch-action="pan-y" camera-orbit="0deg 86deg 76%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Μια ρωγμή που μεγαλώνει</h2><p class="ref">Παράδειγμα 13.18: αρχική ρωγμή 2 mm, τάση από 40 ως 120 MPa, K<sub>Ic</sub> = 60 MPa√m.</p>
+ <label for="r3">Μέρος της ζωής: <output id="o3"></output> %</label><input id="r3" type="range" min="0" max="100" step="1" value="50">
+ <div class="vals"><span>Κύκλοι<br><b id="q1"></b></span><span>Μήκος a<br><b class="s" id="q2"></b></span><span>K<sub>I</sub> στη μέγιστη τάση<br><b id="q3"></b></span><span>Πρόοδος σε 1000 κύκλους<br><b id="q4"></b></span></div>
+ <p id="s3" aria-live="polite"></p></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, το κόκκινο κουμπί τοποθετεί το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>v.toFixed(n).replace(".",",").replace("-","−");
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed){
+  document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+  for(const i of ["m1","m2","m3"]){const m=$(i),b=document.createElement("button");b.slot="ar-button";b.className="arb";b.textContent="Δες το σε AR";m.append(b);
+    m.setAttribute("ar","");m.setAttribute("ar-modes","scene-viewer webxr quick-look");m.setAttribute("ar-scale","auto")}
+}
+// Η θέση του ρυθμιστή ορίζει τη χρονική στιγμή της κίνησης που είναι αποθηκευμένη στο μοντέλο.
+const link=(m,inp,time)=>{const set=()=>{if(m.loaded)m.currentTime=time()};m.addEventListener("load",()=>{m.play();m.pause();set()});inp.addEventListener("input",set);return set};
+const MP=" MPa";
+let k=0;const SA=95.49,SM=39.79;
+const t1=link($("m1"),$("r1"),()=>Math.min((61*k+ +$("r1").value/6)/24,121/24-.001));
+const s1=()=>{const p=+$("r1").value,m=k?SM:0,s=m-SA*Math.cos(p*Math.PI/180);$("o1").value=p;$("sk").textContent=gr(s)+MP;$("sk").style.color=s<0?"#E0312F":"";$("sa").textContent=gr(SA)+MP;$("sm").textContent=gr(m)+MP;$("rs").textContent=gr((m-SA)/(m+SA),2);
+  $("s1").textContent=Math.abs(p-180)<3?"Το K είναι κάτω: μέγιστη εφελκυστική τάση.":p<3||p>357?"Το K είναι πάνω: μέγιστη θλίψη.":s>0?"Το K εφελκύεται.":"Το K θλίβεται.";
+  [...$("kb").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===k));t1()};
+["Μόνο κάμψη","Κάμψη και εφελκυσμός 50 kN"].forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.addEventListener("click",()=>{k=i;s1()});$("kb").append(b)});
+$("r1").addEventListener("input",s1);s1();
+link($("m2"),$("r2"),()=>Math.min(+$("r2").value/50/24,50/24-.001));
+const s2=()=>{const t=+$("r2").value,a=8e-7*t*100,b=9e-6*t*100;$("o2").value=t;$("e6").textContent=gr(a,2)+" %";$("e7").textContent=gr(b,2)+" %";$("er").textContent=gr(9e-6/8e-7);
+  $("s2").textContent=t===0?"Στην αρχή οι δύο ράβδοι έχουν το ίδιο μήκος.":b<1?"Η ζεστή ράβδος ξεχωρίζει ήδη.":"Η ζεστή ράβδος ξεπέρασε το 1 %, που είναι συνηθισμένο όριο. Η άλλη θα χρειαστεί 12 500 ώρες."};
+$("r2").addEventListener("input",s2);s2();
+link($("m3"),$("r3"),()=>Math.min(+$("r3").value/100*2.5,2.499));
+const C=6.9e-12,AC=(60/(1.12*120))**2/Math.PI,A0=.002,NF=(A0**-.5-AC**-.5)/(.5*C*(1.12*80*Math.sqrt(Math.PI))**3);
+const s3=()=>{const p=+$("r3").value/100,a=(A0**-.5-p*(A0**-.5-AC**-.5))**-2,K=1.12*120*Math.sqrt(Math.PI*a),g=C*(1.12*80*Math.sqrt(Math.PI*a))**3*1e6;$("o3").value=gr(100*p,0);$("q1").textContent=(Math.round(p*NF/1e4)*1e4).toLocaleString("el-GR").replace(/\./g," ");$("q2").textContent=gr(a*1000)+" mm";$("q3").textContent=gr(K)+" MPa√m";$("q4").textContent=gr(g,g<.01?4:3)+" mm";
+  $("s3").textContent=p>=1?"Το K έφτασε το όριο: το έλασμα σπάει σε έναν κύκλο.":a<.0055?"Η ρωγμή είναι μικρή και δύσκολα φαίνεται. Εδώ περνά σχεδόν η μισή ζωή.":p<.8?"Η ρωγμή φαίνεται πια. Υπάρχει χρόνος για επισκευή.":"Ο ρυθμός μεγαλώνει απότομα. Απομένει μικρό μέρος της ζωής."};
+$("r3").addEventListener("input",s3);s3();
+}
+</script>
+</body>
+</html>

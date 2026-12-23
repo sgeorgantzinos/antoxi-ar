@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 11: μοντέλα 3Δ και AR</title>
+<meta name="claude:search" content="Διαδραστική σελίδα Αντοχής Υλικών για δοχεία πίεσης και σύνθετη καταπόνηση με τέσσερα τρισδιάστατα μοντέλα: κυλινδρικό δοχείο, στύλος πινακίδας, κύριες τάσεις σε δοκό και παχύτοιχος κύλινδρος. Ο αναγνώστης γυρίζει τα μοντέλα και μετακινεί ρυθμιστές.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+[hidden]{display:none!important}
+</style>
+<style>.key{display:flex;align-items:center;gap:.6em;font-size:.9em;margin:.4em 0}.key i{flex:1;height:.7em;border-radius:.35em;background:linear-gradient(90deg,#C9261C,#EE7B62 22%,#F3F1EC 50%,#6CA5DC 78%,#1B5FB8)}.chk{display:inline-flex;align-items:center;gap:.5em;margin:.2em 1.2em .4em 0;min-height:2.2em}.chk input{width:1.2em;height:1.2em}</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 11: Δοχεία πίεσης και σύνθετη καταπόνηση</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p><div class="key"><span>Θλίψη</span><i></i><span>Εφελκυσμός</span></div></header>
+<main>
+<section id="doxeio">
+ <model-viewer id="m1" src="models/kef11_doxeio.glb" alt="Κυλινδρικό δοχείο ανοιχτό στο ένα άκρο, με βέλη για την πίεση και για τις δύο τάσεις του τοιχώματος" camera-controls touch-action="pan-y" camera-orbit="38deg 72deg 100%" max-camera-orbit="auto auto 280%" field-of-view="24deg" shadow-intensity=".5" exposure=".85" interaction-prompt="none"></model-viewer>
+ <div><h2>Δοχείο υπό πίεση</h2><p class="ref">Ενότητα 11.1 και Παράδειγμα 11.1, εσωτερική διάμετρος 600 mm. Το δοχείο είναι κομμένο δεξιά, για να φαίνεται η αξονική τάση.</p>
+ <label for="p">Πίεση <i>p</i> = <output id="op"></output></label><input id="p" type="range" min="0" max="2.4" step="0.2" value="1.6">
+ <label for="t">Πάχος <i>t</i> = <output id="ot"></output></label><input id="t" type="range" min="6" max="12" step="2" value="8">
+ <svg id="g1" viewBox="0 0 340 190" role="img" aria-label="Κύκλοι Mohr στην εξωτερική επιφάνεια του δοχείου"></svg>
+ <div class="vals"><span>Περιφερειακή <i>σ</i><sub>θ</sub><br><b class="s" id="v1"></b></span><span>Αξονική <i>σ</i><sub>x</sub><br><b class="s" id="v2"></b></span></div>
+ <p id="s1" aria-live="polite"></p><div class="ar" hidden><b>Σε AR, για σταθερή θέση:</b><div class="btns"><a href="ar11.html?m=kef11_doxeio_1">p = 1,6 MPa, t = 8 mm</a></div></div></div>
+</section>
+<section id="stylos">
+ <model-viewer id="m2" src="models/kef11_stylos.glb" alt="Στύλος πινακίδας με άνεμο και βάρος. Η βάση είναι χρωματισμένη με την ορθή τάση και ένα στοιχείο κινείται γύρω της" camera-controls touch-action="pan-y" camera-orbit="24deg 76deg 100%" max-camera-orbit="auto auto 280%" field-of-view="24deg" shadow-intensity=".5" exposure=".85" interaction-prompt="none"></model-viewer>
+ <div><h2>Πού κινδυνεύει ο στύλος;</h2><p class="ref">Παράδειγμα 11.4, σωλήνας 220 × 8 mm. Στο μοντέλο η βάση είναι μεγεθυμένη.</p>
+ <label class="chk"><input id="w" type="checkbox" checked> Άνεμος 3,6 kN</label><label class="chk"><input id="b" type="checkbox" checked> Βάρος 1,2 kN</label>
+ <label for="f">Θέση από το Α: <output id="of"></output></label><input id="f" type="range" min="0" max="360" step="10" value="0">
+ <div class="btns" id="bf"></div>
+ <svg id="g2" viewBox="0 0 340 190" role="img" aria-label="Κύκλος Mohr στο σημείο που διάλεξες"></svg>
+ <div class="vals"><span><i>σ</i><sub>1</sub> και <i>σ</i><sub>2</sub><br><b id="v3"></b></span><span><i>τ</i><sub>abs</sub><br><b id="v4"></b></span></div>
+ <p id="s2" aria-live="polite"></p><div class="ar" hidden><b>Σε AR, για σταθερή θέση:</b><div class="btns"><a href="ar11.html?m=kef11_stylos_1">Άνεμος και βάρος, σημείο Α</a></div></div></div>
+</section>
+<section id="dokos">
+ <model-viewer id="m3" src="models/kef11_dokos.glb" alt="Αμφιέρειστη δοκός με τις τροχιές των κύριων τάσεων και έναν σταυρό κύριων τάσεων που μετακινείται" camera-controls touch-action="pan-y" camera-orbit="8deg 82deg 70%" max-camera-orbit="auto auto 280%" field-of-view="24deg" shadow-intensity=".5" exposure=".85" interaction-prompt="none"></model-viewer>
+ <div><h2>Κύριες τάσεις μέσα στη δοκό</h2><p class="ref">Ενότητα 11.3. Ορθογωνική δοκός 100 × 300 mm, άνοιγμα 1,5 m, φορτίο 60 kN/m.</p>
+ <label for="x">Θέση <i>x</i> = <output id="ox"></output></label><input id="x" type="range" min="0" max="20" step="1" value="4">
+ <label for="y">Ύψος <i>y</i> = <output id="oy"></output></label><input id="y" type="range" min="0" max="12" step="1" value="6">
+ <svg id="g3" viewBox="0 0 340 190" role="img" aria-label="Κύκλος Mohr στο σημείο της δοκού"></svg>
+ <div class="vals"><span><i>σ</i><sub>1</sub> και <i>σ</i><sub>2</sub><br><b id="v5"></b></span><span>Γωνία της <i>σ</i><sub>1</sub><br><b id="v6"></b></span></div>
+ <p id="s3" aria-live="polite"></p><div class="ar" hidden><b>Σε AR, για σταθερή θέση:</b><div class="btns"><a href="ar11.html?m=kef11_dokos_1">Έντεκα σημεία μαζί</a></div></div></div>
+</section>
+<section id="lame">
+ <model-viewer id="m4" src="models/kef11_lame.glb" alt="Παχύτοιχος κύλινδρος με κομμένο τέταρτο. Το χρώμα και τα βέλη δείχνουν την περιφερειακή τάση σε κάθε ακτίνα" camera-controls touch-action="pan-y" camera-orbit="-14deg 78deg 138%" max-camera-orbit="auto auto 280%" field-of-view="24deg" shadow-intensity=".5" exposure=".85" interaction-prompt="none"></model-viewer>
+ <div><h2>Όταν το τοίχωμα γίνεται παχύ</h2><p class="ref">Ενότητα 11.4 και Παράδειγμα 11.10, <i>r</i><sub>i</sub> = 50 mm, <i>p</i><sub>i</sub> = 60 MPa. Βέλη και χρώμα είναι ποσοστό της μέγιστης τάσης.</p>
+ <label for="r">Εξωτερική ακτίνα <i>r</i><sub>o</sub> = <output id="or"></output></label><input id="r" type="range" min="55" max="150" step="1" value="80">
+ <svg id="g4" viewBox="0 0 340 190" role="img" aria-label="Κατανομή της περιφερειακής τάσης στο πάχος"></svg>
+ <div class="vals"><span>Ακριβής μέγιστη <i>σ</i><sub>θ</sub><br><b class="s" id="v7"></b></span><span>Τύπος λεπτότοιχων<br><b id="v8"></b></span></div>
+ <p id="s4" aria-live="polite"></p><div class="ar" hidden><b>Σε AR, για σταθερή θέση:</b><div class="btns"><a href="ar11.html?m=kef11_lame_2">Λεπτότερο, 60 mm</a><a href="ar11.html?m=kef11_lame_1">Παχύ, 80 mm</a></div></div></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, οι σύνδεσμοι AR τοποθετούν το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>{const t=v.toFixed(n).replace(".",",");return +v.toFixed(n)===0?t.replace("-",""):t.replace("-","−")};
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed)document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+// Χρώμα από την τάση: s = −1 θλίψη, 0 μηδέν, +1 εφελκυσμός
+const DIV=[[0,[201,38,28]],[.22,[238,123,98]],[.5,[243,241,236]],[.78,[108,165,220]],[1,[27,95,184]]];
+const rgb=s=>{s=Math.min(1,Math.max(0,(s+1)/2));for(let i=1;i<5;i++)if(s<=DIV[i][0]){const [p,a]=DIV[i-1],[q,b]=DIV[i],t=(s-p)/(q-p);return a.map((u,k)=>u+(b[k]-u)*t)}};
+const lin=c=>(c/=255)<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+const paint=(mv,f)=>{if(!mv.model||!f)return;for(const m of mv.model.materials){const k=/^L(\d+)/.exec(m.name);if(k)m.pbrMetallicRoughness.setBaseColorFactor([...rgb(f(+k[1])).map(lin),1])}};
+// Κάθε θέση των ρυθμιστών αντιστοιχεί σε ένα καρέ της κίνησης που είναι αποθηκευμένη στο μοντέλο.
+const bind=(mv,inputs,frame,last,col,draw)=>{const set=()=>{draw();if(mv.loaded){mv.currentTime=Math.min(frame()+.002,last-.01)/24;paint(mv,col)}};
+  mv.addEventListener("load",()=>{mv.play();mv.pause();set()});inputs.forEach(i=>i.addEventListener("input",set));draw();return set};
+// Κύκλοι Mohr για τις τρεις κύριες τάσεις S (φθίνουσα σειρά)· pts: σημεία [σ, τ, όνομα], τ θετική προς τα κάτω
+const mohr=(S,pts,lo,hi)=>{const k=Math.min(300/(hi-lo),150/(hi-lo)),X=v=>20+(v-lo)*k+(300-(hi-lo)*k)/2,Y=95,c=(a,b,st,f)=>`<circle cx="${X((a+b)/2)}" cy="${Y}" r="${Math.max(0,(a-b)/2*k)}" fill="${f}" stroke="${st}" stroke-width="2"/>`;
+  let o=`<path d="M10 ${Y}H330" stroke="var(--line)" stroke-width="1.5"/><path d="M${X(0)} 12V178" stroke="var(--line)" stroke-width="1.5"/><text x="318" y="${Y-7}">σ</text><text x="${X(0)-14}" y="180">τ</text>`;
+  o+=c(S[0],S[2],"#2E9E4F","rgba(46,158,79,.10)")+c(S[0],S[1],"#8a97a5","none")+c(S[1],S[2],"#8a97a5","none");
+  if(pts.length===2&&Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1])>.5)o+=`<path d="M${X(pts[0][0])} ${Y+pts[0][1]*k}L${X(pts[1][0])} ${Y+pts[1][1]*k}" stroke="var(--blue)" stroke-width="2"/>`;
+  for(const [a,b,n] of pts)o+=`<circle cx="${X(a)}" cy="${Y+b*k}" r="4.5" fill="var(--blue)"/><text x="${X(a)+8}" y="${Y+b*k+(b<0?-8:16)}">${n}</text>`;return o};
+const tri=(a,b)=>[a,b,0].sort((p,q)=>q-p);
+// ---- 1. δοχείο: r = 300 mm
+const P=()=>+$("p").value,TT=()=>+$("t").value;
+bind($("m1"),[$("p"),$("t")],()=>(TT()-6)/2*13+Math.round(P()/.2),51,null,()=>{const h=P()*300/TT(),a=h/2;$("op").value=gr(P())+" MPa";$("ot").value=TT()+" mm";$("v1").textContent=gr(h)+" MPa";$("v2").textContent=gr(a)+" MPa";
+  $("g1").innerHTML=mohr([h,a,0],P()?[[a,0,"x"],[h,0,"θ"]]:[],-10,125);$("s1").textContent=P()?"Η περιφερειακή τάση είναι πάντα διπλάσια από την αξονική. Η απόλυτα μέγιστη διατμητική τάση είναι "+gr(h/2)+" MPa έξω και "+gr((h+P())/2)+" MPa στην εσωτερική επιφάνεια.":"Χωρίς πίεση δεν υπάρχει τάση. Ανέβασε τον ρυθμιστή."});
+// ---- 2. στύλος: D = 220, d = 204 mm
+const AA=Math.PI/4*(220**2-204**2),IA=Math.PI/64*(220**4-204**4),W=()=>+$("w").checked,B=()=>+$("b").checked,F=()=>+$("f").value*Math.PI/180;
+const sg=f=>[-1200*B()/AA+(18e6*W()*Math.cos(f)-1.8e6*B()*Math.sin(f))*110/IA,W()*(5.4e6*55/IA+7200/AA*Math.sin(f))];
+const pr=(s,t)=>{const R=Math.hypot(s/2,t);return [s/2+R,s/2-R]};
+const setF=bind($("m2"),[$("f"),$("w"),$("b")],()=>(W()+2*B())*37+(+$("f").value)/10,147,i=>sg(2*Math.PI*i/36)[0]/70,()=>{const [s,t]=sg(F()),[a,b]=pr(s,t),v=+$("f").value;$("of").value=v+"°"+({0:" (A)",90:" (B)",360:" (A)"}[v]||"");
+  $("v3").textContent=gr(a)+" / "+gr(b)+" MPa";$("v4").textContent=gr((a-b)/2)+" MPa";$("g2").innerHTML=mohr(tri(a,b),[[s,t,"z"],[0,-t,"θ"]],-80,80);
+  $("s2").textContent=!W()&&!B()?"Χωρίς φορτία δεν υπάρχει τάση.":!W()?"Μόνο με το βάρος οι τάσεις είναι μικρές και δεν υπάρχει στρέψη.":Math.abs(s)<8?"Εδώ η κάμψη από τον άνεμο σχεδόν μηδενίζεται. Μένει η διάτμηση από τη στρέψη και την τέμνουσα.":s>0?"Από την πλευρά του ανέμου η βάση εφελκύεται. Το χρώμα δείχνει πόσο.":"Στην απέναντι πλευρά η βάση θλίβεται και η μεγαλύτερη τάση είναι η σ₂.";
+  [...$("bf").children].forEach(b=>b.setAttribute("aria-pressed",+b.value===v))});
+$("f").addEventListener("input",()=>$("m2").cameraOrbit=(24+ +$("f").value)+"deg 76deg 100%");
+[["Σημείο A",0],["Σημείο B",90],["Απέναντι από το A",180]].forEach(([n,v])=>{const b=document.createElement("button");b.textContent=n;b.value=v;b.addEventListener("click",()=>{$("f").value=v;setF();$("m2").cameraOrbit=(24+v)+"deg 76deg 100%"});$("bf").append(b)});setF();
+// ---- 3. δοκός: 100 x 300 mm, L = 1500 mm, 60 kN/m
+bind($("m3"),[$("x"),$("y")],()=>$("x").value*13+ +$("y").value,272,null,()=>{const x=25+$("x").value*72.5,y=-150+25*$("y").value,I=100*300**3/12,M=60*x*(1500-x)/2,Q=60*(750-x),s=-M*y/I,t=-Q/(2*I)*(22500-y*y),[a,b]=pr(s,t),g=Math.hypot(s,t)<1e-6?0:Math.atan2(2*t,s)*90/Math.PI;
+  $("ox").value=gr(x,0)+" mm";$("oy").value=gr(y,0)+" mm";$("v5").textContent=gr(a)+" / "+gr(b)+" MPa";$("v6").textContent=Math.hypot(s,t)<.02?"δεν ορίζεται":gr(g,0)+"°";$("g3").innerHTML=mohr(tri(a,b),[[s,t,"x"],[0,-t,"y"]],-12,12);
+  $("s3").textContent=Math.abs(y)>149?"Στην ακραία ίνα η διάτμηση είναι μηδέν. Μία κύρια τάση είναι οριζόντια και η άλλη μηδενίζεται.":Math.abs(y)<1?(Math.abs(Q)<100?"Στο κέντρο της δοκού μηδενίζονται και η κάμψη και η τέμνουσα.":"Στον ουδέτερο άξονα υπάρχει μόνο διάτμηση. Οι κύριες τάσεις είναι ίσες και αντίθετες, στις 45°."):y<0?"Κάτω από τον ουδέτερο άξονα κυριαρχεί ο εφελκυσμός. Μια ρωγμή στο σκυρόδεμα θα άνοιγε κάθετα στα μπλε βέλη.":"Πάνω από τον ουδέτερο άξονα κυριαρχεί η θλίψη. Τα κόκκινα βέλη σχηματίζουν τόξο προς τις στηρίξεις."});
+// ---- 4. Lamé: ri = 50, pi = 60
+const RO=()=>+$("r").value,sL=(r,o)=>60*2500/(o*o-2500)*(1+o*o/r/r);
+bind($("m4"),[$("r")],()=>RO()-55,95,k=>{const o=RO(),r=50+(o-50)*(k+.5)/10;return sL(r,o)/sL(50,o)},()=>{const o=RO(),m=sL(50,o),e=sL(o,o),th=60*50/(o-50),q=50/(o-50);$("or").value=o+" mm";$("v7").textContent=gr(m,m<100?1:0)+" MPa";$("v8").textContent=gr(th,th<100?1:0)+" MPa";
+  const X=r=>50+(r-50)/(o-50)*250,Y=s=>165-s/m*130;let d="";for(let i=0;i<=40;i++){const r=50+(o-50)*i/40;d+=(i?"L":"M")+X(r).toFixed(1)+" "+Y(sL(r,o)).toFixed(1)}
+  $("g4").innerHTML=`<path d="${d}L300 165H50Z" fill="rgba(31,111,209,.14)"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2.5"/><path d="M50 ${Y(th)}H300" stroke="#2E9E4F" stroke-width="2" stroke-dasharray="6 4"/><path d="M40 165H315M50 170V20" stroke="var(--line)" stroke-width="1.5"/><text x="56" y="22">${gr(m,0)} MPa</text><text x="300" y="${Y(e)+18}" text-anchor="end">${gr(e,0)} MPa</text><text x="50" y="184" text-anchor="middle">50</text><text x="300" y="184" text-anchor="middle">${o} mm</text><text x="298" y="${Y(th)-7}" text-anchor="end" fill="#2E9E4F">λεπτότοιχο</text>`;
+  $("s4").textContent=q>=10?"Εδώ ο κύλινδρος είναι λεπτότοιχος: ο απλός τύπος πέφτει έξω έως "+gr((1-th/m)*100,0)+" %.":"Ο απλός τύπος δίνει "+gr((1-th/m)*100,0)+" % μικρότερη τάση από την πραγματική. Όσο παχύτερο το τοίχωμα, τόσο λιγότερο δουλεύουν οι εξωτερικές ίνες."});
+$("r").addEventListener("input",()=>$("m4").cameraOrbit="-14deg 78deg "+Math.round(RO()*1.72)+"%");
+}
+</script>
+</body>
+</html>

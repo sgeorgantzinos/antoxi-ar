@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 2: μοντέλα 3Δ και AR</title>
+<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 2 (Παραμόρφωση) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα: ελαστομερές εφέδρανο σε διάτμηση, στοιχείο με ορθές και διατμητική παραμόρφωση, άκαμπτη δοκός με δύο σύρματα.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 2: Παραμόρφωση</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p></header>
+<main>
+<section id="efedrano">
+ <model-viewer id="m1" src="models/kef02_efedrano.glb" ios-src="models/kef02_efedrano.usdz" alt="Ελαστομερές εφέδρανο ανάμεσα σε μεσόβαθρο και κατάστρωμα" camera-controls touch-action="pan-y" camera-orbit="24deg 74deg 105%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Το εφέδρανο γέρνει, δεν γλιστρά</h2><p class="ref">Παράδειγμα 2.5, πέντε στρώσεις ελαστικού των 12 mm</p>
+ <label for="r1">Μετατόπιση καταστρώματος: <output id="o1"></output> mm</label><input id="r1" type="range" min="0" max="36" value="20"><div class="ends"><span>0</span><span>36 mm</span></div>
+ <div class="vals"><span><i>γ</i> = arctan(<i>δ<sub>s</sub></i>/<i>h</i>)<br><b class="p" id="g1"></b></span><span>Προσέγγιση <i>δ<sub>s</sub></i>/<i>h</i><br><b id="g2"></b></span><span>Σφάλμα<br><b id="g3"></b></span></div>
+ <p id="s1" aria-live="polite"></p></div>
+</section>
+<section id="stoixeio">
+ <model-viewer id="m2" src="models/kef02_stoixeio.glb" ios-src="models/kef02_stoixeio.usdz" alt="Κυβικό στοιχείο που παραμορφώνεται, με διακεκομμένη την αρχική του θέση" camera-controls touch-action="pan-y" camera-orbit="18deg 72deg 105%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Μήκη ή γωνίες;</h2><p class="ref">Ενότητα 2.3, οι τρεις συνιστώσες μία μία</p>
+ <div class="btns" id="kb"></div>
+ <label for="r2">Τιμή: <output id="o2"></output></label><input id="r2" type="range" min="-100" max="100" value="60"><div class="ends"><span>Αρνητική</span><span>Θετική</span></div>
+ <div class="vals"><span>Πλευρά κατά <i>x</i><br><b class="s" id="lx"></b></span><span>Πλευρά κατά <i>y</i><br><b class="s" id="ly"></b></span><span>Γωνία<br><b class="t" id="ga"></b></span></div>
+ <p id="s2" aria-live="polite"></p></div>
+</section>
+<section id="dokos">
+ <model-viewer id="m3" src="models/kef02_dokos.glb" ios-src="models/kef02_dokos.usdz" alt="Άκαμπτη δοκός με άρθρωση και δύο κατακόρυφα σύρματα" camera-controls touch-action="pan-y" camera-orbit="14deg 78deg 100%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Μία γωνία ορίζει τα πάντα</h2><p class="ref">Παράδειγμα 2.8. Η στροφή στο μοντέλο είναι μεγεθυμένη 150 φορές.</p>
+ <label for="r3">Παραμόρφωση στο σύρμα του B: <output id="o3"></output> · 10⁻⁶</label><input id="r3" type="range" min="0" max="600" step="10" value="400">
+ <div class="vals"><span><i>θ</i> = <i>δ<sub>B</sub></i>/1200<br><b id="th"></b></span><span><i>δ<sub>B</sub></i><br><b class="t" id="db"></b></span><span><i>δ<sub>C</sub></i> = 2,5 <i>δ<sub>B</sub></i><br><b class="t" id="dc"></b></span><span><i>ε<sub>C</sub></i><br><b class="s" id="ec"></b></span></div>
+ <p>Το C κατεβαίνει 2,5 φορές όσο το B, αλλά η παραμόρφωσή του είναι μόνο 1,875 φορές μεγαλύτερη, γιατί το σύρμα του είναι μακρύτερο.</p></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, το κόκκινο κουμπί τοποθετεί το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>v.toFixed(n).replace(".",",").replace("-","−");
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed){
+  document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+  for(const i of ["m1","m2","m3"]){const m=$(i),b=document.createElement("button");b.slot="ar-button";b.className="arb";b.textContent="Δες το σε AR";m.append(b);
+    m.setAttribute("ar","");m.setAttribute("ar-modes","scene-viewer webxr quick-look");m.setAttribute("ar-scale","auto")}
+}
+// Η θέση του ρυθμιστή ορίζει τη χρονική στιγμή της κίνησης που είναι αποθηκευμένη στο μοντέλο.
+const link=(mv,inp,time)=>{const set=()=>{if(mv.loaded)mv.currentTime=time(+inp.value)};
+  mv.addEventListener("load",()=>{mv.play();mv.pause();set()});inp.addEventListener("input",set);return set};
+link($("m1"),$("r1"),v=>v/18);
+let comp=2;const setK=link($("m2"),$("r2"),v=>3*comp+1+v/100*.999);
+link($("m3"),$("r3"),v=>v*1e-6*1500/1200*150*180/Math.PI/7.5*2.5);
+
+const ef=()=>{const s=+$("r1").value,a=s/60,g=Math.atan(a);$("o1").value=s;$("g1").textContent=gr(g,3)+" rad";$("g2").textContent=gr(a,3);$("g3").textContent=s?gr((a/g-1)*100)+" %":"0 %";
+  $("s1").textContent=`Η γωνία είναι ${gr(g*180/Math.PI)}°. `+(g<=.2?"Εδώ η προσέγγιση της μικρής γωνίας αρκεί.":g<=.5?"Η γωνία δεν είναι πια μικρή, το σφάλμα φαίνεται.":"Ξεπεράσαμε το όριο 0,5 rad του παραδείγματος: χρειάζονται περισσότερες στρώσεις.")};
+$("r1").addEventListener("input",ef);ef();
+
+const N=["ε<sub>x</sub>","ε<sub>y</sub>","γ<sub>xy</sub>"],MX=[.22,.22,.38];
+const st=()=>{const v=$("r2").value/100*MX[comp];$("o2").value=gr(v,2);const e=[0,0,0];e[comp]=v;
+  const f=x=>(x>0?"+":"")+gr(x*100,0)+" %";$("lx").textContent=f(e[0]);
+  $("ly").textContent=f(comp===2?Math.hypot(1,v)-1:e[1]);$("ga").textContent=gr(90-Math.atan(e[2])*180/Math.PI)+"°";
+  $("s2").textContent=v===0?"Αρχική μορφή.":comp<2?"Άλλαξε ένα μήκος. Οι ορθές γωνίες έμειναν ορθές.":"Άλλαξε η γωνία. Η μικρή αλλαγή της πλευράς y υπάρχει μόνο επειδή η παραμόρφωση εδώ είναι τεράστια: σε πραγματικά υλικά είναι αμελητέα.";
+  [...$("kb").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===comp))};
+N.forEach((n,k)=>{const b=document.createElement("button");b.innerHTML="<span>"+n+"</span>";b.addEventListener("click",()=>{comp=k;setK();st()});$("kb").append(b)});
+$("r2").addEventListener("input",st);st();
+
+const dk=()=>{const e=+$("r3").value,d=e*1500e-6;$("o3").value=e;$("th").textContent=gr(d/1.2,2)+" · 10⁻³ rad";$("db").textContent=gr(d,2)+" mm";$("dc").textContent=gr(2.5*d,2)+" mm";$("ec").textContent=gr(2.5*d/2000*1e6,0)+" · 10⁻⁶"};
+$("r3").addEventListener("input",dk);dk();
+}
+</script>
+</body>
+</html>

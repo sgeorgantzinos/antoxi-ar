@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 15: μοντέλα 3Δ και AR</title>
+<meta name="claude:search" content="Διαδραστική σελίδα Αντοχής Υλικών για υπερστατικές δοκούς με τρία τρισδιάστατα μοντέλα: γέφυρα με βάθρο που υποχωρεί, στέγαστρο με ελκυστήρα και δοκό που ζεσταίνεται από επάνω. Ο αναγνώστης γυρίζει τα μοντέλα και μετακινεί ρυθμιστές.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+[hidden]{display:none!important}
+</style>
+<style>.key{display:flex;align-items:center;gap:.6em;font-size:.9em;margin:.4em 0}.key i{flex:1;height:.7em;border-radius:.35em;background:linear-gradient(90deg,#C9261C,#EE7B62 22%,#F3F1EC 50%,#6CA5DC 78%,#1B5FB8)}.chk{display:inline-flex;align-items:center;gap:.5em;margin:.2em 1.2em .4em 0;min-height:2.2em}.chk input{width:1.2em;height:1.2em}</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 15: Υπερστατικές δοκοί</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p><div class="key"><span>Θλίψη</span><i></i><span>Εφελκυσμός</span></div></header>
+<main>
+<section id="gefyra">
+ <model-viewer id="m1" src="models/kef15_gefyra.glb" alt="Πεζογέφυρα με δύο ανοίγματα και τρία βάθρα. Το μεσαίο βάθρο κατεβαίνει, οι δοκοί χρωματίζονται με την τάση κάμψης και μπλε βέλη δείχνουν τις αντιδράσεις" camera-controls touch-action="pan-y" camera-orbit="18deg 78deg 80%" max-camera-orbit="auto auto 280%" field-of-view="24deg" shadow-intensity=".5" exposure=".85" interaction-prompt="none"></model-viewer>
+ <div><h2>Βάθρο που υποχωρεί</h2><p class="ref">Παραδείγματα 15.5 και 15.9: δύο ανοίγματα των 8 m, επικολλητή ξυλεία 200 × 600 mm. Τα βέλη της δοκού είναι μεγεθυμένα 60 φορές.</p>
+ <label for="d">Υποχώρηση <i>Δ</i> = <output id="od"></output></label><input id="d" type="range" min="0" max="40" step="2" value="0">
+ <label class="chk"><input id="l1" type="checkbox" checked> 15 kN/m αριστερά</label><label class="chk"><input id="l2" type="checkbox" checked> 15 kN/m δεξιά</label>
+ <svg id="g1" viewBox="0 0 340 170" role="img" aria-label="Διάγραμμα ροπών της δοκού"></svg>
+ <div class="vals"><span>Ροπή στο βάθρο Β<br><b id="v1"></b></span><span>Μέγιστη στα ανοίγματα<br><b id="v2"></b></span><span>Αντιδράσεις Α, Β, C<br><b id="v3"></b></span></div>
+ <p id="s1" aria-live="polite"></p><div class="ar" hidden><b>Σε AR, για σταθερή θέση:</b><div class="btns"><a href="ar15.html?m=kef15_gefyra_1">Δ = 0</a><a href="ar15.html?m=kef15_gefyra_2">Δ = 40 mm</a></div></div></div>
+</section>
+<section id="elkystiras">
+ <model-viewer id="m2" src="models/kef15_elkystiras.glb" alt="Στέγαστρο που στηρίζεται σε τοίχο και κρέμεται στο άκρο του από ελκυστήρα. Το πράσινο βέλος είναι η δύναμη του ελκυστήρα" camera-controls touch-action="pan-y" camera-orbit="30deg 78deg 86%" max-camera-orbit="auto auto 280%" field-of-view="24deg" shadow-intensity=".5" exposure=".85" interaction-prompt="none"></model-viewer>
+ <div><h2>Πόσο χοντρός ελκυστήρας;</h2><p class="ref">Παράδειγμα 15.6: πρόβολος IPE 160, 3 m, 6 kN/m, ράβδος μήκους 2,5 m. Τα βέλη της δοκού είναι μεγεθυμένα 40 φορές.</p>
+ <label for="r">Διάμετρος ράβδου <i>d</i> = <output id="or"></output></label><input id="r" type="range" min="0" max="16" step="1" value="16">
+ <svg id="g2" viewBox="0 0 340 170" role="img" aria-label="Δύναμη του ελκυστήρα ως συνάρτηση της διαμέτρου"></svg>
+ <div class="vals"><span>Δύναμη <i>F</i><br><b id="v4"></b></span><span>Ροπή στην πάκτωση<br><b id="v5"></b></span><span>Βέλος στο άκρο<br><b id="v6"></b></span></div>
+ <p id="s2" aria-live="polite"></p><div class="ar" hidden><b>Σε AR, για σταθερή θέση:</b><div class="btns"><a href="ar15.html?m=kef15_elkystiras_16">Ράβδος 16 mm</a><a href="ar15.html?m=kef15_elkystiras_1">Σύρμα 1 mm</a></div></div></div>
+</section>
+<section id="thermo">
+ <model-viewer id="m3" src="models/kef15_thermo.glb" alt="Δοκός διπλό Τ που είναι θερμότερη επάνω. Ανάλογα με τη στήριξη κυρτώνει ελεύθερα, συγκρατείται στο μέσο ή μένει ευθεία" camera-controls touch-action="pan-y" camera-orbit="18deg 78deg 88%" max-camera-orbit="auto auto 280%" field-of-view="24deg" shadow-intensity=".5" exposure=".85" interaction-prompt="none"></model-viewer>
+ <div><h2>Ήλιος στην επάνω πλευρά</h2><p class="ref">Παράδειγμα 15.10: IPE 400, συνολικό μήκος 20 m. Εδώ το κόκκινο σημαίνει θερμότερο και όχι τάση. Τα βέλη της δοκού είναι μεγεθυμένα 35 φορές.</p>
+ <div class="btns" id="bs"></div>
+ <label for="t">Επάνω θερμότερα κατά <output id="ot"></output></label><input id="t" type="range" min="0" max="30" step="2" value="14">
+ <svg id="g3" viewBox="0 0 340 170" role="img" aria-label="Διάγραμμα ροπών από τη θερμοκρασία"></svg>
+ <div class="vals"><span>Μέγιστη ροπή<br><b id="v7"></b></span><span>Μέγιστη τάση<br><b id="v8"></b></span><span>Ανύψωση στο μέσο<br><b id="v9"></b></span></div>
+ <p id="s3" aria-live="polite"></p><div class="ar" hidden><b>Σε AR, για σταθερή θέση:</b><div class="btns"><a href="ar15.html?m=kef15_thermo_1">Ελεύθερη, 15 °C</a><a href="ar15.html?m=kef15_thermo_2">Με στήριγμα, 15 °C</a></div></div></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, οι σύνδεσμοι AR τοποθετούν το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>{const t=v.toFixed(n).replace(".",",");return +v.toFixed(n)===0?t.replace("-",""):t.replace("-","−")};
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed)document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+// Χρώμα από την τάση: s = −1 θλίψη, 0 μηδέν, +1 εφελκυσμός
+const DIV=[[0,[201,38,28]],[.22,[238,123,98]],[.5,[243,241,236]],[.78,[108,165,220]],[1,[27,95,184]]];
+const rgb=s=>{s=Math.min(1,Math.max(0,(s+1)/2));for(let i=1;i<5;i++)if(s<=DIV[i][0]){const [p,a]=DIV[i-1],[q,b]=DIV[i],t=(s-p)/(q-p);return a.map((u,k)=>u+(b[k]-u)*t)}};
+const lin=c=>(c/=255)<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+const paint=(mv,f)=>{if(!mv.model||!f)return;for(const m of mv.model.materials){const k=/^L(\d+)/.exec(m.name);if(k)m.pbrMetallicRoughness.setBaseColorFactor([...rgb(f(+k[1])).map(lin),1])}};
+// Κάθε θέση των ρυθμιστών αντιστοιχεί σε ένα καρέ της κίνησης που είναι αποθηκευμένη στο μοντέλο.
+const bind=(mv,inputs,frame,last,col,draw)=>{const set=()=>{draw();if(mv.loaded){mv.currentTime=Math.min(frame()+.002,last-.01)/24;paint(mv,col)}};
+  mv.addEventListener("load",()=>{mv.play();mv.pause();set()});inputs.forEach(i=>i.addEventListener("input",set));draw();return set};
+// Διάγραμμα ροπών: f(x) σε kNm για x από 0 έως L, θετικές προς τα κάτω, ±lim
+const diaM=(f,L,lim,sup,marks)=>{const X=x=>24+x/L*292,Y=m=>85+m/lim*62;let d="";for(let i=0;i<=120;i++){const x=L*i/120;d+="L"+X(x).toFixed(1)+" "+Y(f(x)).toFixed(1)}
+  return `<path d="M24 85${d}L316 85Z" fill="rgba(142,63,184,.15)" stroke="#8E3FB8" stroke-width="2"/><path d="M18 85H322" stroke="var(--line)" stroke-width="1.5"/>`+sup.map(([x,n])=>`<path d="M${X(x)} 79V91" stroke="var(--line)" stroke-width="1.5"/><text x="${X(x)}" y="164" text-anchor="middle">${n}</text>`).join("")+marks.map(x=>{const m=f(x);return Math.abs(m)<.05?"":`<circle cx="${X(x)}" cy="${Y(m)}" r="3.5" fill="#8E3FB8"/><text x="${Math.min(300,Math.max(40,X(x)))}" y="${Y(m)+(m<0?-8:17)}" text-anchor="middle">${gr(m)}</text>`}).join("")};
+// ---- 1. γέφυρα: L = 8 m, w = 15 kN/m, EI = 39600 kNm²
+const D=()=>+$("d").value,A1=()=>+$("l1").checked,A2=()=>+$("l2").checked;
+const MB=()=>-60*(A1()+A2())+3*39600*D()/1000/64, RA=()=>60*A1()+MB()/8, RC=()=>60*A2()+MB()/8;
+const m1=x=>x<=8?RA()*x-7.5*A1()*x*x:RC()*(16-x)-7.5*A2()*(16-x)**2;
+bind($("m1"),[$("d"),$("l1"),$("l2")],()=>(A1()+2*A2())*21+D()/2,83,k=>m1(16*((k>>1)+.5)/24)/120*(k%2?-1:1),()=>{const b=MB(),a=RA(),c=RC(),xm=A1()?Math.min(8,Math.max(0,a/15)):0,xn=A2()?16-Math.min(8,Math.max(0,c/15)):16,f=Math.max(m1(xm),m1(xn),b,0);
+  $("od").value=D()+" mm";$("v1").textContent=gr(b)+" kNm";$("v2").textContent=gr(Math.max(m1(xm),m1(xn),0))+" kNm";$("v3").textContent=[a,120*(A1()+A2())-a-c,c].map(v=>gr(v,0)).join(" / ")+" kN";
+  $("g1").innerHTML=diaM(m1,16,130,[[0,"A"],[8,"B"],[16,"C"]],[8,...(A1()?[xm]:[]),...(A2()?[xn]:[])]);
+  $("s1").textContent=!A1()&&!A2()?(D()?"Χωρίς κανένα φορτίο η δοκός έχει ροπή, επειδή το βάθρο την τραβά προς τα κάτω. Χρειάζεται αγκύρωση.":"Χωρίς φορτίο και χωρίς υποχώρηση δεν υπάρχει ένταση."):A1()&&A2()?(D()===0?"Το μεσαίο βάθρο παίρνει το 62,5 % του φορτίου.":D()<20?"Η ροπή φεύγει από το βάθρο και πηγαίνει στα ανοίγματα.":D()===20?"Εδώ οι ροπές στο βάθρο και στα ανοίγματα είναι σχεδόν ίσες. Η μέγιστη είναι η μικρότερη δυνατή.":"Τώρα κρίνουν τα ανοίγματα και όχι το βάθρο."):(Math.min(a,c)<0?"Το αφόρτιστο άκρο θέλει να σηκωθεί: η αντίδρασή του δείχνει προς τα κάτω.":"Με τόση υποχώρηση το αφόρτιστο άκρο δεν σηκώνεται πια.")});
+// ---- 2. ελκυστήρας: IPE 160, L = 3 m
+const EI=1738,dd=()=>+$("r").value,FF=d=>d?486/8/EI/(9/EI+2.5/(2e8*Math.PI*(d/1000)**2/4)):0,m2=x=>FF(dd())*(3-x)-3*(3-x)**2;
+bind($("m2"),[$("r")],()=>dd(),16,k=>m2(3*((k>>1)+.5)/20)/27*(k%2?-1:1),()=>{const d=dd(),F=FF(d),M=-27+3*F,v=(486/8-9*F)/EI*1000,X=q=>34+q/16*282,Y=q=>140-q/7.5*115;let p="";for(let i=0;i<=80;i++){const q=16*i/80;p+=(i?"L":"M")+X(q).toFixed(1)+" "+Y(FF(q)).toFixed(1)}
+  $("or").value=d?d+" mm":"0 (χωρίς ράβδο)";$("v4").textContent=gr(F,2)+" kN";$("v5").textContent=gr(M)+" kNm";$("v6").textContent=gr(v)+" mm";
+  $("g2").innerHTML=`<path d="M34 ${Y(6.75)}H320" stroke="#8a97a5" stroke-width="1.5" stroke-dasharray="6 4"/><text x="318" y="${Y(6.75)-6}" text-anchor="end">ακλόνητη στήριξη: 6,75 kN</text><path d="${p}" fill="none" stroke="#2E9E4F" stroke-width="2.5"/><path d="M34 14V140H322" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="${X(d)}" cy="${Y(F)}" r="5" fill="#2E9E4F"/><text x="34" y="160" text-anchor="middle">0</text><text x="318" y="160" text-anchor="end">d (mm) 16</text><text x="8" y="24">F</text>`;
+  $("s2").textContent=!d?"Χωρίς ράβδο η δοκός είναι πρόβολος και το άκρο κατεβαίνει 35 mm.":d<4?"Ακόμη και ένα λεπτό σύρμα παίρνει μεγάλο μέρος του φορτίου. Θέλει όμως έλεγχο αντοχής: η τάση του είναι "+gr(F*1000/(Math.PI*d*d/4),0)+" MPa.":"Από εδώ και πάνω η ράβδος δουλεύει σχεδόν σαν ακλόνητη στήριξη. Πιο χοντρή ράβδος δεν αλλάζει κάτι."});
+// ---- 3. θερμοκρασία: IPE 400, 20 m, EI = 46260 kNm²
+let S=1;const TT=()=>+$("t").value,KP=()=>12e-6*TT()/.4,m3=x=>S===0?0:S===1?1.5*46260*KP()*(x<10?x:20-x)/10:46260*KP();
+const set3=bind($("m3"),[$("t")],()=>S*16+TT()/2,47,k=>-TT()/30*(k+.5)/6,()=>{const M=m3(10),t=TT();$("ot").value=t+" °C";$("v7").textContent=gr(M)+" kNm";$("v8").textContent=gr(M*.2/231.3e-6/1000)+" MPa";$("v9").textContent=gr(S===0?KP()*400/8*1000:0)+" mm";
+  $("g3").innerHTML=diaM(m3,20,100,S===1?[[0,"A"],[10,"B"],[20,"C"]]:[[0,"A"],[20,"B"]],[10]);
+  $("s3").textContent=!t?"Ίδια θερμοκρασία επάνω και κάτω: δεν συμβαίνει τίποτα.":["Η δοκός είναι ελεύθερη να κυρτώσει, άρα δεν έχει καθόλου τάσεις.","Το μεσαίο στήριγμα κρατά τη δοκό κάτω και εμφανίζεται ροπή χωρίς κανένα φορτίο. Οι αντιδράσεις στα άκρα ισορροπούν το τράβηγμα στο μέσο.","Τα πακτωμένα άκρα δεν αφήνουν τη δοκό να κυρτώσει. Μένει ευθεία και έχει την ίδια ροπή παντού."][S];
+  [...$("bs").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===S))});
+["Αμφιέρειστη","Με μεσαίο στήριγμα","Αμφίπακτη"].forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.addEventListener("click",()=>{S=i;set3()});$("bs").append(b)});set3();
+}
+</script>
+</body>
+</html>

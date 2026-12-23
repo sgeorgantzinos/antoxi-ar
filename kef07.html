@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 7: μοντέλα 3Δ και AR</title>
+<meta name="claude:search" content="Διαδραστική σελίδα Αντοχής Υλικών για την κάμψη με τέσσερα τρισδιάστατα μοντέλα: δοκός που λυγίζει, τάσεις σε διατομή ταυ, πυρήνας ορθογωνίου και συγκέντρωση τάσεων σε βαθμίδα. Ο αναγνώστης γυρίζει τα μοντέλα και μετακινεί ρυθμιστές.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+[hidden]{display:none!important}
+</style>
+<style>.key{display:flex;align-items:center;gap:.6em;font-size:.9em;margin:.4em 0}.key i{flex:1;height:.7em;border-radius:.35em;background:linear-gradient(90deg,#C9261C,#EE7B62 22%,#F3F1EC 50%,#6CA5DC 78%,#1B5FB8)}</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 7: Ορθές τάσεις από κάμψη</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p><div class="key"><span>Θλίψη</span><i></i><span>Εφελκυσμός</span></div></header>
+<main>
+<section id="kampsi">
+ <model-viewer id="m1" src="models/kef07_kampsi.glb" alt="Ορθογωνική δοκός με πλέγμα που λυγίζει προς τα πάνω ή προς τα κάτω" camera-controls touch-action="pan-y" camera-orbit="14deg 78deg 82%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".5" exposure=".85" interaction-prompt="none"></model-viewer>
+ <div><h2>Η δοκός λυγίζει</h2><p class="ref">Ενότητα 7.1 και Παράδειγμα 7.3, ξύλινη δοκός 100 × 250 mm. Στο μοντέλο η καμπύλωση είναι τεράστια, για να φαίνεται.</p>
+ <label for="v">Ροπή <i>M</i> = <output id="ov"></output></label><input id="v" type="range" min="-15" max="15" step="0.5" value="0"><div class="ends"><span>Αρνητική</span><span>Θετική</span></div>
+ <svg id="g" viewBox="0 0 340 170" role="img" aria-label="Κατανομή της ορθής τάσης στο ύψος της διατομής"></svg>
+ <div class="vals"><span>Ακτίνα <i>ρ</i> = <i>E</i><i>I</i><sub>z</sub>/<i>M</i><br><b id="vr"></b></span><span>Μέγιστη <i>σ</i><br><b class="s" id="vs"></b></span></div>
+ <p id="say" aria-live="polite"></p><div class="ar" hidden><b>Σε AR, για σταθερή θέση:</b><div class="btns"><a href="ar07.html?m=kef07_kampsi_1">Θετική ροπή</a><a href="ar07.html?m=kef07_kampsi_2">Αρνητική ροπή</a></div></div></div>
+</section>
+<section id="diatomi">
+ <model-viewer id="m2" src="models/kef07_diatomi.glb" alt="Κομμένη δοκός διατομής ταυ με τον όγκο των τάσεων μπροστά από την τομή" camera-controls touch-action="pan-y" camera-orbit="52deg 74deg 105%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".5" exposure=".85" interaction-prompt="none"></model-viewer>
+ <div><h2>Τάσεις σε μη συμμετρική διατομή</h2><p class="ref">Παράδειγμα 7.4, πέλμα 160 × 40 mm και κορμός 40 × 160 mm</p>
+ <label for="mt">Ροπή <i>M</i> = <output id="ot"></output></label><input id="mt" type="range" min="-12" max="14" step="0.1" value="12.4">
+ <div class="btns" id="tb"></div>
+ <div class="vals"><span>Πάνω ίνα<br><b id="tt"></b></span><span>Κάτω ίνα<br><b id="tk"></b></span></div>
+ <p id="ts"></p><div class="ar" hidden><b>Σε AR, για σταθερή θέση:</b><div class="btns"><a href="ar07.html?m=kef07_diatomi_1">Διατομή C</a><a href="ar07.html?m=kef07_diatomi_2">Διατομή B</a></div></div></div>
+</section>
+<section id="pyrinas">
+ <model-viewer id="m3" src="models/kef07_pyrinas.glb" alt="Υποστύλωμα με κινητό φορτίο, ο πυρήνας του και στήλες που δείχνουν την τάση σε κάθε σημείο" camera-controls touch-action="pan-y" camera-orbit="28deg 68deg 135%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".5" exposure=".85" interaction-prompt="none"></model-viewer>
+ <div><h2>Μέσα και έξω από τον πυρήνα</h2><p class="ref">Παράδειγμα 7.9, υποστύλωμα 300 × 400 mm με θλιπτική δύναμη 480 kN. Ο κίτρινος ρόμβος είναι ο πυρήνας.</p>
+ <label for="ey"><i>e</i><sub>y</sub> = <output id="oy"></output></label><input id="ey" type="range" min="0" max="130" step="10" value="0">
+ <label for="ez"><i>e</i><sub>z</sub> = <output id="oz"></output></label><input id="ez" type="range" min="0" max="100" step="10" value="0">
+ <svg id="gp" viewBox="0 0 340 215" role="img" aria-label="Κάτοψη με τον πυρήνα, το φορτίο και τις τάσεις στις τέσσερις γωνίες"></svg>
+ <p id="ps" aria-live="polite"></p><div class="ar" hidden><b>Σε AR, για σταθερή θέση:</b><div class="btns"><a href="ar07.html?m=kef07_pyrinas_0">Στο κέντρο</a><a href="ar07.html?m=kef07_pyrinas_1">Στο όριο</a><a href="ar07.html?m=kef07_pyrinas_2">Έξω</a></div></div></div>
+</section>
+<section id="vathmida">
+ <model-viewer id="m4" src="models/kef07_vathmida.glb" ios-src="models/kef07_vathmida.usdz" alt="Τρεις λάμες με απότομη αλλαγή πλάτους και διαφορετική καμπύλη συναρμογής, χρωματισμένες με την τάση" camera-controls touch-action="pan-y" camera-orbit="0deg 84deg 105%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".5" exposure=".85" interaction-prompt="none"></model-viewer>
+ <div><h2>Η καμπύλη που σώζει τη λάμα</h2><p class="ref">Παραδείγματα 7.11 και 7.12, λάμα 60/90 mm. Χρώμα από πεπερασμένα στοιχεία.</p>
+ <label for="r">Ακτίνα συναρμογής <i>r</i> = <output id="or"></output></label><input id="r" type="range" min="3" max="15" step="0.5" value="6">
+ <div class="btns" id="kb"></div>
+ <div class="vals"><span>Συντελεστής <i>K</i><br><b class="s" id="vk"></b></span><span><i>σ</i><sub>max</sub> = <i>K</i> · 75 MPa<br><b class="s" id="vm"></b></span></div><p id="ks"></p></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, το κόκκινο κουμπί τοποθετεί το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>{const t=v.toFixed(n).replace(".",",");return +v.toFixed(n)===0?t.replace("-",""):t.replace("-","−")}, sg=(v,n=1)=>(+v.toFixed(n)>0?"+":"")+gr(v,n);
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed){
+  document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+  for(const i of ["m4"]){const m=$(i),b=document.createElement("button");b.slot="ar-button";b.className="arb";b.textContent="Δες το σε AR";m.append(b);
+    m.setAttribute("ar","");m.setAttribute("ar-modes","scene-viewer webxr quick-look");m.setAttribute("ar-scale","auto")}
+}
+// Χρώμα από την τάση: s = −1 θλίψη, 0 μηδέν, +1 εφελκυσμός
+const DIV=[[0,[201,38,28]],[.22,[238,123,98]],[.5,[243,241,236]],[.78,[108,165,220]],[1,[27,95,184]]];
+const rgb=s=>{s=Math.min(1,Math.max(0,(s+1)/2));for(let i=1;i<5;i++)if(s<=DIV[i][0]){const [p,a]=DIV[i-1],[q,b]=DIV[i],t=(s-p)/(q-p);return a.map((u,k)=>u+(b[k]-u)*t)}};
+const css=s=>"rgb("+rgb(s).map(Math.round)+")", lin=c=>(c/=255)<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+const paint=(mv,f)=>{if(!mv.model)return;for(const m of mv.model.materials){const k=/^L(\d+)/.exec(m.name);if(k)m.pbrMetallicRoughness.setBaseColorFactor([...rgb(f(+k[1])).map(lin),1])}};
+// Κάθε θέση του ρυθμιστή αντιστοιχεί σε ένα καρέ της κίνησης που είναι αποθηκευμένη στο μοντέλο.
+const bind=(mv,inputs,frame,last,col,draw)=>{const set=()=>{draw();if(mv.loaded){mv.currentTime=Math.min(frame(),last-.01)/24;paint(mv,col)}};
+  mv.addEventListener("load",()=>{mv.play();mv.pause();set()});inputs.forEach(i=>i.addEventListener("input",set));draw();return set};
+const arr=(x0,x1,y,c)=>Math.abs(x1-x0)<3?"":`<path d="M${x0} ${y}H${x1}" stroke="${c}" stroke-width="2"/><path d="M${x1} ${y}l${x1>x0?-7:7} -3.5v7z" fill="${c}"/>`;
+// ---- 1. κάμψη: b = 100, h = 250 mm, E = 11 GPa
+const I1=100*250**3/12, M1=()=>+$("v").value;
+bind($("m1"),[$("v")],()=>40+40*M1()/15,80,j=>-(2*(j+.5)/12-1)*M1()/15,()=>{const M=M1(),sm=Math.abs(M)*1e6*125/I1;$("ov").value=sg(M)+" kNm";$("vr").textContent=M?gr(11e3*I1/Math.abs(M)/1e9,0)+" m":"ευθεία";$("vs").textContent=gr(sm)+" MPa";
+  let a="";for(let i=0;i<=10;i++){const y=-1+i/5,s=-y*M/15,L=Math.abs(s)*110,c=css(s>0?1:-1),Y=85-y*62;a+=s>0?arr(172,172+L,Y,c):arr(172+L,172,Y,c)}
+  const e=172+Math.abs(M)/15*110;$("g").innerHTML=`<rect x="70" y="20" width="100" height="130" fill="none" stroke="var(--line)" stroke-width="1.5"/>${[...Array(12)].map((_,j)=>`<rect x="70" y="${20+130*(11-j)/12}" width="100" height="11" fill="${css(-(2*(j+.5)/12-1)*M/15)}"/>`).join("")}<path d="M50 85H300" stroke="#D98E04" stroke-width="2" stroke-dasharray="7 5"/>${a}<path d="M${e} 23L172 85L${e} 147" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="6" y="80">ουδ. άξ.</text>${M?`<text x="${Math.max(200,e-60)}" y="14">${M>0?"θλίψη":"εφελκυσμός"}</text><text x="${Math.max(200,e-60)}" y="166">${M>0?"εφελκυσμός":"θλίψη"}</text>`:""}`;
+  $("say").textContent=M>0?"Οι κάτω ίνες μακραίνουν και οι πάνω κονταίνουν. Οι διατομές μένουν επίπεδες και μόνο στρέφονται.":M<0?"Με αρνητική ροπή αλλάζουν ρόλους: εφελκύονται οι πάνω ίνες.":"Χωρίς ροπή δεν υπάρχει τάση. Μετακίνησε τον ρυθμιστή."});
+// ---- 2. ταυ: y̅ = 130 mm, I = 46,48·10⁶ mm⁴
+const IT=46.48e6, MT=()=>+$("mt").value, sT=y=>-MT()*1e6*y/IT;
+const setT=bind($("m2"),[$("mt")],()=>MT()+12,26,j=>sT(10*j-125)/36,()=>{$("ot").value=sg(MT())+" kNm";const k=sT(-130),t=sT(70);$("tt").textContent=sg(t)+" MPa";$("tk").textContent=sg(k)+" MPa";$("tt").style.color=MT()?t>0?"var(--blue)":"var(--red)":"";$("tk").style.color=MT()?k>0?"var(--blue)":"var(--red)":"";
+  $("ts").textContent="Το κέντρο βάρους απέχει 130 mm από κάτω και 70 mm από πάνω, γι’ αυτό η κάτω ίνα έχει πάντα τη μεγαλύτερη τάση. Ο κόκκινος και ο μπλε όγκος είναι ίσοι: η αξονική δύναμη είναι μηδέν.";[...$("tb").children].forEach(b=>b.setAttribute("aria-pressed",+b.value===MT()))});
+[["Διατομή C","12.4"],["Διατομή B","-7.2"]].forEach(([n,v])=>{const b=document.createElement("button");b.textContent=n;b.value=v;b.addEventListener("click",()=>{$("mt").value=v;setT()});$("tb").append(b)});setT();
+// ---- 3. πυρήνας: σ = −4 (1 + 12 e_y y/h² + 12 e_z z/b²)
+const EY=()=>+$("ey").value,EZ=()=>+$("ez").value,sP=(y,z)=>-4*(1+12*EY()*y/160000+12*EZ()*z/90000);
+bind($("m3"),[$("ey"),$("ez")],()=>EY()/10*11+EZ()/10,153,k=>sP((Math.floor(k/6)+.5)*50-200,(k%6+.5)*50-150)/12.8,()=>{const y=EY(),z=EZ();$("oy").value=y+" mm";$("oz").value=z+" mm";const q=y/(400/6)+z/50;
+  const X=a=>170+a*.4,Y=b=>105+b*.4;let c="";for(const [a,b,dx,dy] of [[200,150,8,16],[200,-150,8,-6],[-200,-150,-8,-6],[-200,150,-8,16]]){const s=sP(a,b);c+=`<circle cx="${X(a)}" cy="${Y(b)}" r="6" fill="${css(s/12.8*1.6)}" stroke="var(--line)"/><text x="${X(a)+dx}" y="${Y(b)+dy}" text-anchor="${a>0?"start":"end"}">${sg(s)}</text>`}
+  $("gp").innerHTML=`<rect x="90" y="45" width="160" height="120" fill="none" stroke="var(--blue)" stroke-width="2"/><path d="M${X(66.7)} 105L170 ${Y(50)}L${X(-66.7)} 105L170 ${Y(-50)}Z" fill="#F5C451" stroke="#D98E04"/>${c}<circle cx="${X(y)}" cy="${Y(z)}" r="6" fill="var(--red)"/><text x="170" y="207" text-anchor="middle">Τάσεις γωνιών σε MPa</text>`;
+  $("ps").textContent=q<=1.0001?"Το φορτίο είναι μέσα στον πυρήνα: όλη η διατομή θλίβεται.":"Το φορτίο βγήκε από τον πυρήνα: στην απέναντι γωνία εμφανίζεται εφελκυσμός "+gr(sP(-200,-150))+" MPa. Οι στήλες εκεί δείχνουν προς τα πάνω."});
+// ---- 4. βαθμίδα
+const K=(r,h=60,H=90)=>{const t=(H-h)/2,q=t/r,s=Math.sqrt(q),[a,b,c,d]=q<=2?[1.006+.967*s+.013*q,-.27-2.372*s+.708*q,.662+1.157*s-.908*q,-.405+.249*s+.2*q]:[1.058+1.002*s-.038*q,-3.652+1.639*s-.436*q,6.17-5.687*s+1.175*q,-2.558+3.046*s-.701*q],u=2*t/H;return a+b*u+c*u*u+d*u**3};
+const O=[["r = 3 mm",3,.0888],["r = 6 mm",6,0],["r = 12 mm",12,-.0888]];
+const notch=()=>{const r=+$("r").value,k=K(r);$("or").value=gr(r,r%1?1:0)+" mm";$("vk").textContent=gr(k,2);$("vm").textContent=gr(k*75,0)+" MPa";$("ks").textContent=k*75<120?"Με r ≥ 10 mm η τάση πέφτει κάτω από τα 120 MPa χωρίς άλλο υλικό.":"Η τάση μαζεύεται στην αρχή της καμπύλης. Όσο μικρότερη η ακτίνα, τόσο πιο έντονο το χρώμα εκεί.";[...$("kb").children].forEach((b,i)=>b.setAttribute("aria-pressed",O[i][1]===r))};
+O.forEach(([n,r,y])=>{const b=document.createElement("button");b.textContent=n;b.addEventListener("click",()=>{$("r").value=r;$("m4").cameraTarget=`0m ${y}m 0m`;$("m4").cameraOrbit="0deg 86deg 0.3m";notch()});$("kb").append(b)});
+$("m4").setAttribute("min-camera-orbit","auto auto 0.1m");$("r").addEventListener("input",notch);notch();
+}
+</script>
+</body>
+</html>

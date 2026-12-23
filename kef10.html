@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 10: μοντέλα 3Δ και AR</title>
+<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 10 (Μετασχηματισμός παραμορφώσεων) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα που περιστρέφονται με το δάχτυλο: στοιχείο που στρέφεται, ροζέτα σε σωλήνα, κύβος με τρεις τάσεις, άτρακτος με μηκυνσιόμετρα.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+.ramp{height:14px;border-radius:7px;background:linear-gradient(90deg,#2B6CC4,#35B6C9 28%,#7CC862 52%,#F6C445 76%,#DE3A2B)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 10: Μετασχηματισμός παραμορφώσεων</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p></header>
+<main>
+<section id="stoixeio">
+ <model-viewer id="m1" src="models/kef10_stoixeio.glb" ios-src="models/kef10_stoixeio.usdz" alt="Τετράγωνο στοιχείο που στρέφεται πάνω σε παραμορφωμένο υλικό" camera-controls touch-action="pan-y" camera-orbit="16deg 80deg 90%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Το ίδιο σημείο, άλλοι άξονες</h2><p class="ref">Παράδειγμα 10.4: ε<sub>x</sub> = 250, ε<sub>y</sub> = −150, γ<sub>xy</sub> = −300, σε 10<sup>−6</sup></p>
+ <label for="r1">Στροφή <i>θ</i> = <output id="o1"></output>°</label><input id="r1" type="range" min="-90" max="90" value="40">
+ <div class="vals"><span><i>ε<sub>x′</sub></i><br><b class="s" id="ex"></b></span><span><i>ε<sub>y′</sub></i><br><b class="s" id="ey"></b></span><span><i>γ<sub>x′y′</sub></i><br><b class="p" id="gx"></b></span></div>
+ <svg id="g1" viewBox="0 0 340 214" role="img" aria-label="Κύκλος Mohr των παραμορφώσεων με το σημείο X΄"></svg>
+ <p id="s1" aria-live="polite"></p><p class="ref">Σκούρο τετράγωνο: το αρχικό σχήμα. Μεγέθυνση 600 φορές.</p></div>
+</section>
+<section id="rozeta">
+ <model-viewer id="m2" src="models/kef10_rozeta.glb" ios-src="models/kef10_rozeta.usdz" alt="Σωλήνας με ροζέτα τριών μηκυνσιομέτρων και ροπή στρέψης" camera-controls touch-action="pan-y" camera-orbit="14deg 76deg 94%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Τρία πλέγματα, τρεις ενδείξεις</h2><p class="ref">Ενότητα 10.3. Κλειστός χαλύβδινος σωλήνας, μέση διάμετρος 200 mm, πάχος 5 mm</p>
+ <label for="r2">Ροπή <i>T</i> = <output id="o2"></output> kN·m</label><input id="r2" type="range" min="-40" max="40" value="20">
+ <label for="r5">Πίεση <i>p</i> = <output id="o5"></output> MPa</label><input id="r5" type="range" min="0" max="10" step=".5" value="4">
+ <div class="vals"><span><i>ε<sub>a</sub></i><br><b class="" id="ea"></b></span><span><i>ε<sub>b</sub></i><br><b class="" id="eb"></b></span><span><i>ε<sub>c</sub></i><br><b class="" id="ec"></b></span></div>
+ <svg id="g2" viewBox="0 0 340 130" role="img" aria-label="Οι τρεις ενδείξεις και οι κύριες παραμορφώσεις"></svg>
+ <p id="s2" aria-live="polite"></p><p class="ref">Τιμές σε 10<sup>−6</sup>. Τα πλέγματα γίνονται μπλε στην επιμήκυνση και κόκκινα στη βράχυνση.</p></div>
+</section>
+<section id="ogkos">
+ <model-viewer id="m3" src="models/kef10_ogkos.glb" ios-src="models/kef10_ogkos.usdz" alt="Κύβος με ορθές τάσεις σε τρεις διευθύνσεις" camera-controls touch-action="pan-y" camera-orbit="32deg 70deg 90%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Πότε αλλάζει ο όγκος</h2><p class="ref">Ενότητα 10.5. Χάλυβας, <i>E</i> = 200 GPa, <i>ν</i> = 0,3</p>
+ <b id="dq">Φόρτιση</b><div class="btns" id="kb" role="group" aria-labelledby="dq"></div>
+ <label for="r3">Τάση <i>σ</i> = <output id="o3"></output> MPa</label><input id="r3" type="range" min="0" max="200" step="5" value="200">
+ <div class="vals"><span><i>ε<sub>x</sub></i><br><b class="" id="e1"></b></span><span><i>ε<sub>y</sub></i><br><b class="" id="e2"></b></span><span><i>ε<sub>z</sub></i><br><b class="" id="e3"></b></span><span>Όγκος <i>ε<sub>V</sub></i><br><b class="t" id="ev"></b></span></div>
+ <p id="s3" aria-live="polite"></p><p class="ref">Τιμές σε 10<sup>−6</sup>. Γκρίζες ακμές: ο αρχικός κύβος. Μεγέθυνση 300 φορές.</p></div>
+</section>
+<section id="atraktos">
+ <model-viewer id="m4" src="models/kef10_atraktos.glb" ios-src="models/kef10_atraktos.usdz" alt="Άτρακτος με δύο μηκυνσιόμετρα στις 45 μοίρες" camera-controls touch-action="pan-y" camera-orbit="14deg 78deg 98%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Η άτρακτος γίνεται ροπόμετρο</h2><p class="ref">Παράδειγμα 10.10. Χάλυβας, <i>d</i> = 50 mm, 1500 στροφές ανά λεπτό</p>
+ <label for="r4">Ροπή <i>T</i> = <output id="o4"></output> N·m</label><input id="r4" type="range" min="0" max="2000" step="25" value="1500">
+ <div class="vals"><span>Στις +45°<br><b class="s" id="p1"></b></span><span>Στις −45°<br><b class="p" id="p2"></b></span><span>Ισχύς<br><b class="t" id="pw"></b></span></div>
+ <svg id="g4" viewBox="0 0 340 150" role="img" aria-label="Ενδείξεις των δύο μηκυνσιομέτρων ως προς τη ροπή"></svg>
+ <p>Οι ενδείξεις (σε 10<sup>−6</sup>) είναι ίσες και αντίθετες. Η γραμμή κατά μήκος της ατράκτου γέρνει όσο η γωνία <i>γ</i>, μεγεθυμένη.</p></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, το κόκκινο κουμπί τοποθετεί το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>v.toFixed(n).replace(".",","), rad=Math.PI/180;
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed){
+  document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+  for(const i of ["m1","m2","m3","m4"]){const m=$(i),b=document.createElement("button");b.slot="ar-button";b.className="arb";b.textContent="Δες το σε AR";m.append(b);
+    m.setAttribute("ar","");m.setAttribute("ar-modes","scene-viewer webxr quick-look");m.setAttribute("ar-scale","auto")}
+}
+// Η θέση του ρυθμιστή ορίζει τη χρονική στιγμή της κίνησης που είναι αποθηκευμένη στο μοντέλο.
+const link=(mv,inp,time)=>{const set=()=>{if(mv.loaded)mv.currentTime=time(+inp.value)};
+  mv.addEventListener("load",()=>{mv.play();mv.pause();set()});inp.addEventListener("input",set)};
+const out=(i,v)=>$(i).textContent=v, sgn=(v,n)=>(v<0&&+v.toFixed(n)!==0?"−":"")+gr(Math.abs(v),n);
+let C=0;link($("m1"),$("r1"),v=>(v+90)/24);link($("m2"),$("r2"),v=>(v+40)/24);link($("m3"),$("r3"),v=>(50*C+v/5)/24);link($("m4"),$("r4"),v=>v/25/24);
+const line=(p,c)=>`<path d="M${p.map(q=>q.map(v=>v.toFixed(1)).join(" ")).join("L")}" fill="none" stroke="var(--${c})" stroke-width="3" stroke-linejoin="round"/>`;
+const axes=(x0,x1,y0,yb,yt)=>`<path d="M${x0} ${yt}V${yb}M${x0} ${y0}H${x1}" fill="none" stroke="var(--line)" stroke-width="1.5"/>`;
+const tx=(x,y,t,a="middle",c="")=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}"${c?` style="fill:var(--${c});font-weight:600"`:""}>${t}</text>`;
+const dot=(x,y,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="var(--${c})"/>`;
+
+const linr=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}, on=(i,f)=>$(i).addEventListener("input",f);
+const paint=(m,n,c)=>{for(const q of m.model?.materials??[])if(q.name===n)q.pbrMetallicRoughness.setBaseColorFactor(c)};
+// μπλε για επιμήκυνση, κόκκινο για βράχυνση, γκρι στο μηδέν
+const sig=v=>{v=Math.max(-1,Math.min(1,v));const c=v>0?[20,85,190]:[205,30,28];return[0,1,2].map(k=>linr(120+(c[k]-120)*Math.abs(v)**.6)).concat(1)};
+const col=v=>`var(--${v>.5?"blue":v<-.5?"red":"mut"})`;
+
+const f1=()=>{const t=+$("r1").value,a=(2*t)*rad,h=200,g=-150,x=50+h*Math.cos(a)+g*Math.sin(a),y=100-x,s=-h*Math.sin(a)+g*Math.cos(a),X=v=>150+v*.34,Y=v=>104+v*.34;
+  out("o1",sgn(t,0));out("ex",sgn(x,0));out("ey",sgn(y,0));out("gx",sgn(2*s,0));$("ex").style.color=col(x);$("ey").style.color=col(y);
+  $("g1").innerHTML=`<path d="M20 104H310M${X(0)} 8V204" stroke="var(--line)" stroke-width="1.5"/><circle cx="${X(50)}" cy="104" r="${250*.34}" fill="none" stroke="var(--blue)" stroke-width="3"/>`
+  +`<path d="M${X(250)} ${Y(-150)}L${X(-150)} ${Y(150)}" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.5"/><path d="M${X(x)} ${Y(s)}L${X(y)} ${Y(-s)}" stroke="var(--red)" stroke-width="2.5"/>`
+  +dot(X(300),104,"blue")+dot(X(-200),104,"blue")+dot(X(250),Y(-150),"mut")+dot(X(x),Y(s),"red")+(Math.hypot(x-300,s)<60?"":tx(X(300)+9,98,"300","start","blue"))+(Math.hypot(x+200,s)<60?"":tx(X(-200)-9,98,"−200","end","blue"))+tx(X(250)+9,Y(-150)-4,"X","start")+tx(X(x)+(x>50?11:-11),Y(s)+(s>0?16:-8),"X′",x>50?"start":"end","red")+tx(318,109,"ε")+tx(X(0)-8,206,"γ/2","end");
+  const n=Math.abs(2*s);out("s1",n<12?"Κοντά στις κύριες διευθύνσεις: το στοιχείο αλλάζει μόνο μήκη, οι γωνίες μένουν ορθές.":n>495?"Μέγιστη διάτμηση: οι δύο ορθές παραμορφώσεις γίνονται ίσες.":Math.abs(x)<8?"Κατά x′ δεν αλλάζει το μήκος. Ένα μηκυνσιόμετρο εδώ θα έδειχνε μηδέν.":"Το X′ στρέφεται στον κύκλο κατά 2θ, με την ίδια φορά.")};
+on("r1",f1);f1();
+
+const E=2e5,NU=.3,G=E/2.6;
+const f2=()=>{const T=+$("r2").value,p=+$("r5").value,sx=p*200/20,sy=p*200/10,ta=2*T*1e6/(Math.PI*200**2*5),a=(sx-NU*sy)/E*1e6,c=(sy-NU*sx)/E*1e6,g=ta/G*1e6,b=(a+c+g)/2,m=(a+c)/2,R=Math.hypot((a-c)/2,g/2),v={a,b,c},X=q=>170+q*.105;
+  out("o2",sgn(T,0));out("o5",gr(p));for(const k of "abc"){const e=$("e"+k);e.textContent=sgn(v[k],0);e.style.color=col(v[k]);paint($("m2"),"pl_"+k,sig(v[k]/900))}
+  $("g2").innerHTML=`<path d="M${X(0)} 6V122" stroke="var(--line)" stroke-width="1.5"/><path d="M${X(m-R)} 60H${X(m+R)}" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>`+tx(X(m-R),112,"ε₂ = "+sgn(m-R,0))+tx(X(m+R),14,"ε₁ = "+sgn(m+R,0))+["a","b","c"].map(k=>dot(X(v[k]),60,v[k]<-.5?"red":"blue")+tx(X(v[k]),k==="b"?86:k==="c"&&Math.abs(a-c)<100?30:48,k,"middle",v[k]<-.5?"red":"blue")).join("");
+  out("s2",T===0&&p===0?"Χωρίς φορτίο και τα τρία δείχνουν μηδέν.":p===0?"Σε καθαρή στρέψη τα a και c δείχνουν μηδέν. Μόνο το b βλέπει τη διάτμηση.":T===0?"Χωρίς στρέψη το b δείχνει τον μέσο όρο των a και c.":"Η ροπή αλλάζει μόνο το b. Η πίεση αλλάζει και τα τρία. Όλες οι ενδείξεις μένουν ανάμεσα στις ε₂ και ε₁.")};
+on("r2",f2);on("r5",f2);$("m2").addEventListener("load",f2);f2();
+
+const K=[["Μία τάση",[1,0,0],"Επιμηκύνεται κατά x και στενεύει στις άλλες δύο. Ο όγκος μεγαλώνει λίγο."],["Δύο τάσεις",[1,1,0],"Οι δύο εφελκυσμοί μαζί διπλασιάζουν την αύξηση του όγκου."],["Πίεση παντού",[-1,-1,-1],"Αλλάζει μόνο ο όγκος. Το σχήμα μένει κύβος."],["Αντίθετες",[1,-1,0],"Το άθροισμα των τάσεων είναι μηδέν. Αλλάζει μόνο το σχήμα."],["Εμπόδιο κατά y",[-1,-NU,0],"Τα τοιχώματα κρατούν το y σταθερό και ασκούν τάση νσ."]];
+const f3=()=>{const S=+$("r3").value,s=K[C][1].map(v=>v*S),q=s[0]+s[1]+s[2],e=s.map(v=>(v-NU*(q-v))/E*1e6);out("o3",S);e.forEach((v,i)=>{const o=$("e"+(i+1));o.textContent=sgn(v,0);o.style.color=col(v)});out("ev",sgn(e[0]+e[1]+e[2],0));out("s3",K[C][2])};
+K.forEach((k,i)=>{const b=document.createElement("button");b.textContent=k[0];b.setAttribute("aria-pressed",i===C);b.addEventListener("click",()=>{C=i;[...$("kb").children].forEach(q=>q.setAttribute("aria-pressed",q===b));$("r3").dispatchEvent(new Event("input"))});$("kb").append(b)});
+on("r3",f3);f3();
+
+const f4=()=>{const T=+$("r4").value,e=8*T*1000/(Math.PI*50**3*G)*1e6,X=v=>46+v*.13,Y=v=>75-v*.115;out("o4",T);out("p1",sgn(e,0));out("p2",sgn(-e,0));out("pw",gr(T*2*Math.PI*25/1000,0)+" kW");
+  const m=530;$("g4").innerHTML=axes(46,318,Y(0),140,10)+[-400,0,400].map(v=>tx(40,Y(v)+5,sgn(v,0),"end")).join("")+[1000,2000].map(v=>tx(X(v),Y(0)+18,v)).join("")+line([[X(0),Y(0)],[X(2000),Y(m)]],"blue")+line([[X(0),Y(0)],[X(2000),Y(-m)]],"red")+dot(X(T),Y(e),"blue")+dot(X(T),Y(-e),"red")};
+on("r4",f4);f4();
+}
+</script>
+</body>
+</html>

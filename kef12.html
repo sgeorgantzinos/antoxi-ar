@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αντοχή Υλικών, Κεφάλαιο 12: μοντέλα 3Δ και AR</title>
+<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 12 (Κριτήρια αστοχίας και σχεδιασμός μελών) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα: επιφάνεια διαρροής von Mises και Tresca, θραύση όλκιμου και ψαθυρού υλικού σε στρέψη, δοκός σταθερής αντοχής, άτρακτος σε κάμψη και στρέψη.">
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
+--red:light-dark(#C9211F,#ff7b78);--blue:light-dark(#1F6FD1,#7db4ff);--green:light-dark(#1C7F3D,#6fd592);--soft:light-dark(#eef3f8,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1B2F4A;color:#fff;padding:26px 16px 24px}
+header>*,main{max-width:1080px;margin-inline:auto}
+header p{margin:8px auto 0;max-width:1080px;color:#d4e0ec}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:0 auto;text-wrap:balance}
+main{padding:0 0 40px}@media(max-width:1112px){main{padding-inline:16px}header>*{padding-inline:0}}
+section{padding:30px 0 26px;border-bottom:1px solid var(--line);display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+section:last-of-type{border:0}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.ref{color:var(--mut);font-size:15px}
+model-viewer{width:100%;height:min(340px,58vh);background:linear-gradient(#eef4f9,#cfdce7);border-radius:10px;--progress-bar-color:#1F6FD1}
+@media(min-width:860px){section{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center}model-viewer{height:460px}}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#1F6FD1}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:-6px}
+.vals{display:flex;flex-wrap:wrap;gap:4px 26px;margin:10px 0}
+.vals b{font-size:25px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:var(--blue)}.t{color:var(--green)}.p{color:var(--red)}
+i{font-family:"STIX Two Text",Georgia,serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btns a{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.arb{position:absolute;right:12px;bottom:12px;background:#C9211F;border-color:#C9211F;color:#fff}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:14px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{max-width:1048px;margin:0 auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Αντοχή Υλικών, Κεφάλαιο 12: Κριτήρια αστοχίας και σχεδιασμός μελών</h1><p>Γύρισε κάθε μοντέλο με το δάχτυλο ή το ποντίκι. Με δύο δάχτυλα μεγαλώνει.</p></header>
+<main>
+<section id="epifaneia">
+ <model-viewer id="m1" src="models/kef12_epifaneia.glb" ios-src="models/kef12_epifaneia.usdz" alt="Κύλινδρος von Mises και εξαγωνικό πρίσμα Tresca σε άξονες κύριων τάσεων, με μια σφαίρα που δείχνει την ένταση" camera-controls touch-action="pan-y" camera-orbit="62deg 66deg 95%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Πότε βγαίνει το σημείο από τον κύλινδρο;</h2><p class="ref">Ενότητα 12.1, χάλυβας με <i>σ</i><sub>Y</sub> = 250 MPa</p>
+ <p>Κάθε ένταση είναι ένα σημείο με συντεταγμένες τις τρεις κύριες τάσεις. Μέσα στον κύλινδρο η σφαίρα είναι πράσινη. Έξω το υλικό διαρρέει και γίνεται κόκκινη.</p>
+ <div class="btns" id="lb"></div>
+ <label for="q1">Μεγαλύτερη κύρια τάση κατά μέτρο: <output id="oq1"></output> MPa</label><input id="q1" type="range" min="0" max="300" step="5" value="120">
+ <div class="vals"><span><i>σ</i><sub>1</sub>, <i>σ</i><sub>2</sub>, <i>σ</i><sub>3</sub> (MPa)<br><b id="v1a"></b></span><span>Tresca<br><b class="p" id="v1t"></b></span><span>von Mises<br><b class="s" id="v1m"></b></span></div><p id="v1s" aria-live="polite"></p></div>
+</section>
+<section id="thrafsi">
+ <model-viewer id="m2" src="models/kef12_thrafsi.glb" ios-src="models/kef12_thrafsi.usdz" alt="Δύο δοκίμια σε στρέψη. Το χαλύβδινο σπάει κάθετα στον άξονα, το χυτοσιδηρό σε έλικα" camera-controls touch-action="pan-y" camera-orbit="28deg 66deg 90%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Στρίψε ως τη θραύση</h2><p class="ref">Ενότητα 12.2, Σχήμα 12.1</p>
+ <p>Η κίτρινη γραμμή ήταν ευθεία πριν από τη φόρτιση. Σύγκρινε πόσο στρέφεται κάθε υλικό πριν σπάσει και δες τις δύο επιφάνειες από κοντά. Το μοντέλο είναι ποιοτικό.</p>
+ <label for="u2">Στροφή του δεξιού άκρου</label><input id="u2" type="range" min="0" max="100" value="100"><div class="ends"><span>αρχή</span><span>θραύση και των δύο</span></div>
+ <p id="v2s" aria-live="polite"></p></div>
+</section>
+<section id="dokos">
+ <model-viewer id="m3" src="models/kef12_dokos.glb" ios-src="models/kef12_dokos.usdz" alt="Πρισματικός πρόβολος και πρόβολος σταθερής αντοχής με χρώματα τάσης και πλαίσιο που δείχνει τη διατομή" camera-controls touch-action="pan-y" camera-orbit="38deg 68deg 92%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Πού περισσεύει υλικό;</h2><p class="ref">Παράδειγμα 12.10, <i>L</i> = 500 mm, πλάτος 20 mm</p>
+ <p>Μπροστά είναι η δοκός σταθερής αντοχής, πίσω η πρισματική. Τα χρώματα δείχνουν το μέτρο της ορθής τάσης. Μετακίνησε το μαύρο πλαίσιο και σύγκρινε.</p>
+ <label for="x3">Απόσταση από την ελεύθερη άκρη <i>x</i>: <output id="ox3"></output> mm</label><input id="x3" type="range" min="0" max="500" step="5" value="250"><label for="P3">Δύναμη <i>P</i>: <output id="oP3"></output> kN</label><input id="P3" type="range" min="0" max="20" step="0.5" value="15">
+ <div class="vals"><span>Πρισματική<br><b class="s" id="v3a"></b></span><span>Σταθερής αντοχής<br><b class="p" id="v3b"></b></span><span>Ύψος <i>h</i>(<i>x</i>)<br><b id="v3h"></b></span></div><p id="v3s" aria-live="polite"></p></div>
+</section>
+<section id="atraktos">
+ <model-viewer id="m4" src="models/kef12_atraktos.glb" ios-src="models/kef12_atraktos.usdz" alt="Άτρακτος με γρανάζι και τροχαλία. Μια μωβ επιφάνεια δείχνει το μέγεθος και το επίπεδο της συνισταμένης ροπής κάμψης" camera-controls touch-action="pan-y" camera-orbit="24deg 70deg 95%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <div><h2>Το επίπεδο της κάμψης στρίβει</h2><p class="ref">Παράδειγμα 12.12, <i>τ</i><sub>επ</sub> = 60 MPa, κριτήριο Tresca</p>
+ <p>Γύρισε τη δύναμη της τροχαλίας από κατακόρυφη σε οριζόντια. Η μωβ επιφάνεια δείχνει σε κάθε θέση το μέγεθος της <i>M</i><sub>ολ</sub> και προς τα πού κάμπτεται η άτρακτος.</p>
+ <label for="a4">Γωνία της δύναμης 4 kN από την κατακόρυφο: <output id="oa4"></output>°</label><input id="a4" type="range" min="0" max="90" step="1" value="90"><label for="T4">Ροπή στρέψης <i>T</i>: <output id="oT4"></output> N·m</label><input id="T4" type="range" min="0" max="800" step="20" value="300">
+ <div class="vals"><span><i>M</i><sub>ολ</sub> στο C<br><b id="v4c"></b></span><span><i>M</i><sub>ολ</sub> στο D<br><b id="v4d"></b></span><span><i>M</i><sub>ισ</sub><br><b class="p" id="v4e"></b></span><span>Διάμετρος<br><b class="s" id="v4dd"></b></span></div></div>
+</section>
+</main>
+<footer><p class="ar" hidden>Σε κινητό, το κόκκινο κουμπί τοποθετεί το μοντέλο πάνω στο θρανίο σου.</p><p id="fr" hidden>Δοκιμαστική προβολή. Η τοποθέτηση στον χώρο με την κάμερα (AR) θα ανοίγει από την τελική διεύθυνση της σελίδας.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gr=(v,n=1)=>v.toFixed(n).replace(".",",");
+const framed=self!==top;
+$("fr").hidden=!framed;
+if(!framed){
+  document.querySelectorAll(".ar").forEach(e=>e.hidden=false);
+  for(const i of ["m1","m2","m3","m4"]){const m=$(i),b=document.createElement("button");b.slot="ar-button";b.className="arb";b.textContent="Δες το σε AR";m.append(b);
+    m.setAttribute("ar","");m.setAttribute("ar-modes","scene-viewer webxr quick-look");m.setAttribute("ar-scale","auto")}
+}
+// Τα μοντέλα έχουν αποθηκευμένη κίνηση με 24 καρέ το δευτερόλεπτο.
+const at={}, seek=(id,t)=>{at[id]=t;const m=$(id);if(m.loaded)m.currentTime=t};
+for(const id of ["m1","m2","m3","m4"])$(id).addEventListener("load",()=>{const m=$(id);m.play();m.pause();m.currentTime=at[id]??0});
+const on=(ids,f)=>{ids.forEach(i=>$(i).addEventListener("input",f));f()};
+
+const mn=(v,n=0)=>(v<0?"−":"")+gr(Math.abs(v),n);
+const LD=[["Εφελκυσμός",[1,0,0]],["Κυλινδρικό δοχείο",[1,.5,0]],["Σφαιρικό δοχείο",[1,1,0]],["Καθαρή διάτμηση",[1,-1,0]],["Κύβος σε μήτρα",[-.4286,-.4286,-1]],["Ίσος εφελκυσμός παντού",[1,1,1]]];let k1=3;
+const f1=()=>{const v=+$("q1").value,s=LD[k1][1].map(c=>c*v),[a,b,c]=s,o=[...s].sort((x,y)=>y-x),T=o[0]-o[2],M=Math.sqrt(((a-b)**2+(b-c)**2+(c-a)**2)/2);
+  [...$("lb").children].forEach((e,i)=>e.setAttribute("aria-pressed",i===k1));$("oq1").value=v;$("v1a").textContent=o.map(x=>mn(x)).join(" / ");$("v1t").textContent=gr(T,0)+" MPa";$("v1m").textContent=gr(M,0)+" MPa";
+  $("v1s").textContent=M<.5&&v>0?"Η σφαίρα κινείται πάνω στον άξονα του κυλίνδρου. Δεν διαρρέει ποτέ.":M>=250?"Διαρρέει και με τα δύο κριτήρια.":T>=250?"Διαρρέει κατά Tresca, όχι ακόμη κατά von Mises.":"Ελαστική περιοχή. "+(M>.5?"n = "+gr(250/T,2)+" κατά Tresca, "+gr(250/M,2)+" κατά von Mises.":"");
+  seek("m1",k1+Math.min(v/300*22,21.98)/24)};
+LD.forEach(([n],k)=>{const b=document.createElement("button");b.textContent=n;b.addEventListener("click",()=>{k1=k;f1()});$("lb").append(b)});on(["q1"],f1);
+
+on(["u2"],()=>{const f=$("u2").value/100*59.9;$("v2s").textContent=f<14?"Και τα δύο αντέχουν. Ο χυτοσίδηρος σχεδόν δεν στρέφεται.":f<50?"Ο χυτοσίδηρος έσπασε απότομα, σε έλικα 45°, κάθετα στη μεγαλύτερη εφελκυστική τάση. Ο χάλυβας διαρρέει και στρέφεται ακόμη.":"Έσπασε και ο χάλυβας, κάθετα στον άξονα, στο επίπεδο της μέγιστης διατμητικής τάσης.";seek("m2",f/24)});
+
+on(["x3","P3"],()=>{const x=+$("x3").value,P=+$("P3").value*1e3,h0=118.6,h=Math.max(12.5,h0*Math.sqrt(x/500)),s=H=>6*P*x/(20*H*H);
+  $("ox3").value=x;$("oP3").value=gr(P/1e3);$("v3a").textContent=gr(s(h0),0)+" MPa";$("v3b").textContent=gr(s(h),0)+" MPa";$("v3h").textContent=gr(h)+" mm";
+  $("v3s").textContent=x<6?"Στην άκρη το ύψος το ορίζει η διάτμηση.":s(h)>160.5?"Πάνω από τα 160 MPa: ξεπερνά την επιτρεπόμενη τάση.":"Η πρισματική δοκός εδώ αξιοποιεί το "+gr(x/5,0)+" % όσων αξιοποιεί στην πάκτωση.";seek("m3",Math.min(x/500*60,59.9)/24)});
+
+on(["a4","T4"],()=>{const a=$("a4").value*Math.PI/180,T=+$("T4").value,c=Math.cos(a),s=Math.sin(a),C=Math.hypot(400+800/3*c,800/3*s),D=Math.hypot(200+1600/3*c,1600/3*s),E=Math.hypot(Math.max(C,D),T);
+  $("oa4").value=$("a4").value;$("oT4").value=T;$("v4c").textContent=gr(C,0)+" N·m";$("v4d").textContent=gr(D,0)+" N·m";$("v4e").textContent=gr(E,0)+" N·m";$("v4dd").textContent=gr(Math.cbrt(32e3*E/(Math.PI*120)))+" mm";seek("m4",Math.min($("a4").value/90*60,59.9)/24)});
+}
+</script>
+</body>
+</html>
