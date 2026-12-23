@@ -24,7 +24,7 @@ a{color:#1F6FD1}
 <p class="no" id="no">Η συσκευή δεν υποστηρίζει AR. Περιέστρεψε το μοντέλο με το δάχτυλο.</p>
 <p>Πάτησε «Δες το σε AR» και στόχευσε το κινητό σε ένα θρανίο ή στο πάτωμα. Με δύο δάχτυλα αλλάζεις μέγεθος και περιστρέφεις. <a href="kef12.html">Όλα τα μοντέλα του κεφαλαίου</a></p>
 <script>
-const NAMES={epifaneia:"Επιφάνεια διαρροής",thrafsi:"Όλκιμη και ψαθυρή θραύση",dokos:"Δοκός σταθερής αντοχής",atraktos:"Άτρακτος σε κάμψη και στρέψη"};
+const NAMES={epifaneia:"Επιφάνεια διαρροής",thrafsi:"Όλκιμη και ψαθυρή θραύση",dokos:"Δοκός ίσης αντοχής",atraktos:"Άτρακτος σε κάμψη και στρέψη"};
 const q=new URLSearchParams(location.search).get("m"),m=Object.hasOwn(NAMES,q)?q:"epifaneia";
 document.getElementById("t").textContent=NAMES[m];
 const mv=document.getElementById("mv");

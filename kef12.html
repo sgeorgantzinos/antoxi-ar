@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Αντοχή Υλικών, Κεφάλαιο 12: μοντέλα 3Δ και AR</title>
-<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 12 (Κριτήρια αστοχίας και σχεδιασμός μελών) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα: επιφάνεια διαρροής von Mises και Tresca, θραύση όλκιμου και ψαθυρού υλικού σε στρέψη, δοκός σταθερής αντοχής, άτρακτος σε κάμψη και στρέψη.">
+<meta name="claude:search" content="Ψηφιακό συνοδευτικό του Κεφαλαίου 12 (Κριτήρια αστοχίας και σχεδιασμός μελών) ενός βιβλίου Αντοχής Υλικών. Τρισδιάστατα μοντέλα: επιφάνεια διαρροής von Mises και Tresca, θραύση όλκιμου και ψαθυρού υλικού σε στρέψη, δοκός ίσης αντοχής, άτρακτος σε κάμψη και στρέψη.">
 <script type="module" src="lib/model-viewer.min.js"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111b28);--ink:light-dark(#1B2F4A,#e8eef5);--mut:light-dark(#53677c,#a9b9c9);--line:light-dark(#cfd9e2,#33475c);
@@ -61,11 +61,11 @@ footer{padding:18px 16px 34px;background:var(--soft);color:var(--mut)}footer p{m
  <p id="v2s" aria-live="polite"></p></div>
 </section>
 <section id="dokos">
- <model-viewer id="m3" src="models/kef12_dokos.glb" ios-src="models/kef12_dokos.usdz" alt="Πρισματικός πρόβολος και πρόβολος σταθερής αντοχής με χρώματα τάσης και πλαίσιο που δείχνει τη διατομή" camera-controls touch-action="pan-y" camera-orbit="38deg 68deg 92%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
+ <model-viewer id="m3" src="models/kef12_dokos.glb" ios-src="models/kef12_dokos.usdz" alt="Πρισματικός πρόβολος και πρόβολος ίσης αντοχής με χρώματα τάσης και πλαίσιο που δείχνει τη διατομή" camera-controls touch-action="pan-y" camera-orbit="38deg 68deg 92%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
  <div><h2>Πού περισσεύει υλικό;</h2><p class="ref">Παράδειγμα 12.10, <i>L</i> = 500 mm, πλάτος 20 mm</p>
- <p>Μπροστά είναι η δοκός σταθερής αντοχής, πίσω η πρισματική. Τα χρώματα δείχνουν το μέτρο της ορθής τάσης. Μετακίνησε το μαύρο πλαίσιο και σύγκρινε.</p>
+ <p>Μπροστά είναι η δοκός ίσης αντοχής, πίσω η πρισματική. Τα χρώματα δείχνουν το μέτρο της ορθής τάσης. Μετακίνησε το μαύρο πλαίσιο και σύγκρινε.</p>
  <label for="x3">Απόσταση από την ελεύθερη άκρη <i>x</i>: <output id="ox3"></output> mm</label><input id="x3" type="range" min="0" max="500" step="5" value="250"><label for="P3">Δύναμη <i>P</i>: <output id="oP3"></output> kN</label><input id="P3" type="range" min="0" max="20" step="0.5" value="15">
- <div class="vals"><span>Πρισματική<br><b class="s" id="v3a"></b></span><span>Σταθερής αντοχής<br><b class="p" id="v3b"></b></span><span>Ύψος <i>h</i>(<i>x</i>)<br><b id="v3h"></b></span></div><p id="v3s" aria-live="polite"></p></div>
+ <div class="vals"><span>Πρισματική<br><b class="s" id="v3a"></b></span><span>Ίσης αντοχής<br><b class="p" id="v3b"></b></span><span>Ύψος <i>h</i>(<i>x</i>)<br><b id="v3h"></b></span></div><p id="v3s" aria-live="polite"></p></div>
 </section>
 <section id="atraktos">
  <model-viewer id="m4" src="models/kef12_atraktos.glb" ios-src="models/kef12_atraktos.usdz" alt="Άτρακτος με γρανάζι και τροχαλία. Μια μωβ επιφάνεια δείχνει το μέγεθος και το επίπεδο της συνισταμένης ροπής κάμψης" camera-controls touch-action="pan-y" camera-orbit="24deg 70deg 95%" max-camera-orbit="auto auto 250%" field-of-view="24deg" shadow-intensity=".6" exposure="1.05" interaction-prompt="none"></model-viewer>
